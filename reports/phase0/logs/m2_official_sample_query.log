@@ -1,0 +1,5 @@
+
+
+Error: pm_sampling.h:360: Function cuptiPmSamplingGetCounterAvailability(&getCounterAvailabilityParams) failed with error(35): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES.
+
+sample-exit=1

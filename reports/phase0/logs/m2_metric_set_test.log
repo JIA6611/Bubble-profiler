@@ -1,0 +1,9 @@
+sm+tensor+time                         explicit_metrics_test,count=3,result=0,error=CUPTI_SUCCESS,passes=1
+sm+warps_active                        explicit_metrics_test,count=2,result=0,error=CUPTI_SUCCESS,passes=2
+warps_active+warps_eligible            explicit_metrics_test,count=2,result=0,error=CUPTI_SUCCESS,passes=2
+sm+tensor+l1_hit                       explicit_metrics_test,count=3,result=0,error=CUPTI_SUCCESS,passes=1
+sm+tensor+l1_hit+lts                   explicit_metrics_test,count=4,result=0,error=CUPTI_SUCCESS,passes=1
+dram_throughput                        explicit_metrics_test,count=1,result=1,error=CUPTI_ERROR_INVALID_PARAMETER,passes=0
+sm+tensor+fma                          explicit_metrics_test,count=4,result=0,error=CUPTI_SUCCESS,passes=1
+sm+tensor+l1_throughput                explicit_metrics_test,count=4,result=0,error=CUPTI_SUCCESS,passes=6
+chosen_10_metric_set                   explicit_metrics_test,count=10,result=0,error=CUPTI_SUCCESS,passes=1

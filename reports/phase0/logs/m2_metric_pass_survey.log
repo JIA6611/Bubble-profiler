@@ -1,0 +1,5 @@
+chip_name,GB20B
+availability_image_size,9184
+host_init_status,OK,availability_mode,null
+metrics_file_test,count=184,success=129,single_pass=122
+wrote,data/phase0/processed/metric_pass_results.csv

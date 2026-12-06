@@ -34,8 +34,9 @@ message(STATUS "BubbleScope: CUPTI headers: ${CUPTI_INCLUDE_DIR}")
 message(STATUS "BubbleScope: CUPTI library: ${CUPTI_LIBRARY}")
 
 # Phase 0 targets are added as each milestone lands.
-# M0: scaffold only. M3: activity_collector. M4: pm_sampling_collector. M5: dual_collector.
-# The source directories and their CMakeLists.txt files are added with the corresponding
-# implementation commits so that every commit builds.
+# M2: metric capability probe. M3: activity_collector. M4: pm_sampling_collector.
+# M5: dual_collector. Each source directory is added with its implementation commit so
+# that every commit builds.
+add_subdirectory(src/phase0/metric_inventory)
 
 enable_testing()

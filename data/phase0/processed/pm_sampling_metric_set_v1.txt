@@ -1,0 +1,15 @@
+# BubbleScope Phase 0 PM Sampling metric set v1
+# Validated on GB20B with CUPTI 2025.3.1 host API on 2026-12-06.
+# Config image numOfPasses = 1 (required by cuptiPmSamplingSetConfig).
+# No DRAM metric is accepted on GB10 (unified memory); no warp metric can share
+# this pass (SM+warp requires 2 passes). Warp metrics need a separate config.
+sm__cycles_active.avg
+sm__cycles_elapsed.avg
+sm__pipe_tensor_cycles_active_realtime.avg.pct_of_peak_sustained_elapsed
+gpu__time_duration.sum
+l1tex__t_sector_hit_rate.pct
+l1tex__t_sectors.sum
+l1tex__t_sectors_lookup_miss.sum
+lts__t_sectors.sum
+lts__average_t_sector_hit_rate_realtime.pct
+gpc__cgas_active_realtime.avg

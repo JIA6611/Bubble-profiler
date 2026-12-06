@@ -64,3 +64,66 @@ Each entry records what was run and what it proves.
 ### F-0007 Instrumentation
 - **VERIFIED:** `scripts/phase0/env_check.sh` reproduces the environment inventory and writes
   `data/phase0/processed/environment.json`.
+
+## 2026-12-06 — M2 GB10 Metric Capability
+
+### F-0008 Profiler API device support on GB10
+- **VERIFIED:** `cuptiProfilerDeviceSupported` returns `SUPPORTED` for RANGE_PROFILING,
+  PC_SAMPLING, SASS_METRICS, and PM_SAMPLING on NVIDIA GB10 (chip name GB20B, CC 12.1), with
+  architecture, SLI, vGPU, CC, CMP, and WSL sub-checks all SUPPORTED.
+  Evidence: `reports/phase0/logs/m2_device_support_probe.log`.
+- **VERIFIED:** `cuptiPmSamplingGetCounterAvailability` size query succeeds (9,184 bytes), but
+  the fill call fails with error 35, `CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`.
+- **LIMITATION:** device support does not imply the current user can collect counters.
+
+### F-0009 PM Sampling permission boundary
+- **VERIFIED:** the official CUDA 13.0 `pm_sampling` sample fails at
+  `cuptiPmSamplingGetCounterAvailability` (`pm_sampling.h:360`) with the same error 35.
+- **VERIFIED:** `ncu --query-metrics` fails with `ERR_NVGPUCTRPERM`; `ncu --list-sets` works.
+- **VERIFIED (correlated):** `/proc/driver/nvidia/params` has `RmProfilingAdminOnly: 1`; the
+  user is non-root and `sudo -n` requires a password.
+- **CONCLUSION:** the blocker is driver permission policy, not GB10 capability. M4/M5 cannot
+  collect PM samples until the user decides on a privileged run or policy change.
+
+### F-0010 Host-side metric enumeration
+- **VERIFIED:** `cuptiProfilerHostInitialize` works on GB20B with a null counter-availability
+  image; a zero-filled image fails. Enumeration therefore works without counter privileges.
+- **VERIFIED:** 1,496 unique base metrics: 813 COUNTER, 623 RATIO, 60 THROUGHPUT.
+  Artifacts: `data/phase0/processed/gb10_metric_inventory.csv` / `.json`.
+- **VERIFIED:** base names are not directly schedulable (`sm__cycles_active` →
+  `CUPTI_ERROR_INVALID_PARAMETER`); derived names such as `sm__cycles_active.avg` are.
+- **LIMITATION:** host enumeration proves metric exposure and config-image construction, not
+  runtime sample validity.
+
+### F-0011 Single-pass metric survey
+- **VERIFIED:** of 184 derived metric names extracted from Nsight Compute 2025.3.1
+  `PmSampling.section` and `PmSampling_WarpStates.section`: 129 accepted, 53
+  `CUPTI_ERROR_INVALID_PARAMETER`, 2 host-state `CUPTI_ERROR_UNKNOWN`; 122 accepted metrics
+  require exactly one hardware pass.
+  Evidence: `data/phase0/processed/metric_pass_results.csv`, `metrics_pass_survey.log`.
+- **VERIFIED:** no `dram__*` metric appears in the base inventory;
+  `dram__throughput...` is rejected on GB20B. L2/LTS counters are the available proxies.
+- **VERIFIED:** `lts__throughput...` is accepted but needs 3 passes, so it is not
+  PM-Samplable; it belongs to Range Profiling.
+- **VERIFIED:** any warp/scheduler metric combined with an SM counter needs 2+ passes;
+  `smsp__warps_issue_stalled_long_scoreboard.avg` and `..._mio_throttle.avg` individually need
+  2 passes.
+- **VERIFIED:** a 10-metric set covering SM, tensor, GPU time, L1/L2 sectors and hit rates,
+  and GPC CTA activity builds a 1-pass config image.
+  Artifact: `data/phase0/processed/pm_sampling_metric_set_v1.txt`.
+- **RECOMMENDATION:** freeze this set for the first PM Sampling experiment; collect warp
+  metrics in a separate run.
+
+### F-0012 Nsight Compute metric database is not a CUPTI support list
+- **VERIFIED:** `ncu --list-sets` reports a `pmsampling` set with an estimated 411 metrics from
+  the two PM Sampling sections.
+- **VERIFIED:** `ncu --query-metrics` is blocked by `ERR_NVGPUCTRPERM` for this user.
+- **LIMITATION:** NC's metric database and estimated counts must not be cited as CUPTI PM
+  Sampling runtime support. The CUPTI host API survey in F-0010/F-0011 is authoritative here.
+
+### F-0013 Live review protocol artifacts
+- **VERIFIED:** `AGENTS.md` section 11.1 defines the reviewer protocol, atomic-write rules,
+  manifest schema, and P0/P1/P2 handling.
+- **VERIFIED:** `scripts/phase0/update_review_manifest.py` generates
+  `reports/phase0/review_manifest.json` with SHA256 sums via temp-file + rename.
+- **VERIFIED:** `reports/phase0/logs/` is no longer ignored by `.gitignore`.

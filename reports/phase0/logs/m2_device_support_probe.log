@@ -1,0 +1,11 @@
+cuda_device_count,1
+cuda_driver_version,13000
+device_name,NVIDIA GB10
+compute_capability,12.1
+chip_name,GB20B
+api_RANGE_PROFILING,isSupported=SUPPORTED,architecture=SUPPORTED,sli=SUPPORTED,vgpu=SUPPORTED,cc=SUPPORTED,cmp=SUPPORTED,wsl=SUPPORTED
+api_PC_SAMPLING,isSupported=SUPPORTED,architecture=SUPPORTED,sli=SUPPORTED,vgpu=SUPPORTED,cc=SUPPORTED,cmp=SUPPORTED,wsl=SUPPORTED
+api_SASS_METRICS,isSupported=SUPPORTED,architecture=SUPPORTED,sli=SUPPORTED,vgpu=SUPPORTED,cc=SUPPORTED,cmp=SUPPORTED,wsl=SUPPORTED
+api_PM_SAMPLING,isSupported=SUPPORTED,architecture=SUPPORTED,sli=SUPPORTED,vgpu=SUPPORTED,cc=SUPPORTED,cmp=SUPPORTED,wsl=SUPPORTED
+pm_counter_availability_size,result=0,error=CUPTI_SUCCESS,size=9184
+pm_counter_availability_fill,result=35,error=CUPTI_ERROR_INSUFFICIENT_PRIVILEGES,size=9184

@@ -1,6 +1,6 @@
 # Development Roadmap
 
-Status: living document. Last revised 2026-12-06 (Phase 0 / M0).
+Status: living document. Last revised 2026-12-06 (Phase 0 / M2).
 
 Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
 
@@ -13,8 +13,8 @@ alignment between Activity and PM Sampling.
 | Milestone | Deliverable | Status |
 |---|---|---|
 | M0 Project Bootstrap | Repo, README, AGENTS.md, .gitignore, docs, branch | [x] |
-| M1 Environment Inspection | `reports/phase0/environment_report.md`, env script | [ ] |
-| M2 Hardware Metric Inventory | capability md + inventory csv/json | [ ] |
+| M1 Environment Inspection | `reports/phase0/environment_report.md`, env script | [x] |
+| M2 Hardware Metric Inventory | capability md + inventory csv/json | [x] (PARTIAL: PM Sampling runtime blocked by counter privileges) |
 | M3 Activity Collector | source, build, `activity_trace.csv`, validation | [ ] |
 | M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [ ] |
 | M5 Dual Collector + Alignment | `aligned_trace.csv`, alignment report, overhead | [ ] |
@@ -35,6 +35,10 @@ Known platform constraints to carry forward:
 - GB10 unified memory; `nvidia-smi` lacks GPU memory usage/clocks/power limit (VERIFIED).
 - CUDA 13.0 deprecates parts of the legacy CUPTI profiling API; use documented 2025.3 interfaces.
 - Device-level PM samples cannot be attributed to a single kernel under concurrency.
+- `RmProfilingAdminOnly: 1` blocks non-root PM Sampling and Nsight Compute counter queries
+  (VERIFIED in M2); M4/M5 need a user-approved access route.
+- No `dram__*` PM Sampling metrics on GB10; L1TEX/LTS counters are the memory proxies (VERIFIED).
+- SM and warp/scheduler metrics cannot share a single-pass PM Sampling config (VERIFIED).
 
 ## Phase 1 — Operator Microbenchmark and Resource Characterization
 

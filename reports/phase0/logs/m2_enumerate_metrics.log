@@ -1,0 +1,9 @@
+chip_name,GB20B
+availability_image_size,9184
+host_init_status,OK,availability_mode,null
+base_metrics,type=COUNTER,count=813
+base_metrics,type=RATIO,count=623
+base_metrics,type=THROUGHPUT,count=60
+total_unique_base_metrics,1496
+wrote,data/phase0/processed/gb10_metric_inventory.csv
+wrote,data/phase0/processed/gb10_metric_inventory.json

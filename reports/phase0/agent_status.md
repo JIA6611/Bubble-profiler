@@ -10,45 +10,54 @@ JIA6611/Bubble-profiler
 phase0/gb10-feasibility
 
 ## Current Milestone
-M1 - Environment Inspection
+M2 - GB10 Metric Capability Inventory
 
 ## Status
-IN_PROGRESS
+IN_PROGRESS (deliverables complete; commit pending)
 
 ## Completed
-- [x] Remote repository checked (empty, public, no prior commits)
-- [x] Local clone created at ~/projects/Bubble-profiler
-- [x] Agent and research documentation scaffolded
-- [x] M0 committed as f34ded671120a2d4f0e4a7fe6def288868bdcd49
-- [x] M0 pushed: main and phase0/gb10-feasibility both on origin
-- [x] Environment inventory script and environment.json generated
+- [x] M0 repository bootstrap, committed f34ded6, pushed
+- [x] M1 environment inspection, committed c292f19, pushed
+- [x] Live Independent Review Protocol added to AGENTS.md (section 11.1)
+- [x] `probe_device_support` built and run: all four profiler APIs SUPPORTED on GB20B
+- [x] Official `pm_sampling` sample run: fails at availability fill with error 35
+- [x] 1,496 base metrics enumerated host-side (`gb10_metric_inventory.csv/json`)
+- [x] 184 derived metrics pass-surveyed (`metric_pass_results.csv`): 122 single-pass
+- [x] Validated 10-metric single-pass set (`pm_sampling_metric_set_v1.txt`)
+- [x] `gb10_metric_capability.md` written with VERIFIED/ASSUMPTION markers
+- [x] Review checkpoint, manifest generator, and evidence logs in place
 
 ## In Progress
-- [ ] M1 environment report commit and push
+- [ ] Commit M2 `phase0(metrics): document GB10 profiling capabilities` and push
 
 ## Latest Findings
-- GPU: NVIDIA GB10, compute capability 12.1, aarch64 SBSA, unified memory.
-- Driver 580.178.04; CUDA 13.0 (V13.0.88); CUPTI 2025.3.1 (API 130001);
-  Nsight Systems 2025.3.2; Nsight Compute 2025.3.1.
-- CUPTI headers: /usr/local/cuda-13.0/targets/sbsa-linux/include (the legacy
-  extras/CUPTI/include path does not exist on this install).
-- `RmProfilingAdminOnly: 1` — performance-counter profiling may require privileges.
-  Largest current risk for PM Sampling; must be tested, not assumed.
-- Network: github.com DNS is misresolved (20.6.7.17, unreachable). origin uses
-  ssh://git@ssh.github.com:443/JIA6611/Bubble-profiler.git.
+- Device support: RANGE_PROFILING, PC_SAMPLING, SASS_METRICS, PM_SAMPLING all SUPPORTED.
+- Runtime PM Sampling is **blocked for the non-root user**:
+  `cuptiPmSamplingGetCounterAvailability` size query OK (9,184 bytes), fill call returns
+  `CUPTI_ERROR_INSUFFICIENT_PRIVILEGES` (35). `ncu --query-metrics` fails `ERR_NVGPUCTRPERM`.
+  Correlated with `RmProfilingAdminOnly: 1`.
+- Host-side enumeration works without privileges: 1,496 base metrics; 122 of 184 tested
+  derived metrics build a 1-pass config image.
+- No `dram__*` metrics on GB10; L1TEX/LTS are the memory proxies.
+- SM + warp metrics cannot share a 1-pass config; Long Scoreboard and MIO Throttle stalls
+  need 2 passes individually.
 
 ## Current Blockers
-- None yet. Profiling-permission risk is tracked; no experiment has been blocked so far.
+- **PM Sampling runtime (M4/M5):** requires a user decision — privileged run, changing
+  `RmProfilingAdminOnly`, or accepting a documented PM-blocked Phase 0. No sudo or system
+  change has been attempted.
 
 ## Latest Commit
-f34ded671120a2d4f0e4a7fe6def288868bdcd49 — chore(init): bootstrap BubbleScope repository
+c292f19bcecab8eca0e1c35507a16cb7f958293b — phase0(env): document GB10 and CUDA environment (M1)
+M2 commit pending at the time of writing.
 
 ## Latest Push Status
-SUCCESS — origin/main and origin/phase0/gb10-feasibility at f34ded6 (verified with ls-remote).
+SUCCESS through c292f19 (M1), verified on origin/phase0/gb10-feasibility.
 
 ## Next Actions
-- Commit and push M1.
-- Begin M2: GB10 metric capability inventory.
+1. Commit and push M2.
+2. Start M3 CUPTI Activity collector (not blocked by counter permissions).
+3. Ask the user for a decision on the PM Sampling permission blocker before M4/M5.
 
 ## Last Updated
-2026-12-06 19:25 (local)
+2026-12-06 19:26 (local)

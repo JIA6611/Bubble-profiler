@@ -1,0 +1,199 @@
+{
+  "branch": "phase0/gb10-feasibility",
+  "files": {
+    ".gitignore": {
+      "sha256": "848edec40d3fce03b146daa4a8b90618e3d97164a60fc12f0dc5053ef4176594",
+      "size_bytes": 865,
+      "status": "complete"
+    },
+    "AGENTS.md": {
+      "sha256": "954b663f49a6640b061b835db0e057809047be2bc5cc8ef79ae10dbbebfa7ea4",
+      "size_bytes": 12397,
+      "status": "complete"
+    },
+    "CMakeLists.txt": {
+      "sha256": "a0b7449e9b7dd16e3c665b9386913488553d973263c58a570d0b57b4fdbc0c92",
+      "size_bytes": 1373,
+      "status": "complete"
+    },
+    "README.md": {
+      "sha256": "54505d9899e82c0a195347cd6c4e769585089bbc0c0d93bb4d47c80cce7ec574",
+      "size_bytes": 5600,
+      "status": "complete"
+    },
+    "data/phase0/processed/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "status": "complete"
+    },
+    "data/phase0/processed/candidate_metrics_ncu_pmsampling.txt": {
+      "sha256": "f9732b576b33740304daeee6473667f949675f3018236e4ada0e504d9f176463",
+      "size_bytes": 9551,
+      "status": "complete"
+    },
+    "data/phase0/processed/environment.json": {
+      "sha256": "d21901d5ee484eb56ff1216c02f42482fafa6d59aee5b945907d3e094c95c53e",
+      "size_bytes": 2411,
+      "status": "complete"
+    },
+    "data/phase0/processed/gb10_metric_inventory.csv": {
+      "sha256": "0ac16e25912b3991df8d4ad6713a0bf4b1670cb5cc7059a37f239007093e5d45",
+      "size_bytes": 190125,
+      "status": "complete"
+    },
+    "data/phase0/processed/gb10_metric_inventory.json": {
+      "sha256": "1bf52af3833b053640954798db58f7df739fa8b197a295cdffd1e83fe1c3c9a8",
+      "size_bytes": 327610,
+      "status": "complete"
+    },
+    "data/phase0/processed/metric_pass_results.csv": {
+      "sha256": "169890d5693231adc68919252deec7469fc0fa6dc52b06f35e35022e32562072",
+      "size_bytes": 14456,
+      "status": "complete"
+    },
+    "data/phase0/processed/pm_sampling_metric_set_v1.txt": {
+      "sha256": "3a6e2c9c4138a9fbfe504cee34c51b71760b0eb5bb2f33ce762ef36fbdbfa9c8",
+      "size_bytes": 659,
+      "status": "complete"
+    },
+    "docs/development_roadmap.md": {
+      "sha256": "703435903e056190b73be6873ad35301871bdcf748881ddc527e087bf93e25ae",
+      "size_bytes": 4172,
+      "status": "complete"
+    },
+    "docs/experiment_plan.md": {
+      "sha256": "dd237d06d11f8ae20f61a3e61f0d2653f21155943a6ac06305137fc4f5ed5164",
+      "size_bytes": 6999,
+      "status": "complete"
+    },
+    "docs/research_scope.md": {
+      "sha256": "59ed00e36c2cdcb8cfbddd97c6d58d45e8e790a3f3aaed735f8fceeaacf85b77",
+      "size_bytes": 5602,
+      "status": "complete"
+    },
+    "docs/system_architecture.md": {
+      "sha256": "e6fe9901fabc4704a9685284d1ae9f0f4dcd41800cf7aaba8c3724a4aa4085a1",
+      "size_bytes": 7567,
+      "status": "complete"
+    },
+    "reports/phase0/agent_status.md": {
+      "sha256": "2ab22cb52c9e8bbc43a17a8784ce15d8bf00907ea8cb0ed096edfed162fcb344",
+      "size_bytes": 2557,
+      "status": "complete"
+    },
+    "reports/phase0/command_history.log": {
+      "sha256": "d4d7c610a6e799f7a08c8313a122d708f49d9fc322740b294ef668a4a4345c39",
+      "size_bytes": 5872,
+      "status": "complete"
+    },
+    "reports/phase0/environment_report.md": {
+      "sha256": "c3660bdb217e8119ded5fd55b90f5ec842d017c34bc2371ca7144f2881288291",
+      "size_bytes": 6998,
+      "status": "complete"
+    },
+    "reports/phase0/findings.md": {
+      "sha256": "202f52f56afdf7429bbfb51f7c1f54b969d623ed2cb5f8d6a45370bda64a6ff8",
+      "size_bytes": 7809,
+      "status": "complete"
+    },
+    "reports/phase0/gb10_metric_capability.md": {
+      "sha256": "c9ca1c829aa6cd84d6bef75e3791d687d071bd49c87eee3cef6aba37f529f66e",
+      "size_bytes": 14824,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m2_device_support_probe.log": {
+      "sha256": "212e5830a72b6ce533f0c0d43476a6abc13f02e98893e46ddd588f6bae559488",
+      "size_bytes": 798,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m2_enumerate_metrics.log": {
+      "sha256": "0775dd5da41905c6640f7a46c1d577487058d460eaa9e990f7554ccc26d6a8a4",
+      "size_bytes": 336,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m2_metric_pass_survey.log": {
+      "sha256": "9443b792ef7e909193683966358498848d80a6b22d49086e1ce73b225d3fdebe",
+      "size_bytes": 196,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m2_metric_set_test.log": {
+      "sha256": "5969009cec481fb1925438a2d1b629d4052a63437999aabbb7da90d6e2e965cb",
+      "size_bytes": 980,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m2_official_sample_query.log": {
+      "sha256": "6a0d91ff6edba9e11920d85986109cad922a3f3b7a1656e41c813b52748be601",
+      "size_bytes": 181,
+      "status": "complete"
+    },
+    "reports/phase0/review_checkpoint.md": {
+      "sha256": "2723a125e8e63c942a57e307176cb883a250d6a4cfc6c9e1310518e571f713d4",
+      "size_bytes": 4457,
+      "status": "complete"
+    },
+    "scripts/phase0/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "status": "complete"
+    },
+    "scripts/phase0/env_check.sh": {
+      "sha256": "cab9209db32341df5098f02563db30d1568f0db000d420b902b7c64b443f37f8",
+      "size_bytes": 5522,
+      "status": "complete"
+    },
+    "scripts/phase0/update_review_manifest.py": {
+      "sha256": "a11184874b091eb4b154e4b8d565cc3fadfdfbaf9bf26f7c8995d86be8697de7",
+      "size_bytes": 4967,
+      "status": "complete"
+    },
+    "scripts/phase0/validate_metric_sets.sh": {
+      "sha256": "fbf473e05d3bab92d6ab5b402004e246a039ec7aee5b6501ab9786b21f2f4a4f",
+      "size_bytes": 2884,
+      "status": "complete"
+    },
+    "src/phase0/activity_collector/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "status": "complete"
+    },
+    "src/phase0/dual_collector/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "status": "complete"
+    },
+    "src/phase0/metric_inventory/CMakeLists.txt": {
+      "sha256": "4fa0c04ae68b4ed6416592f10946a03ba2af6f084991020378d6454ece7c0ad8",
+      "size_bytes": 441,
+      "status": "complete"
+    },
+    "src/phase0/metric_inventory/enumerate_metrics.cu": {
+      "sha256": "40c34b9b5cdd0e6d358be12514e72a18c65650160c3aca73b493832c1c5d19b9",
+      "size_bytes": 17428,
+      "status": "complete"
+    },
+    "src/phase0/metric_inventory/probe_device_support.cu": {
+      "sha256": "c521a9019453904b2339edfaef8f5b9b37203304f41fc91ed28accd4d4febb02",
+      "size_bytes": 5634,
+      "status": "complete"
+    },
+    "src/phase0/pm_sampling_collector/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "status": "complete"
+    },
+    "tests/phase0/.gitkeep": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "status": "complete"
+    }
+  },
+  "files_in_progress": [],
+  "generated_at": "2026-12-06T19:25:23+08:00",
+  "head_commit": "c292f19bcecab8eca0e1c35507a16cb7f958293b",
+  "head_subject": "phase0(env): document GB10 and CUDA environment",
+  "host": "spark-76b8",
+  "incomplete_logs": [],
+  "oversized_files_skipped": [],
+  "schema": "bubblescope.review_manifest.v1",
+  "worktree_dirty": true
+}

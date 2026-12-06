@@ -50,10 +50,12 @@ data/phase0/raw/*
 !data/phase0/raw/.gitkeep
 !data/phase0/raw/README.md
 
-# Logs (command_history.log is intentionally tracked)
+# Logs (command_history.log and Phase 0 evidence logs are intentionally tracked)
 logs/
 *.log
 !reports/phase0/command_history.log
+!reports/phase0/logs/
+!reports/phase0/logs/**
 
 # Temporary files
 *.tmp

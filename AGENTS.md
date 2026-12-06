@@ -167,13 +167,72 @@ Otherwise the phase is PARTIAL PASS (with an alternative route) or BLOCKED (with
 
 ## 11. Multi-Agent Collaboration
 
-- **Claude Code (this agent)**: environment work, implementation, experiments, commits, pushes.
-- **Codex (Mac)**: independent reviewer reading only pushed GitHub commits.
-- Do not edit the same code concurrently. The executing agent owns the working tree.
+- **Claude Code (this agent / executor)**: environment work, implementation, experiments,
+  commits, pushes. Owns the DGX working tree.
+- **Codex (Mac / independent reviewer)**: reviews the live DGX working tree over SSH, not only
+  pushed commits. The user relays findings; the two agents never edit the same file at once.
 - Reviewer comments are recorded and analyzed by the user; do not auto-apply changes to core
   experimental code based on review comments without user approval.
 - On a P0-level issue (invalidates conclusions), pause dependent experiments and report to the user.
 - Reports and source code must stay in sync at every pushed commit.
+
+### 11.1 Live Independent Review Protocol (normative)
+
+The reviewer must always be able to inspect a consistent, current snapshot of the working tree,
+including work that is not yet committed.
+
+Required artifacts (all under `reports/phase0/` unless noted):
+
+| Artifact | Purpose |
+|---|---|
+| `agent_status.md` | Current milestone, task, commit, push status, blockers, next action |
+| `review_checkpoint.md` | Human-readable snapshot of what is done, running, and pending |
+| `review_manifest.json` | Machine-readable file list with SHA256 sums and completion state |
+| `command_history.log` | Append-only command log with outcomes |
+| `findings.md` | Running VERIFIED / ASSUMPTION / RECOMMENDATION / LIMITATION log |
+| `logs/` | Captured stdout/stderr of builds, probes, and experiments |
+
+Update triggers — refresh the checkpoint artifacts after **every** logical subtask, compile,
+experiment, or key result, not only at milestone boundaries. When a triggered update is not
+possible, record the reason in `agent_status.md`.
+
+`review_checkpoint.md` must contain:
+
+1. Current milestone and task.
+2. Exact last completed step.
+3. Files created/modified since the previous checkpoint.
+4. Commands run since the previous checkpoint, with outcomes.
+5. Current build/test status.
+6. Experiments in progress, with their log files.
+7. Known blockers.
+8. What the reviewer should inspect first.
+9. Explicitly incomplete or unverified items.
+10. Timestamp and commit/branch of the snapshot.
+
+`review_manifest.json` must contain the schema version, snapshot timestamp, branch, HEAD commit,
+`files` mapping path → `{sha256, size, status}`, `files_in_progress`, and `incomplete_logs`.
+Status values: `complete`, `in_progress`, `incomplete`. A file being written must be listed in
+`files_in_progress`; a log capturing a still-running process must be listed in
+`incomplete_logs`.
+
+Atomic-write and consistency rules:
+
+- Write Markdown and JSON to a temporary file in the same directory, then `mv` it into place.
+- Never leave a partially written `.md` or `.json` visible to the reviewer.
+- Append to `command_history.log` with a single append write; never rewrite history.
+- CSV files are marked ready in the manifest only after the writer has flushed and closed them.
+- The executing agent must not edit files while the reviewer holds them; if the reviewer starts
+  inspecting, finish the current atomic write and record the state.
+
+Review severity handling:
+
+- **P0** (invalidates a conclusion, falsifies data, or creates a safety/security risk): stop
+  dependent experiments, record the issue in `findings.md`, and report to the user. Resume only
+  after the user approves the resolution.
+- **P1** (material correctness or reproducibility issue): fix before the next milestone commit.
+- **P2** (style, documentation, minor efficiency): record and schedule; does not block.
+
+All Git, evidence, and safety rules in Sections 4, 7, 8, and 9 remain in force unchanged.
 
 ## 12. Current Verified Environment
 
