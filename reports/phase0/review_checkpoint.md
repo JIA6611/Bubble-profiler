@@ -5,7 +5,7 @@ Snapshot for the Live Independent Review Protocol (AGENTS.md section 11.1).
 ## 1. Current Milestone and Task
 
 - Milestone: **M6 — Phase 0 Completion**, verdict **PARTIAL PASS**
-- Task: commit and push `phase0(report): complete GB10 feasibility evaluation`.
+- Task: M6 committed and pushed; Phase 0 closed as PARTIAL PASS.
 
 ## 2. Last Completed Step
 
@@ -79,12 +79,11 @@ None. No counter-based experiment can proceed without a permission decision.
 - Running Activity+PM coexistence; fused `aligned_trace.csv`.
 - PC Sampling / Range Profiling success paths under privilege.
 - PM and both-enabled overhead.
-- M6 commit/push pending at snapshot time.
 
 ## 10. Snapshot Metadata
 
 - Timestamp: 2026-12-06 19:41 (Asia/Shanghai)
 - Branch: `phase0/gb10-feasibility`
-- HEAD at snapshot: `6b861ee` (M5)
-- Working tree: M6 changes uncommitted at snapshot
+- HEAD at snapshot: `11f251c` (M6, pushed)
+- Working tree: final review snapshot commit pending at snapshot
 - Manifest: `reports/phase0/review_manifest.json`

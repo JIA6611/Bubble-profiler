@@ -14,7 +14,7 @@ M6 - Phase 0 Completion — **PARTIAL PASS**
 
 ## Status
 PHASE 0 COMPLETE (PARTIAL PASS) — Activity and Activity↔host alignment verified;
-counter-based profiling (PM, PC, Range) blocked by privileges; M6 commit pending
+counter-based profiling (PM, PC, Range) blocked by privileges; M6 committed and pushed
 
 ## Completed
 - [x] M0 repository bootstrap, committed f34ded6, pushed
@@ -36,7 +36,7 @@ counter-based profiling (PM, PC, Range) blocked by privileges; M6 commit pending
 - [x] README and roadmap updated with Phase 0 result and Phase 1 guidance
 
 ## In Progress
-- [ ] Commit and push M6 `phase0(report): complete GB10 feasibility evaluation`
+- [ ] None. Awaiting user decision on counter privileges before counter-based work.
 
 ## Key Results
 - GPU: NVIDIA GB10 (GB20B), CC 12.1; driver 580.178.04; CUDA 13.0; CUPTI 2025.3.1.
@@ -56,18 +56,16 @@ counter-based profiling (PM, PC, Range) blocked by privileges; M6 commit pending
 - No fused Activity+PM trace, PM timestamp domain, or PM overhead exists.
 
 ## Latest Commit
-6b861ee — phase0(alignment): validate Activity and PM Sampling fusion (M5)
-M6 commit pending at the time of writing.
+11f251c — phase0(report): complete GB10 feasibility evaluation (M6)
 
 ## Latest Push Status
-SUCCESS — origin/phase0/gb10-feasibility at 6b861ee (M5).
+SUCCESS — origin/phase0/gb10-feasibility at 11f251c (M6).
 
 ## Next Actions
-1. Commit and push M6.
-2. User decision on counter privileges for PM/PC/Range collection.
-3. If approved: run the 4-configuration × ≥10-rep fusion matrix and complete PM
+1. User decision on counter privileges for PM/PC/Range collection.
+2. If approved: run the 4-configuration × ≥10-rep fusion matrix and complete PM
    timestamp/sample validation, then update the final report.
-4. Phase 1 may begin on Activity-only microbenchmarks without waiting.
+3. Phase 1 may begin on Activity-only microbenchmarks without waiting.
 
 ## Last Updated
 2026-12-06 19:40 (local)
