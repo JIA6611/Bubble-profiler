@@ -83,3 +83,5 @@
 - [M6] python3 scripts/phase0/analyze_overhead.py --root .../overhead_m6 -> exit 0; wall +4.45%
 - [M6] git commit "phase0(report): complete GB10 feasibility evaluation" -> 11f251c
 - [M6] git push origin phase0/gb10-feasibility -> exit 0 (6b861ee..11f251c)
+- [M6] git commit "phase0(report): record final review snapshot" -> c9e569c
+- [M6] git push origin phase0/gb10-feasibility -> exit 0 (11f251c..c9e569c)

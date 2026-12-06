@@ -56,10 +56,10 @@ counter-based profiling (PM, PC, Range) blocked by privileges; M6 committed and 
 - No fused Activity+PM trace, PM timestamp domain, or PM overhead exists.
 
 ## Latest Commit
-11f251c — phase0(report): complete GB10 feasibility evaluation (M6)
+c9e569c — phase0(report): record final review snapshot (after M6 11f251c)
 
 ## Latest Push Status
-SUCCESS — origin/phase0/gb10-feasibility at 11f251c (M6).
+SUCCESS — origin/phase0/gb10-feasibility at c9e569c (final review snapshot).
 
 ## Next Actions
 1. User decision on counter privileges for PM/PC/Range collection.
