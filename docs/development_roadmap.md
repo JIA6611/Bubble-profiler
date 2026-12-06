@@ -1,6 +1,6 @@
 # Development Roadmap
 
-Status: living document. Last revised 2026-12-06 (Phase 0 / M2).
+Status: living document. Last revised 2026-12-06 (Phase 0 complete, PARTIAL PASS).
 
 Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
 
@@ -18,19 +18,21 @@ alignment between Activity and PM Sampling.
 | M3 Activity Collector | source, build, `activity_trace.csv`, validation | [x] |
 | M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [!] implemented; runtime blocked by counter privileges |
 | M5 Dual Collector + Alignment | dual collector, clock-offset probe, alignment report | [!] partial: Activity↔host verified (offset 0 ±8 ns); PM fusion blocked by counter privileges |
-| M6 Phase 0 Completion | final report, repro scripts, README update, Phase 1 recommendation | [ ] |
+| M6 Phase 0 Completion | deep-profiling survey, overhead, final report, Phase 1 recommendation | [x] PARTIAL PASS (counter paths blocked) |
 
 Exit criteria:
 
-- [ ] Environment and metric capability documented with evidence.
-- [ ] Activity collector runs; kernel timeline validated.
-- [ ] PM Sampling collector runs, or blocker evidenced.
+- [x] Environment and metric capability documented with evidence.
+- [x] Activity collector runs; kernel timeline validated.
+- [x] PM Sampling collector runs, or blocker evidenced (blocker evidenced; no samples).
 - [!] Dual collection works in one process (or conflict evidenced) — PM initialization
   failure is isolated from Activity (verified); running coexistence blocked.
 - [x] Timestamp relation measured: CUPTI → CLOCK_REALTIME offset median 0 ns, p05/p95
   ±8 ns; Activity↔host launch pairing median 22.6 µs.
-- [ ] Overhead measured (>= 10 runs/config).
-- [ ] Final verdict PASS / PARTIAL PASS / BLOCKED.
+- [!] Overhead measured (>= 10 runs/config) for none and Activity (10 each); PM and
+  both-enabled blocked.
+- [x] Final verdict published: **PARTIAL PASS**. See
+  `reports/phase0/final_feasibility_report.md`.
 
 Known platform constraints to carry forward:
 
@@ -44,6 +46,8 @@ Known platform constraints to carry forward:
 - CUPTI Activity works for the non-root user; PM Sampling does not (VERIFIED in M2/M3).
 - Activity timestamps are CLOCK_REALTIME ns on this host: median offset 0 ns, p05/p95
   ±8 ns (VERIFIED in M5). PM Sampling timestamp domain remains unmeasured while blocked.
+- PC Sampling enable/configure succeed (36 stall reasons) but Start fails with the same
+  permission error; Range Profiling fails at counter availability (VERIFIED in M6).
 
 ## Phase 1 — Operator Microbenchmark and Resource Characterization
 

@@ -12,13 +12,13 @@
       "status": "complete"
     },
     "CMakeLists.txt": {
-      "sha256": "20602fa2045c9ab6a987791529d10fd30245966fe9e5599913fa4c097cbb63e2",
-      "size_bytes": 1593,
+      "sha256": "f011f0712fd32148883483e629a368ac11e99390abf0d081bbcc59682cdd5b27",
+      "size_bytes": 1637,
       "status": "complete"
     },
     "README.md": {
-      "sha256": "54505d9899e82c0a195347cd6c4e769585089bbc0c0d93bb4d47c80cce7ec574",
-      "size_bytes": 5600,
+      "sha256": "fef13bc93c12d54f2b1c0968e3b31c81111a8bbcc7f1deaa1856bef2c03fbc33",
+      "size_bytes": 6465,
       "status": "complete"
     },
     "data/phase0/processed/.gitkeep": {
@@ -81,6 +81,21 @@
       "size_bytes": 9551,
       "status": "complete"
     },
+    "data/phase0/processed/deep_profiling_m6/combined_pc_then_range_probe.json": {
+      "sha256": "514a512701ad5c4982fa8e9d2a2de45f3487445b2aa7a0124f4e1d5849d6a14e",
+      "size_bytes": 1005,
+      "status": "complete"
+    },
+    "data/phase0/processed/deep_profiling_m6/pc_sampling_probe.json": {
+      "sha256": "e05367cf7d811ee0d981461e0f45a5831112b2ea0d280215b79ab8478b205f8c",
+      "size_bytes": 988,
+      "status": "complete"
+    },
+    "data/phase0/processed/deep_profiling_m6/range_profiling_probe.json": {
+      "sha256": "b137940a4183309136986ecc6cdd956b81d777417f77831a1aff69214c92fc9c",
+      "size_bytes": 987,
+      "status": "complete"
+    },
     "data/phase0/processed/environment.json": {
       "sha256": "d21901d5ee484eb56ff1216c02f42482fafa6d59aee5b945907d3e094c95c53e",
       "size_bytes": 2411,
@@ -101,6 +116,261 @@
       "size_bytes": 14456,
       "status": "complete"
     },
+    "data/phase0/processed/overhead_m6/activity/run_1/activity_summary.json": {
+      "sha256": "63f6a6e893a7cbc90fffa4a55b721c4ec644e2121e750efb616a1e3a5e32bc23",
+      "size_bytes": 1011,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_1/activity_trace.csv": {
+      "sha256": "c6a1531b44cd020c880f801cf00bf83257a9f7b79f13f1a4e361a2f941da67f8",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_1/host_phases.csv": {
+      "sha256": "e4ad2fd8a3d34edba09fe72e0fa979452ac1dd703826b76cb613fd7560b787e4",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_10/activity_summary.json": {
+      "sha256": "506fcd2f882bd1dd51f0c4408f1a6350029809db42d4c3eb3941a81f78844869",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_10/activity_trace.csv": {
+      "sha256": "cba683d4ad5df5e4bc611eb1a706d70168055fe9f20926928bdc0ea56d92a732",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_10/host_phases.csv": {
+      "sha256": "a3a7785a081241feff38ac42f5faaa86906937af72e4749b8eb05870ac5db922",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_2/activity_summary.json": {
+      "sha256": "94b250218f0a74b38f6139febf9e486268fa4d1f08230caca9838f2fec2afc97",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_2/activity_trace.csv": {
+      "sha256": "1083dd35d411eaace0651f62722c0e94f2ffe7e5e207917b4cb8ebe1569500e7",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_2/host_phases.csv": {
+      "sha256": "1de0fd764eafd4b19b186470a4e45b5ab2403ce099a76bf0c5b452820feb629c",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_3/activity_summary.json": {
+      "sha256": "07c7f72070fcb31f3b20281b7af97fd6b87724d226868ef6a62b2b4ffbb7ed1e",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_3/activity_trace.csv": {
+      "sha256": "4cc589f24cede07c06937d85ef030306a513cbedfddaf1a8131a4cc445569d54",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_3/host_phases.csv": {
+      "sha256": "65edf44e837fb3e800f1e9caebe85dd27e105735a4d1c064289c050436c07a64",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_4/activity_summary.json": {
+      "sha256": "0d3987d72bac0253a63b6e69130b5fdf0a5ed75ef2eb536e189d7b496ead5e04",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_4/activity_trace.csv": {
+      "sha256": "7adfc2ddbe2a079b9d3771ad0280cbaf4e9da6965e5e947350a39c75e343545a",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_4/host_phases.csv": {
+      "sha256": "9ec798def4678f7163b966e9779989d014a29e8ac87cffeebb3837f7e067e1c4",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_5/activity_summary.json": {
+      "sha256": "c37336d895b7d9fce179f94fee6ec025bd1d974ba9f9dc724f9a2778c7d26d8e",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_5/activity_trace.csv": {
+      "sha256": "baa0fdd81a567c1e43fb4658ff992a6dfce13e406c17686d703a5e18aa613a34",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_5/host_phases.csv": {
+      "sha256": "b979f74bf01945abdc612845d5c42f0137aa1020dfe570e5dc33a987200a482e",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_6/activity_summary.json": {
+      "sha256": "53e36ea39ff1f7ffc8f95589e66ad9b3a6772981192a2a5693dcbd1cc17fa665",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_6/activity_trace.csv": {
+      "sha256": "07329ad1b16c7804fbc7fd9b959f740215f19791b6d5913803ff1d3049b3fac6",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_6/host_phases.csv": {
+      "sha256": "2afbbe616d4787cbd9921dd1c160013b5ea8b11c73b47e133b4c24ec7d59ebfa",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_7/activity_summary.json": {
+      "sha256": "b2555b9eab5bf8634aa2df426679434ec4e84b54082ba17cb89234fc557df6ea",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_7/activity_trace.csv": {
+      "sha256": "cc08d3fa28140240a2afc5152366526e738ff08b88e54971e8c696dde66b3a83",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_7/host_phases.csv": {
+      "sha256": "c79d00616877c1c9d20214c6ddefa9156baf4dd429c6a33b0f0e37401c811908",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_8/activity_summary.json": {
+      "sha256": "16a10c21b0a4a79219ba65487f40dce5900bd657d3d995d7c7ca9f3c26c4f165",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_8/activity_trace.csv": {
+      "sha256": "0a56d7156c43556da26760dafac2c1b0de1d26c001b920489dd17350da6d6801",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_8/host_phases.csv": {
+      "sha256": "893eff2a1a16dfd539c443d11a28dba8678af4399b1d5f99bfa34246df8f0f0c",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_9/activity_summary.json": {
+      "sha256": "7b5384806c23b8e1798366980af205e961566c33c3c87a8bbcf850271ac5b01f",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_9/activity_trace.csv": {
+      "sha256": "f633ffe3995aabfe2f47b8181cd1480bfc2ea97fff5756d3eddacd2848328eae",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/activity/run_9/host_phases.csv": {
+      "sha256": "bd98911519756bdfb20bab9225749a5e2a5c2d33d1524e5ae210fda7e5af77a9",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_1/host_phases.csv": {
+      "sha256": "48cb7654d0ac34821f81a5b0ed0d89f8346d522048c1bbd2002b865edf24cfcd",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_1/workload_summary.json": {
+      "sha256": "d888df1e43e7a923287da16d97ad02551a6bdb58674d90745a9b6abf3d7b67aa",
+      "size_bytes": 256,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_10/host_phases.csv": {
+      "sha256": "ea58671d0dab14aae4527916ddaee0d988052fe7d01a260b937c7bb5a1f694b3",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_10/workload_summary.json": {
+      "sha256": "1692a1364b581a4487624241c1c81b8f801e3b3146f923c81874e14107449454",
+      "size_bytes": 256,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_2/host_phases.csv": {
+      "sha256": "4d54093247165ca95e2a9bf0160b041e92dd438d0ea6dc3d6e0b804e12971283",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_2/workload_summary.json": {
+      "sha256": "43ce70be5a7135a70235dd60da8b969b5a47047e35c30eccf60657790a460ed9",
+      "size_bytes": 256,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_3/host_phases.csv": {
+      "sha256": "5366e1e89aa88ca345601c3f79d2d2cf7af4d794d07919016bb1f36d258415be",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_3/workload_summary.json": {
+      "sha256": "700d148d9b409919a8d96a660102915316268b7936abda351b5c0bc33d83f01b",
+      "size_bytes": 256,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_4/host_phases.csv": {
+      "sha256": "568a4a52cb7ac56f8569fa8b03504828b7c021558ccbb2a7d81c56a22d2bc7d6",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_4/workload_summary.json": {
+      "sha256": "b0a24418984ece05813c9b10dc5441af358847f4b9a386641fdcf4adb0f131fa",
+      "size_bytes": 256,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_5/host_phases.csv": {
+      "sha256": "e9b66ff19a1c1ea122c87598a46ae81c08ce14ebff3215ae81574a6dd9c0be26",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_5/workload_summary.json": {
+      "sha256": "bc55d382cfce65ac45b57358e1d1d6becf077122a224b31c4d90993210ec837c",
+      "size_bytes": 255,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_6/host_phases.csv": {
+      "sha256": "205d3a6e70b6e55fb43206547d39e73abf32416492f2b5b644f0421ebe3a879b",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_6/workload_summary.json": {
+      "sha256": "b69a57806f53b998646c6341315d202f0a2d44402126dd99d2b09aa3f2f27eac",
+      "size_bytes": 254,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_7/host_phases.csv": {
+      "sha256": "d7a699613695b762ff48d6c4b70d8a1e632a44ed31f0ae6d37a2e2f380147973",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_7/workload_summary.json": {
+      "sha256": "69856bc6eed8d55b712341452b4218ec008018579f576ac224dd9533fcbe45ec",
+      "size_bytes": 256,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_8/host_phases.csv": {
+      "sha256": "c126b6d90985f9df04ec18f5358bcc9b8871f904053a873c277f8f5b8f53ad9d",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_8/workload_summary.json": {
+      "sha256": "6f57aa351cedd59b0c25e137844a709b75373a67f84064390d5c69a388c9d608",
+      "size_bytes": 255,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_9/host_phases.csv": {
+      "sha256": "24244556a00ea0ef87b95db271d335176050e9bb413910c2e6dfe5b67828ad9f",
+      "size_bytes": 995,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/none/run_9/workload_summary.json": {
+      "sha256": "0f8e2831adc413f03b1a7f056ed0f7e487f412b6c2d964c7149cae6079acfae7",
+      "size_bytes": 256,
+      "status": "complete"
+    },
+    "data/phase0/processed/overhead_m6/overhead_summary.json": {
+      "sha256": "037cdf573b7ea9a2ae13f7a9e2cf3c946d6105aa74ae61f45c018f404818c99e",
+      "size_bytes": 3938,
+      "status": "complete"
+    },
     "data/phase0/processed/pm_sampling_m4/pm_sampling_summary.json": {
       "sha256": "3c4c6c7885a35fd734469e2f183d5cb3b9e72bec1ecfe48e7cbf1094a019ccce",
       "size_bytes": 1342,
@@ -112,8 +382,8 @@
       "status": "complete"
     },
     "docs/development_roadmap.md": {
-      "sha256": "7af028f931e0c7d707ddb2f3f84bd0d0106c66ef3e3522640f9b514b7a916810",
-      "size_bytes": 4777,
+      "sha256": "3271b1c82e2ddf080ba35cf8275270386e473074f5ff12f676b3349ae50918be",
+      "size_bytes": 5152,
       "status": "complete"
     },
     "docs/experiment_plan.md": {
@@ -137,13 +407,18 @@
       "status": "complete"
     },
     "reports/phase0/agent_status.md": {
-      "sha256": "e565429589505c0cfbf35e87f62ed50398cb040fc912c26b7a9f72579425056c",
-      "size_bytes": 4063,
+      "sha256": "636d360bab249d4e10c9d7946bdb0538d3a407eb9e9a9c094bdbb44d9c1446c0",
+      "size_bytes": 3356,
       "status": "complete"
     },
     "reports/phase0/command_history.log": {
-      "sha256": "10008c18dc23e765bd877c3f189535dfb8949013ee42151c0565296b32156964",
-      "size_bytes": 8794,
+      "sha256": "d51661aea02df8fd4325f0c125a5f2611f72c1897cc0feda5f0197e14d247da8",
+      "size_bytes": 9683,
+      "status": "complete"
+    },
+    "reports/phase0/deep_profiling_capability.md": {
+      "sha256": "5006174fe184544840a85cd7a6d5f613dd6f89080ea5d8bd449ffba4ced32769",
+      "size_bytes": 6985,
       "status": "complete"
     },
     "reports/phase0/environment_report.md": {
@@ -151,9 +426,14 @@
       "size_bytes": 6998,
       "status": "complete"
     },
+    "reports/phase0/final_feasibility_report.md": {
+      "sha256": "fe0c2e822a93c5ebc4b533fc0822ce435de7d0d0d261a2e40e459c89f7b6c3ef",
+      "size_bytes": 15579,
+      "status": "complete"
+    },
     "reports/phase0/findings.md": {
-      "sha256": "8a81cc345def0ee3f3884dbc849a643cd69bfecf4415be1e5c0f70d70ad9fa03",
-      "size_bytes": 14320,
+      "sha256": "0d8119c1383efa46236075415cf36f3fa5cebcc775e7f1cabf8570a0374f01d4",
+      "size_bytes": 16762,
       "status": "complete"
     },
     "reports/phase0/gb10_metric_capability.md": {
@@ -221,14 +501,64 @@
       "size_bytes": 116,
       "status": "complete"
     },
+    "reports/phase0/logs/m6_combined_pc_then_range_attempt.log": {
+      "sha256": "514a512701ad5c4982fa8e9d2a2de45f3487445b2aa7a0124f4e1d5849d6a14e",
+      "size_bytes": 1005,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m6_ncu_query_metrics.log": {
+      "sha256": "9338e477138916c0ca272b08a6256a97ad03d3f3a622188ef51a9077e611f4f9",
+      "size_bytes": 276,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m6_nsight_versions.log": {
+      "sha256": "ca6c9d18655d2de4ad81db30f5f3f373b35ea891445f967b82e7b573e0381685",
+      "size_bytes": 202,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m6_nsys_probe.log": {
+      "sha256": "8b37a309c8a974eacf33fb5abd81259c9a5d0e5b7badc766b999f5bb24ac3ffe",
+      "size_bytes": 765,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m6_overhead_activity.log": {
+      "sha256": "334d2d83618e436099844f9cf2c483fd2c6e63d64a85415ee86bc8edc2a16a7c",
+      "size_bytes": 3281,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m6_overhead_analysis.log": {
+      "sha256": "0d641d5b479d9aaf2aef778d3867bd627cc18fe98665875d2a79aed8ff6158b6",
+      "size_bytes": 330,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m6_overhead_none.log": {
+      "sha256": "3e001f94b501d39767579dd5f81db197f8d95c35d1a0e3345f1f60dec3a5ca96",
+      "size_bytes": 1491,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m6_pc_probe.log": {
+      "sha256": "e05367cf7d811ee0d981461e0f45a5831112b2ea0d280215b79ab8478b205f8c",
+      "size_bytes": 988,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m6_range_probe.log": {
+      "sha256": "b137940a4183309136986ecc6cdd956b81d777417f77831a1aff69214c92fc9c",
+      "size_bytes": 987,
+      "status": "complete"
+    },
+    "reports/phase0/overhead_evaluation.md": {
+      "sha256": "62b94c352eec1d2ccd8c8157bec3b984ed6f85f9427b7f5bba1892710bf2d62b",
+      "size_bytes": 4545,
+      "status": "complete"
+    },
     "reports/phase0/pm_sampling_validation.md": {
       "sha256": "10394bcf79159dc99a274ca34134aaa82d3021306b9322693ef6b36c21385ac4",
       "size_bytes": 6496,
       "status": "complete"
     },
     "reports/phase0/review_checkpoint.md": {
-      "sha256": "06becae88b3f681731101ea472dd43deffeb53cfb22d0a7e63fc90e3fd6dd075",
-      "size_bytes": 4195,
+      "sha256": "d128913dfcb741fd296c14b2a0786905193de4dbebb16eb63fd25e886b005b62",
+      "size_bytes": 3803,
       "status": "complete"
     },
     "reports/phase0/timestamp_alignment.md": {
@@ -246,6 +576,11 @@
       "size_bytes": 6362,
       "status": "complete"
     },
+    "scripts/phase0/analyze_overhead.py": {
+      "sha256": "0ab882a9efd3256172cb01d420914b1ea2814183d48b296067007c661f9064a0",
+      "size_bytes": 6423,
+      "status": "complete"
+    },
     "scripts/phase0/env_check.sh": {
       "sha256": "cab9209db32341df5098f02563db30d1568f0db000d420b902b7c64b443f37f8",
       "size_bytes": 5522,
@@ -254,6 +589,11 @@
     "scripts/phase0/run_activity_experiment.sh": {
       "sha256": "d9469364caa89947ab09979cf1f179e430721da5dbd89220ed1814b8f612c356",
       "size_bytes": 1029,
+      "status": "complete"
+    },
+    "scripts/phase0/run_overhead_experiment.sh": {
+      "sha256": "d627a6396bbfd05aa7c23fcfa035d88887b09169c85f86a0148c0e6b63f4b53c",
+      "size_bytes": 1678,
       "status": "complete"
     },
     "scripts/phase0/update_review_manifest.py": {
@@ -289,6 +629,16 @@
     "src/phase0/alignment/clock_offset_probe.cu": {
       "sha256": "a3b469585e70bf068ea327e75bff83966e5e77175b2dca7a814a8b30eb786068",
       "size_bytes": 8066,
+      "status": "complete"
+    },
+    "src/phase0/deep_profiling/CMakeLists.txt": {
+      "sha256": "51fb11ee6c18248bbc8aacfcc263798d5f45f58d78dc87fe937248b66af0ea10",
+      "size_bytes": 241,
+      "status": "complete"
+    },
+    "src/phase0/deep_profiling/deep_profiling_probe.cu": {
+      "sha256": "e792f8c5864cd898d93719aba810b2288401313ebf7300105cf89eb6f62bd21d",
+      "size_bytes": 15816,
       "status": "complete"
     },
     "src/phase0/dual_collector/.gitkeep": {
@@ -337,8 +687,8 @@
       "status": "complete"
     },
     "src/phase0/workload/CMakeLists.txt": {
-      "sha256": "32c4436f61ee54ff0144c4afa45b4642833d112d68e39018db333de205c9aa74",
-      "size_bytes": 235,
+      "sha256": "7618513962f52c694c5c1ba4699dd5f06da3f78887d4f326f9435bc9540016ab",
+      "size_bytes": 362,
       "status": "complete"
     },
     "src/phase0/workload/controlled_workload.cu": {
@@ -349,6 +699,11 @@
     "src/phase0/workload/controlled_workload.h": {
       "sha256": "96fd41ab2861c5cdcdff0c7f2db6af8216b00396d2bed92ed20d22628fdd9d31",
       "size_bytes": 1311,
+      "status": "complete"
+    },
+    "src/phase0/workload/workload_runner.cu": {
+      "sha256": "3109401603a5ae7ea80eda5217b8e2f042c4dad02a55e2c120ab4cc39c97bb34",
+      "size_bytes": 3834,
       "status": "complete"
     },
     "tests/phase0/.gitkeep": {
@@ -363,11 +718,11 @@
     }
   },
   "files_in_progress": [
-    "M5 commit/push pending"
+    "M6 commit/push pending"
   ],
-  "generated_at": "2026-12-06T19:33:05+08:00",
-  "head_commit": "ec8b4ffc0a916e5576e13a52ba714dc3e2e5a885",
-  "head_subject": "phase0(pmsampling): implement CUPTI PM collector",
+  "generated_at": "2026-12-06T19:37:59+08:00",
+  "head_commit": "6b861eea24ae1071566055c3dac56be42afc0b1b",
+  "head_subject": "phase0(alignment): validate Activity and PM Sampling fusion",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

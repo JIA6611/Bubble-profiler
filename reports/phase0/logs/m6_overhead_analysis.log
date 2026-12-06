@@ -1,0 +1,5 @@
+config       compute_ms  memory_ms     gap_ms    wall_ms
+none              6.878      0.521      5.388     72.011
+activity          6.897      0.525      5.450     75.214
+delta: compute +0.27%, memory +0.88%, gap +1.15%, wall +4.45%
+wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/overhead_summary.json

@@ -1,0 +1,30 @@
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_1/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=61053319
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=61.05 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_2/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=61465923
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=61.47 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_3/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=60389335
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.39 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_4/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=60865242
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.87 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_5/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=60523730
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.52 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_6/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=60528179
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.53 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_7/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=61401900
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=61.40 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_8/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=60982844
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.98 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_9/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=61308668
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=61.31 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m6/activity/run_10/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=61048697
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=61.05 ms, timestamps consistent with Unix-epoch ns

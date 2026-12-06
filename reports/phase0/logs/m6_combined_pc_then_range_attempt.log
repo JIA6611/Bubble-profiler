@@ -1,0 +1,8 @@
+{
+  "schema": "bubblescope.deep_profiling_probe.v1",
+  "generated_at": "2026-12-06T11:34:42Z",
+  "host": "spark-76b8",
+  "chip_name": "",
+  "pc_sampling": {"enable": {"code": 0, "string": "CUPTI_SUCCESS"}, "configured": {"code": 0, "string": "CUPTI_SUCCESS"}, "started": {"code": 35, "string": "CUPTI_ERROR_INSUFFICIENT_PRIVILEGES"}, "stopped": {"code": -1, "string": "NOT_CALLED"}, "get_data": {"code": -1, "string": "NOT_CALLED"}, "disable": {"code": 999, "string": "CUPTI_ERROR_UNKNOWN"}, "stall_reason_count": 36, "total_samples": 0, "dropped_samples": 0, "non_user_kernel_samples": 0, "total_pcs": 0, "remaining_pcs": 0, "hardware_buffer_full": false, "first_function": "", "first_function_samples": 0},
+  "range_profiling": {"profiler_initialize": {"code": 15, "string": "CUPTI_ERROR_NOT_INITIALIZED"}, "chip_name": {"code": -1, "string": "NOT_CALLED"}, "availability_size": {"code": -1, "string": "NOT_CALLED"}, "availability_bytes": 0, "availability_fill": {"code": -1, "string": "NOT_CALLED"}}
+}

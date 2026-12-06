@@ -232,3 +232,45 @@ Each entry records what was run and what it proves.
 - **VERIFIED:** `scripts/phase0/analyze_alignment.py` emits the per-launch join CSV and JSON
   with atomic writes; `validate_activity_trace.py` accepts both the Activity-only and dual
   summary schemas.
+
+## 2026-12-06 — M6 Deep Profiling, Overhead, and Final Verdict
+
+### F-0025 PC Sampling is gated at start, not at enable
+- **VERIFIED:** `deep_profiling_probe` (isolated process) shows `cuptiPCSamplingEnable`
+  SUCCESS, 36 stall reasons enumerable, and
+  `cuptiPCSamplingSetConfigurationAttribute` SUCCESS.
+- **VERIFIED:** `cuptiPCSamplingStart` fails with error 35
+  `CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`; no samples or PCs are collected.
+- **VERIFIED:** Range Profiling in a clean process reaches chip name `GB20B` and a
+  9,184-byte availability size, then the availability fill fails with error 35.
+- Evidence: `data/phase0/processed/deep_profiling_m6/{pc_sampling_probe.json,
+  range_profiling_probe.json}`, `reports/phase0/logs/m6_*_probe.log`.
+
+### F-0026 Nsight tools at the permission boundary
+- **VERIFIED:** Nsight Systems 2025.3.2 profiles `/bin/true` successfully; CPU IP
+  sampling and CPU context-switch tracing are unsupported and disabled.
+- **VERIFIED:** Nsight Compute 2025.3.1 `ncu --query-metrics` reaches the device but
+  reports `ERR_NVGPUCTRPERM`.
+- **LIMITATION:** no Nsight Compute replay was run; replay timings are not used.
+
+### F-0027 Activity overhead on the controlled workload
+- **VERIFIED:** 10 interleaved trials per configuration (5 reps each): wall time
+  72.011 ± 0.473 ms without profiling vs 75.214 ± 0.536 ms with Activity
+  (+3.203 ms, +4.45%). Compute phase +0.27%, memory +0.88%, gap +1.15%.
+- **VERIFIED:** every Activity run passed the trace validator (10 kernels, 0 dropped).
+- **LIMITATION:** one-time enable/flush cost is not separated from per-record cost;
+  PM-only and Activity+PM overhead are blocked.
+- Evidence: `data/phase0/processed/overhead_m6/overhead_summary.json`.
+
+### F-0028 Final Phase 0 verdict
+- **VERIFIED:** final report answers all 14 brief questions with artifact references.
+- **VERDICT: PARTIAL PASS.** Activity timeline and Activity↔host clock alignment pass;
+  PM Sampling/PC Sampling/Range Profiling and fusion are blocked by counter
+  permissions. No data is fabricated or borrowed from other GPUs.
+- Evidence: `reports/phase0/final_feasibility_report.md`.
+
+### F-0029 Phase 1 readiness
+- **RECOMMENDATION:** begin Activity-only operator microbenchmarks; defer any
+  counter-signature or stall-attribution work until a user-approved counter access
+  route exists. Use the frozen 10-metric single-pass set for the first PM run and a
+  separate warp-metric run.

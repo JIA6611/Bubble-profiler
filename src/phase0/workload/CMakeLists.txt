@@ -2,3 +2,6 @@ add_library(bubblescope_phase0_workload STATIC controlled_workload.cu)
 target_include_directories(bubblescope_phase0_workload
   PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(bubblescope_phase0_workload PUBLIC CUDA::cudart)
+
+add_executable(workload_runner workload_runner.cu)
+target_link_libraries(workload_runner PRIVATE bubblescope_phase0_workload)

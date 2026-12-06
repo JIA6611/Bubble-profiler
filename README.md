@@ -114,6 +114,20 @@ Phase 0 is a hardware feasibility spike, not a bubble-detection implementation:
 6. Measure profiling overhead across four configurations.
 7. Publish a feasibility verdict: PASS / PARTIAL PASS / BLOCKED.
 
+### Phase 0 Result: PARTIAL PASS
+
+- **Verified:** CUPTI Activity timeline collection works for a non-root user on GB10;
+  10-repetition traces pass validation with zero dropped records; Activity timestamps
+  map to host `CLOCK_REALTIME` (median offset 0 ns, p05/p95 ±8 ns).
+- **Blocked:** PM Sampling, PC Sampling, and Range Profiling counter paths fail with
+  `CUPTI_ERROR_INSUFFICIENT_PRIVILEGES` under `RmProfilingAdminOnly: 1`. No PM
+  samples, fused trace, or counter-based attribution are claimed.
+- **Measured:** Activity wall overhead was +4.45% (72.0 → 75.2 ms) on the controlled
+  workload; PM and both-enabled overhead are blocked.
+- Detail: [final feasibility report](reports/phase0/final_feasibility_report.md),
+  [deep profiling survey](reports/phase0/deep_profiling_capability.md),
+  [overhead evaluation](reports/phase0/overhead_evaluation.md).
+
 ## Documentation
 
 - [Research Scope](docs/research_scope.md)

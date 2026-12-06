@@ -1,0 +1,11 @@
+WARNING: CPU IP/backtrace sampling not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Collecting data...
+Generating '/tmp/nsys-report-c73a.qdstrm'
+[1/1] [0%                          ] bs_nsys_probe.nsys-rep[1/1] [0%                          ] bs_nsys_probe.nsys-rep[1/1] [==========48%               ] bs_nsys_probe.nsys-rep[1/1] [========================97% ] bs_nsys_probe.nsys-rep[1/1] [========================98% ] bs_nsys_probe.nsys-rep[1/1] [========================100%] bs_nsys_probe.nsys-rep[1/1] [========================100%] bs_nsys_probe.nsys-rep
+Generated:
+	/tmp/bs_nsys_probe.nsys-rep

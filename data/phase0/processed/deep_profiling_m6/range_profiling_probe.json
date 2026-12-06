@@ -1,0 +1,8 @@
+{
+  "schema": "bubblescope.deep_profiling_probe.v1",
+  "generated_at": "2026-12-06T11:34:55Z",
+  "host": "spark-76b8",
+  "chip_name": "GB20B",
+  "pc_sampling": {"enable": {"code": -1, "string": "NOT_CALLED"}, "configured": {"code": -1, "string": "NOT_CALLED"}, "started": {"code": -1, "string": "NOT_CALLED"}, "stopped": {"code": -1, "string": "NOT_CALLED"}, "get_data": {"code": -1, "string": "NOT_CALLED"}, "disable": {"code": -1, "string": "NOT_CALLED"}, "stall_reason_count": 0, "total_samples": 0, "dropped_samples": 0, "non_user_kernel_samples": 0, "total_pcs": 0, "remaining_pcs": 0, "hardware_buffer_full": false, "first_function": "", "first_function_samples": 0},
+  "range_profiling": {"profiler_initialize": {"code": 0, "string": "CUPTI_SUCCESS"}, "chip_name": {"code": 0, "string": "CUPTI_SUCCESS"}, "availability_size": {"code": 0, "string": "CUPTI_SUCCESS"}, "availability_bytes": 9184, "availability_fill": {"code": 35, "string": "CUPTI_ERROR_INSUFFICIENT_PRIVILEGES"}}
+}

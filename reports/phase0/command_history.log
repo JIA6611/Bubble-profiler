@@ -70,3 +70,14 @@
 - [M5] ./build/src/phase0/dual_collector/dual_collector --out data/phase0/processed/alignment_m5/dual --reps 10 --gap-us 5000 --interval-ns 100000 --max-samples 10000 -> exit 0; PM blocked at availability fill error 35, Activity 20 kernels, 0 dropped
 - [M5] python3 tests/phase0/validate_activity_trace.py ... --reps 10 --gap-us 5000 -> PASS
 - [M5] python3 scripts/phase0/analyze_alignment.py ... --reps 10 -> exit 0; launch median 22.587 us, end-to-host median 1.114 us
+- [M5] git commit "phase0(alignment): validate Activity and PM Sampling fusion" -> 6b861ee
+- [M5] git push origin phase0/gb10-feasibility -> exit 0 (ec8b4ff..6b861ee)
+
+## 2026-12-06 M6 deep profiling, overhead, final report
+- [M6] cmake -S . -B build -DCMAKE_BUILD_TYPE=Release; cmake --build build -j8 -> exit 0
+- [M6] deep_profiling_probe --skip-pc --json .../range_profiling_probe.json -> exit 0; availability fill error 35
+- [M6] deep_profiling_probe --skip-range --json .../pc_sampling_probe.json -> exit 0; enable/config SUCCESS, start error 35
+- [M6] nsys profile --force-overwrite true -o /tmp/bs_nsys_probe /bin/true -> exit 0
+- [M6] ncu --query-metrics -> ERR_NVGPUCTRPERM
+- [M6] scripts/phase0/run_overhead_experiment.sh 10 -> exit 0; 10 baseline + 10 Activity, all validators PASS
+- [M6] python3 scripts/phase0/analyze_overhead.py --root .../overhead_m6 -> exit 0; wall +4.45%

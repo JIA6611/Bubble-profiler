@@ -1,0 +1,155 @@
+{
+  "schema": "bubblescope.overhead_summary.v1",
+  "experiment": "Task 7 controlled workload overhead",
+  "reps_per_run": 5,
+  "gap_us": 5000,
+  "configs": {
+    "none": {
+      "runs": 10,
+      "phases": {
+        "compute": {
+          "n": 10,
+          "mean": 6878414.0,
+          "stdev": 14631.975791244173,
+          "min": 6860230.0,
+          "p05": 6860230.0,
+          "median": 6876390.0,
+          "p95": 6898830.0,
+          "max": 6902960.0
+        },
+        "memory": {
+          "n": 10,
+          "mean": 520619.4,
+          "stdev": 8458.68629411342,
+          "min": 510172.0,
+          "p05": 510172.0,
+          "median": 520232.5,
+          "p95": 528370.0,
+          "max": 538361.0
+        },
+        "gap": {
+          "n": 10,
+          "mean": 5388066.0,
+          "stdev": 57906.01066479292,
+          "min": 5304100.0,
+          "p05": 5304100.0,
+          "median": 5399090.0,
+          "p95": 5437720.0,
+          "max": 5467480.0
+        }
+      },
+      "wall_ns": {
+        "n": 10,
+        "mean": 72010536.5,
+        "stdev": 472802.7679058033,
+        "min": 71110461.0,
+        "p05": 71110461.0,
+        "median": 72084905.0,
+        "p95": 72570611.0,
+        "max": 72711667.0
+      },
+      "gpu_kernel_duration_ns": {
+        "compute": {
+          "n": 0
+        },
+        "memory": {
+          "n": 0
+        }
+      }
+    },
+    "activity": {
+      "runs": 10,
+      "phases": {
+        "compute": {
+          "n": 10,
+          "mean": 6897190.0,
+          "stdev": 9959.92525630143,
+          "min": 6878880.0,
+          "p05": 6878880.0,
+          "median": 6900510.0,
+          "p95": 6907220.0,
+          "max": 6910410.0
+        },
+        "memory": {
+          "n": 10,
+          "mean": 525202.0,
+          "stdev": 6280.977843191828,
+          "min": 515096.0,
+          "p05": 515096.0,
+          "median": 525122.0,
+          "p95": 532984.0,
+          "max": 534834.0
+        },
+        "gap": {
+          "n": 10,
+          "mean": 5449881.0,
+          "stdev": 75207.22090774706,
+          "min": 5357230.0,
+          "p05": 5357230.0,
+          "median": 5456390.0,
+          "p95": 5534940.0,
+          "max": 5562450.0
+        }
+      },
+      "wall_ns": {
+        "n": 10,
+        "mean": 75213655.5,
+        "stdev": 535793.9016965075,
+        "min": 74583706.0,
+        "p05": 74583706.0,
+        "median": 75145860.0,
+        "p95": 76070415.0,
+        "max": 76072848.0
+      },
+      "gpu_kernel_duration_ns": {
+        "compute": {
+          "n": 10,
+          "mean": 6806048.9799999995,
+          "stdev": 7944.334394019404,
+          "min": 6799947.4,
+          "p05": 6799947.4,
+          "median": 6801975.0,
+          "p95": 6813847.6,
+          "max": 6824408.0
+        },
+        "memory": {
+          "n": 10,
+          "mean": 517032.3,
+          "stdev": 6209.632511044618,
+          "min": 507413.0,
+          "p05": 507413.0,
+          "median": 516885.5,
+          "p95": 525179.0,
+          "max": 526210.4
+        }
+      }
+    }
+  },
+  "activity_vs_none": {
+    "compute": {
+      "delta_ns": 18776.0,
+      "delta_percent": 0.2729699026548853
+    },
+    "memory": {
+      "delta_ns": 4582.599999999977,
+      "delta_percent": 0.8802207524344994
+    },
+    "gap": {
+      "delta_ns": 61815.0,
+      "delta_percent": 1.1472576616544785
+    },
+    "wall": {
+      "delta_ns": 3203119.0,
+      "delta_percent": 4.448125448975095
+    }
+  },
+  "blocked_configs": {
+    "pm_sampling": "cuptiPmSamplingGetCounterAvailability(fill): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES",
+    "activity_plus_pm": "PM side cannot start; dual_collector would run Activity-only"
+  },
+  "notes": [
+    "All values are host CLOCK_REALTIME phase durations; GPU kernel durations are reported separately for the Activity configuration.",
+    "Wall time excludes CUDA context initialization in both configs.",
+    "10 runs per configuration, 5 workload repetitions per run."
+  ]
+}
