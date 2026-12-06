@@ -13,7 +13,7 @@ phase0/gb10-feasibility
 M2 - GB10 Metric Capability Inventory
 
 ## Status
-IN_PROGRESS (deliverables complete; commit pending)
+COMPLETE — PARTIAL PASS (capability inventoried; PM Sampling runtime blocked by privileges)
 
 ## Completed
 - [x] M0 repository bootstrap, committed f34ded6, pushed
@@ -28,7 +28,7 @@ IN_PROGRESS (deliverables complete; commit pending)
 - [x] Review checkpoint, manifest generator, and evidence logs in place
 
 ## In Progress
-- [ ] Commit M2 `phase0(metrics): document GB10 profiling capabilities` and push
+- None. M3 not started.
 
 ## Latest Findings
 - Device support: RANGE_PROFILING, PC_SAMPLING, SASS_METRICS, PM_SAMPLING all SUPPORTED.
@@ -48,16 +48,14 @@ IN_PROGRESS (deliverables complete; commit pending)
   change has been attempted.
 
 ## Latest Commit
-c292f19bcecab8eca0e1c35507a16cb7f958293b — phase0(env): document GB10 and CUDA environment (M1)
-M2 commit pending at the time of writing.
+5a8cfaa972d8b95fb749ae3ff479c7de2c9f897a — phase0(metrics): document GB10 profiling capabilities (M2)
 
 ## Latest Push Status
-SUCCESS through c292f19 (M1), verified on origin/phase0/gb10-feasibility.
+SUCCESS — origin/phase0/gb10-feasibility at 5a8cfaa (verified with ls-remote).
 
 ## Next Actions
-1. Commit and push M2.
-2. Start M3 CUPTI Activity collector (not blocked by counter permissions).
-3. Ask the user for a decision on the PM Sampling permission blocker before M4/M5.
+1. Start M3 CUPTI Activity collector (not blocked by counter permissions).
+2. Ask the user for a decision on the PM Sampling permission blocker before M4/M5.
 
 ## Last Updated
-2026-12-06 19:26 (local)
+2026-12-06 19:27 (local)

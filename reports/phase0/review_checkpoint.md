@@ -4,16 +4,15 @@ Snapshot for the Live Independent Review Protocol (AGENTS.md section 11.1).
 
 ## 1. Current Milestone and Task
 
-- Milestone: **M2 — GB10 Metric Capability Inventory**
-- Task: finish M2 deliverables, refresh review artifacts, commit and push
-  `phase0(metrics): document GB10 profiling capabilities`.
+- Milestone: **M2 — GB10 Metric Capability Inventory** (COMPLETE, PARTIAL PASS)
+- Task: M3 — CUPTI Activity collector (next).
 
 ## 2. Last Completed Step
 
-Metric-capability report written and all M2 evidence logs captured. The PM Sampling
-permission blocker was isolated to the counter-availability image fill
-(`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`); host-side metric enumeration and single-pass
-analysis completed without privileges.
+M2 committed as `5a8cfaa` and pushed to `origin/phase0/gb10-feasibility` (verified by
+`git ls-remote`). The PM Sampling permission blocker was isolated to the
+counter-availability image fill (`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`); host-side metric
+enumeration and single-pass analysis completed without privileges.
 
 ## 3. Files Created or Modified This Checkpoint
 
@@ -89,13 +88,13 @@ None. M2 is a read-only capability inventory; no experiment is running.
 - Runtime PM Sampling values and `GPU_TIME_INTERVAL` behavior: unverified (blocked).
 - PC Sampling and Range Profiling runtime behavior: device-supported, not exercised.
 - M3 Activity collector: not started.
-- `review_manifest.json` is generated after this checkpoint is written; its hashes cover the
+- `review_manifest.json` is regenerated after this checkpoint is written; its hashes cover the
   final state of this snapshot.
-- M2 commit/push pending at snapshot time; status will be recorded in `agent_status.md`.
+- M2 is pushed; the follow-up bookkeeping commit records this checkpoint.
 
 ## 10. Snapshot Metadata
 
-- Timestamp: 2026-12-06 19:25 (Asia/Shanghai)
+- Timestamp: 2026-12-06 19:27 (Asia/Shanghai)
 - Branch: `phase0/gb10-feasibility`
-- HEAD at snapshot: `c292f19bcecab8eca0e1c35507a16cb7f958293b` (M1), M2 uncommitted
+- HEAD at snapshot: `5a8cfaa972d8b95fb749ae3ff479c7de2c9f897a` (M2)
 - Manifest: `reports/phase0/review_manifest.json`

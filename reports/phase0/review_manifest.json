@@ -77,13 +77,13 @@
       "status": "complete"
     },
     "reports/phase0/agent_status.md": {
-      "sha256": "2ab22cb52c9e8bbc43a17a8784ce15d8bf00907ea8cb0ed096edfed162fcb344",
-      "size_bytes": 2557,
+      "sha256": "8fa7ae97b8eff987594f3a6215287e07c21da1478927198597af53653dc02785",
+      "size_bytes": 2490,
       "status": "complete"
     },
     "reports/phase0/command_history.log": {
-      "sha256": "d4d7c610a6e799f7a08c8313a122d708f49d9fc322740b294ef668a4a4345c39",
-      "size_bytes": 5872,
+      "sha256": "da8403f22dedd2620db97a0efe20dc8529bc3977bedcd93d98b23b305c28d8d5",
+      "size_bytes": 6395,
       "status": "complete"
     },
     "reports/phase0/environment_report.md": {
@@ -127,8 +127,8 @@
       "status": "complete"
     },
     "reports/phase0/review_checkpoint.md": {
-      "sha256": "2723a125e8e63c942a57e307176cb883a250d6a4cfc6c9e1310518e571f713d4",
-      "size_bytes": 4457,
+      "sha256": "944807456daf1b593e8f46bbf95f0be3d0ed8f1e0c0b942e973c5a17fc0a9764",
+      "size_bytes": 4404,
       "status": "complete"
     },
     "scripts/phase0/.gitkeep": {
@@ -188,9 +188,9 @@
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-06T19:25:23+08:00",
-  "head_commit": "c292f19bcecab8eca0e1c35507a16cb7f958293b",
-  "head_subject": "phase0(env): document GB10 and CUDA environment",
+  "generated_at": "2026-12-06T19:25:50+08:00",
+  "head_commit": "5a8cfaa972d8b95fb749ae3ff479c7de2c9f897a",
+  "head_subject": "phase0(metrics): document GB10 profiling capabilities",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],
