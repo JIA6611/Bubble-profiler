@@ -1,0 +1,3 @@
+dual_collector: PM setup stopped at cuptiPmSamplingGetCounterAvailability(fill) (35, CUPTI_ERROR_INSUFFICIENT_PRIVILEGES); continuing Activity-only
+dual_collector: activity_kernels=20 dropped=0 pm_status=PM_BLOCKED pm_samples=0
+dual_collector: wrote data/phase0/processed/alignment_m5/dual/activity_trace.csv, data/phase0/processed/alignment_m5/dual/dual_summary.json

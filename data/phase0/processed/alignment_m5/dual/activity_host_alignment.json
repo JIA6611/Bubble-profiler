@@ -1,0 +1,29 @@
+{
+  "schema": "bubblescope.activity_host_alignment.v1",
+  "source_trace": "data/phase0/processed/alignment_m5/dual/activity_trace.csv",
+  "source_phases": "data/phase0/processed/alignment_m5/dual/host_phases.csv",
+  "reps": 10,
+  "clock_mapping": "identity",
+  "mapping_basis": "M5 clock_offset_probe: median(CLOCK_REALTIME - cuptiGetTimestamp) = 0 ns, p05/p95 = -8/+8 ns over 2000 samples; no epoch correction applied",
+  "launch_to_kernel_start_ns": {
+    "n": 20,
+    "min": 4998,
+    "p05": 4998,
+    "median": 22587,
+    "p95": 69197,
+    "max": 153441
+  },
+  "kernel_end_to_host_return_ns": {
+    "n": 20,
+    "min": 893,
+    "p05": 893,
+    "median": 1114,
+    "p95": 1903,
+    "max": 1989
+  },
+  "pm_fusion": {
+    "status": "BLOCKED",
+    "reason": "cuptiPmSamplingGetCounterAvailability(fill) returns CUPTI_ERROR_INSUFFICIENT_PRIVILEGES (35); no PM samples exist to align"
+  },
+  "limitation": "Launch/teardown deltas are host/GPU scheduling latency, not clock error, and include synchronization overhead."
+}

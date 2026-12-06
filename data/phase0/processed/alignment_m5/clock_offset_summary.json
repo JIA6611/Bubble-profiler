@@ -1,0 +1,11 @@
+{
+  "schema": "bubblescope.clock_offset.v1",
+  "generated_at": "2026-12-06T11:30:25Z",
+  "host": "spark-76b8",
+  "cupti_api_version": 130001,
+  "samples": 2000,
+  "definition": "offset_ns = CLOCK_REALTIME_ns - cuptiGetTimestamp_ns",
+  "offset_ns": {"mean": -62.724, "stdev": 2769.542, "min": -123889, "p05": -8, "median": 0, "p95": 8, "max": 8},
+  "median_absolute_deviation_ns": 8,
+  "interpretation": "A small stable offset means CUPTI timestamps can be mapped to host time; it does not establish the PM Sampling timestamp domain"
+}

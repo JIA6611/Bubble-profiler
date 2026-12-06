@@ -1,0 +1,2 @@
+activity_host_alignment: launch_to_start median=22587 ns p95=69197 ns, kernel_end_to_host_return median=1114 ns p95=1903 ns
+wrote data/phase0/processed/alignment_m5/dual/activity_host_alignment.csv and .json

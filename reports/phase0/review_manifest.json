@@ -12,8 +12,8 @@
       "status": "complete"
     },
     "CMakeLists.txt": {
-      "sha256": "df9210bfcf22b4c042223bb606896b6ffc320ddc4baa675c88b6646a051306bb",
-      "size_bytes": 1510,
+      "sha256": "20602fa2045c9ab6a987791529d10fd30245966fe9e5599913fa4c097cbb63e2",
+      "size_bytes": 1593,
       "status": "complete"
     },
     "README.md": {
@@ -39,6 +39,41 @@
     "data/phase0/processed/activity_m3/host_phases.csv": {
       "sha256": "1c969271c1c60908a55927410cc5497d397cd042ebecf9a31c9e5582f0236244",
       "size_bytes": 641,
+      "status": "complete"
+    },
+    "data/phase0/processed/alignment_m5/clock_offset_samples.csv": {
+      "sha256": "178cff138b7c3b60a30e741e1c69531a91902dc3bf47562b8eb3fbd3d4cb65b9",
+      "size_bytes": 144945,
+      "status": "complete"
+    },
+    "data/phase0/processed/alignment_m5/clock_offset_summary.json": {
+      "sha256": "95fb4410e12ead2e3b0e0b56fe4bab7ba4bb13908a42fa2879ad3a0e3fa93ebb",
+      "size_bytes": 535,
+      "status": "complete"
+    },
+    "data/phase0/processed/alignment_m5/dual/activity_host_alignment.csv": {
+      "sha256": "c20c97dc6be91a05441f88654ecb774983d1094a23172699985aaf3712715446",
+      "size_bytes": 2758,
+      "status": "complete"
+    },
+    "data/phase0/processed/alignment_m5/dual/activity_host_alignment.json": {
+      "sha256": "d8d33807dd4500c964d35b9ac3affca54326238c4c2e69f39ad22252ffe4271f",
+      "size_bytes": 1019,
+      "status": "complete"
+    },
+    "data/phase0/processed/alignment_m5/dual/activity_trace.csv": {
+      "sha256": "5f350e591a4e957ca31a391449de666803671bdbb778fa9f79ce673c226cf5eb",
+      "size_bytes": 4504,
+      "status": "complete"
+    },
+    "data/phase0/processed/alignment_m5/dual/dual_summary.json": {
+      "sha256": "65fc4f939b89d4a9db77b6c631d78df3d245669def942c539590261543bc1b7a",
+      "size_bytes": 1339,
+      "status": "complete"
+    },
+    "data/phase0/processed/alignment_m5/dual/host_phases.csv": {
+      "sha256": "ae89d01a119aa35107c7e2aae4b5337ad118e552aaf3d13021aef057df447eb9",
+      "size_bytes": 1945,
       "status": "complete"
     },
     "data/phase0/processed/candidate_metrics_ncu_pmsampling.txt": {
@@ -77,8 +112,8 @@
       "status": "complete"
     },
     "docs/development_roadmap.md": {
-      "sha256": "f2649d42266c9ae7bebd4aa597e28771796d7028798b87a90e980afa8081bd46",
-      "size_bytes": 4474,
+      "sha256": "7af028f931e0c7d707ddb2f3f84bd0d0106c66ef3e3522640f9b514b7a916810",
+      "size_bytes": 4777,
       "status": "complete"
     },
     "docs/experiment_plan.md": {
@@ -102,13 +137,13 @@
       "status": "complete"
     },
     "reports/phase0/agent_status.md": {
-      "sha256": "f964a501868ab00323e8a6bc02bbdbc2a80d7e7cd29d62d85718f485525fed69",
-      "size_bytes": 3694,
+      "sha256": "e565429589505c0cfbf35e87f62ed50398cb040fc912c26b7a9f72579425056c",
+      "size_bytes": 4063,
       "status": "complete"
     },
     "reports/phase0/command_history.log": {
-      "sha256": "91bb949bba171c331bffaac6aa7167ad3714a4760b9ec60054bb8695174a6378",
-      "size_bytes": 8058,
+      "sha256": "10008c18dc23e765bd877c3f189535dfb8949013ee42151c0565296b32156964",
+      "size_bytes": 8794,
       "status": "complete"
     },
     "reports/phase0/environment_report.md": {
@@ -117,8 +152,8 @@
       "status": "complete"
     },
     "reports/phase0/findings.md": {
-      "sha256": "fdcfdc251fe955877e46a34a9ee6dff94286212e1fb5237947c4e22819a8a077",
-      "size_bytes": 11825,
+      "sha256": "8a81cc345def0ee3f3884dbc849a643cd69bfecf4415be1e5c0f70d70ad9fa03",
+      "size_bytes": 14320,
       "status": "complete"
     },
     "reports/phase0/gb10_metric_capability.md": {
@@ -166,19 +201,49 @@
       "size_bytes": 184,
       "status": "complete"
     },
+    "reports/phase0/logs/m5_alignment_analysis.log": {
+      "sha256": "b7a31a3b965a91853bf5ae09e6da5185e04db48c460a2a7baecc8f7f3781730a",
+      "size_bytes": 208,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m5_clock_offset.log": {
+      "sha256": "98771a2756a10d78eaf2945913e49e7db4d3e2f54466f63dd92416a2a3e8f760",
+      "size_bytes": 176,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m5_dual_run.log": {
+      "sha256": "c266c9d53de48fd9f3f97a156dce83765b20481dd9bb33afb63149c8a1c5abd4",
+      "size_bytes": 368,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m5_dual_validation.log": {
+      "sha256": "d26261e295e14a7cadcc529a38679781f4eba7f1ccb008a095afc001bc0b4d32",
+      "size_bytes": 116,
+      "status": "complete"
+    },
     "reports/phase0/pm_sampling_validation.md": {
       "sha256": "10394bcf79159dc99a274ca34134aaa82d3021306b9322693ef6b36c21385ac4",
       "size_bytes": 6496,
       "status": "complete"
     },
     "reports/phase0/review_checkpoint.md": {
-      "sha256": "c893c74d8ff631a10a45f91bbddc72ab640f135f90bd9d4ca291393c0c1329a2",
-      "size_bytes": 2944,
+      "sha256": "06becae88b3f681731101ea472dd43deffeb53cfb22d0a7e63fc90e3fd6dd075",
+      "size_bytes": 4195,
+      "status": "complete"
+    },
+    "reports/phase0/timestamp_alignment.md": {
+      "sha256": "d35bd104d5d270c6f77059a2d4239f4b6ae70a9ab3171a29b752fbb3a8fc4539",
+      "size_bytes": 8988,
       "status": "complete"
     },
     "scripts/phase0/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "size_bytes": 0,
+      "status": "complete"
+    },
+    "scripts/phase0/analyze_alignment.py": {
+      "sha256": "6510c43cd5525c3d54b6414f3f57b764e6c5e9a5f43a9d32f61b5534771d6e9b",
+      "size_bytes": 6362,
       "status": "complete"
     },
     "scripts/phase0/env_check.sh": {
@@ -216,9 +281,29 @@
       "size_bytes": 16820,
       "status": "complete"
     },
+    "src/phase0/alignment/CMakeLists.txt": {
+      "sha256": "dbac563955b79f000550412e54df7581b979617340ead4489f18f58d1abbbc2c",
+      "size_bytes": 233,
+      "status": "complete"
+    },
+    "src/phase0/alignment/clock_offset_probe.cu": {
+      "sha256": "a3b469585e70bf068ea327e75bff83966e5e77175b2dca7a814a8b30eb786068",
+      "size_bytes": 8066,
+      "status": "complete"
+    },
     "src/phase0/dual_collector/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "size_bytes": 0,
+      "status": "complete"
+    },
+    "src/phase0/dual_collector/CMakeLists.txt": {
+      "sha256": "36a0809c97740e72d3d43883ccc6e70823dd3d8bfb4033bf1f5d2086008b8356",
+      "size_bytes": 380,
+      "status": "complete"
+    },
+    "src/phase0/dual_collector/dual_collector.cu": {
+      "sha256": "9617d1f913a11aaae3a92aad8fe6494cde3d4bb539d93ecca2746218e05893db",
+      "size_bytes": 32534,
       "status": "complete"
     },
     "src/phase0/metric_inventory/CMakeLists.txt": {
@@ -257,8 +342,8 @@
       "status": "complete"
     },
     "src/phase0/workload/controlled_workload.cu": {
-      "sha256": "0091b56ca8a41c2fbdad2633958e09e8a9c8d57e7dffafb3aa4907dfa9399301",
-      "size_bytes": 6426,
+      "sha256": "c9e855e3457f6df6f1eb0be74a47aecc049fec912671f98a1c46de8d4c100f56",
+      "size_bytes": 6608,
       "status": "complete"
     },
     "src/phase0/workload/controlled_workload.h": {
@@ -272,15 +357,17 @@
       "status": "complete"
     },
     "tests/phase0/validate_activity_trace.py": {
-      "sha256": "1b901cea40a4b1b32fb1db42a809ff6fbebb6605b1a9fc51c4d731a322ec471d",
-      "size_bytes": 5597,
+      "sha256": "d5bd37b814048ba2115d807714cd35bb2db976c89a90dc08531e1adccf13483e",
+      "size_bytes": 5657,
       "status": "complete"
     }
   },
-  "files_in_progress": [],
-  "generated_at": "2026-12-06T19:29:53+08:00",
-  "head_commit": "2ececa80a72d60d98f4cd5777c45f83e8fbf2496",
-  "head_subject": "phase0(activity): implement CUPTI Activity collector",
+  "files_in_progress": [
+    "M5 commit/push pending"
+  ],
+  "generated_at": "2026-12-06T19:33:05+08:00",
+  "head_commit": "ec8b4ffc0a916e5576e13a52ba714dc3e2e5a885",
+  "head_subject": "phase0(pmsampling): implement CUPTI PM collector",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

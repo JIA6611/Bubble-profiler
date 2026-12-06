@@ -63,3 +63,10 @@
 2026-12-06 19:29 | /home/zyx/projects/Bubble-profiler | cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=121 && cmake --build build -j20 | OK: pm_sampling_collector built
 2026-12-06 19:29 | /home/zyx/projects/Bubble-profiler | ./build/src/phase0/pm_sampling_collector/pm_sampling_collector --out data/phase0/processed/pm_sampling_m4 | BLOCKED: exit 3, CUPTI_ERROR_INSUFFICIENT_PRIVILEGES at availability fill
 2026-12-06 19:29 | /home/zyx/projects/Bubble-profiler | cat data/phase0/processed/pm_sampling_m4/pm_sampling_summary.json | OK: status BLOCKED, samples 0, no CSV
+
+## 2026-12-06 M5 alignment
+- [M5] cmake --build build -j8 (alignment + dual_collector targets) -> exit 0
+- [M5] ./build/src/phase0/alignment/clock_offset_probe --out data/phase0/processed/alignment_m5 --samples 2000 -> exit 0; median offset 0 ns, p05/p95 -8/+8 ns
+- [M5] ./build/src/phase0/dual_collector/dual_collector --out data/phase0/processed/alignment_m5/dual --reps 10 --gap-us 5000 --interval-ns 100000 --max-samples 10000 -> exit 0; PM blocked at availability fill error 35, Activity 20 kernels, 0 dropped
+- [M5] python3 tests/phase0/validate_activity_trace.py ... --reps 10 --gap-us 5000 -> PASS
+- [M5] python3 scripts/phase0/analyze_alignment.py ... --reps 10 -> exit 0; launch median 22.587 us, end-to-host median 1.114 us

@@ -1,0 +1,2 @@
+clock_offset_probe: samples=2000 offset_ns median=0 p05=-8 p95=8 mad=8 min=-123889 max=8
+clock_offset_probe: wrote data/phase0/processed/alignment_m5/clock_offset_summary.json

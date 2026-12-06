@@ -46,7 +46,10 @@ def main() -> int:
         return 2
 
     summary = json.loads(args.summary.read_text())
-    if summary.get("schema") != "bubblescope.activity_summary.v1":
+    if summary.get("schema") not in (
+        "bubblescope.activity_summary.v1",
+        "bubblescope.dual_summary.v1",
+    ):
         fail(f"unexpected summary schema: {summary.get('schema')}")
     if "GB10" not in summary.get("device_name", ""):
         fail(f"unexpected device: {summary.get('device_name')}")

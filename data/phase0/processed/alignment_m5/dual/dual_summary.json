@@ -1,0 +1,20 @@
+{
+  "schema": "bubblescope.dual_summary.v1",
+  "generated_at": "2026-12-06T11:32:21Z",
+  "host": "spark-76b8",
+  "cupti_api_version": 130001,
+  "device_name": "NVIDIA GB10",
+  "compute_capability": "12.1",
+  "status": "PARTIAL_PM_BLOCKED",
+  "dropped_records": 0,
+  "csv_rows": 21,
+  "records": {"kernel": 20, "memcpy": 0, "memset": 1},
+  "activity": {"dropped": 0, "csv_rows": 21, "span": {"min_start_ns": 1796556741727797587, "max_end_ns": 1796556741852277696}},
+  "host_phase_means_ns": {"compute": 6.88618e+06, "memory": 523892, "gap": 5.38372e+06},
+  "span": {"min_start_ns": 1796556741727797587, "max_end_ns": 1796556741852277696},
+  "pm": {"status": "PM_BLOCKED", "chip_name": "GB20B", "stage": "counter_availability", "blocked": true, "error": {"call": "cuptiPmSamplingGetCounterAvailability(fill)", "code": 35, "string": "CUPTI_ERROR_INSUFFICIENT_PRIVILEGES"},
+         "trigger_used": "", "sampling_interval": 0, "config_passes": 0, "samples": {"total": 0, "populated": 0, "completed": 0}, "overflow": 0, "decode_stop_reason": -1, "csv_rows": 0},
+  "attribution_scope": "device_level",
+  "timestamp_domain": "CUPTI Activity and PM Sampling raw nanoseconds; relation measured in M5",
+  "workload": {"reps": 10, "gap_us": 5000, "compute_host_ns_mean": 6.88618e+06, "memory_host_ns_mean": 523892, "gap_host_ns_mean": 5.38372e+06}
+}

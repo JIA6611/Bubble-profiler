@@ -31,7 +31,9 @@ namespace {
     }                                                                        \
   } while (0)
 
-using Clock = std::chrono::steady_clock;
+// CLOCK_REALTIME (via system_clock) so host phase boundaries share the Unix
+// epoch of CUPTI Activity timestamps; see M5 clock-offset measurement.
+using Clock = std::chrono::system_clock;
 
 uint64_t now_ns() {
   return static_cast<uint64_t>(
@@ -88,7 +90,7 @@ struct PhaseWriter {
       if (!file) {
         throw std::runtime_error("cannot open phase CSV: " + path);
       }
-      file << "phase,rep,host_start_ns,host_end_ns\n";
+      file << "phase,rep,host_start_ns,host_end_ns,clock_id\n";
     }
   }
 
@@ -96,7 +98,8 @@ struct PhaseWriter {
     if (!file.is_open()) {
       return;
     }
-    file << phase << ',' << rep << ',' << start_ns << ',' << end_ns << '\n';
+    file << phase << ',' << rep << ',' << start_ns << ',' << end_ns
+         << ",CLOCK_REALTIME\n";
   }
 
   std::ofstream file;

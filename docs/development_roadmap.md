@@ -17,7 +17,7 @@ alignment between Activity and PM Sampling.
 | M2 Hardware Metric Inventory | capability md + inventory csv/json | [x] (PARTIAL: PM Sampling runtime blocked by counter privileges) |
 | M3 Activity Collector | source, build, `activity_trace.csv`, validation | [x] |
 | M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [!] implemented; runtime blocked by counter privileges |
-| M5 Dual Collector + Alignment | `aligned_trace.csv`, alignment report, overhead | [ ] |
+| M5 Dual Collector + Alignment | dual collector, clock-offset probe, alignment report | [!] partial: Activity↔host verified (offset 0 ±8 ns); PM fusion blocked by counter privileges |
 | M6 Phase 0 Completion | final report, repro scripts, README update, Phase 1 recommendation | [ ] |
 
 Exit criteria:
@@ -25,8 +25,10 @@ Exit criteria:
 - [ ] Environment and metric capability documented with evidence.
 - [ ] Activity collector runs; kernel timeline validated.
 - [ ] PM Sampling collector runs, or blocker evidenced.
-- [ ] Dual collection works in one process (or conflict evidenced).
-- [ ] Timestamp relation measured with error bound.
+- [!] Dual collection works in one process (or conflict evidenced) — PM initialization
+  failure is isolated from Activity (verified); running coexistence blocked.
+- [x] Timestamp relation measured: CUPTI → CLOCK_REALTIME offset median 0 ns, p05/p95
+  ±8 ns; Activity↔host launch pairing median 22.6 µs.
 - [ ] Overhead measured (>= 10 runs/config).
 - [ ] Final verdict PASS / PARTIAL PASS / BLOCKED.
 
@@ -40,8 +42,8 @@ Known platform constraints to carry forward:
 - No `dram__*` PM Sampling metrics on GB10; L1TEX/LTS counters are the memory proxies (VERIFIED).
 - SM and warp/scheduler metrics cannot share a single-pass PM Sampling config (VERIFIED).
 - CUPTI Activity works for the non-root user; PM Sampling does not (VERIFIED in M2/M3).
-- Activity timestamps are consistent with Unix-epoch ns; exact offset to CLOCK_REALTIME
-  must be measured in M5 (VERIFIED consistency / ASSUMPTION exact offset).
+- Activity timestamps are CLOCK_REALTIME ns on this host: median offset 0 ns, p05/p95
+  ±8 ns (VERIFIED in M5). PM Sampling timestamp domain remains unmeasured while blocked.
 
 ## Phase 1 — Operator Microbenchmark and Resource Characterization
 

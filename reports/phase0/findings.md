@@ -191,3 +191,44 @@ Each entry records what was run and what it proves.
   never starts.
 - **LIMITATION:** a blocked summary has empty `trigger_used` and `sampling_interval=0`
   because configuration was never reached.
+
+## 2026-12-06 — M5 Timestamp Alignment
+
+### F-0020 CUPTI timestamps are CLOCK_REALTIME nanoseconds
+- **VERIFIED:** `clock_offset_probe` collected 2,000 bracketed samples; median
+  `CLOCK_REALTIME_ns - cuptiGetTimestamp_ns` is 0 ns, p05/p95 are -8/+8 ns, median
+  absolute deviation is 8 ns, and 1,999/2,000 offsets are within ±100 ns.
+  Evidence: `data/phase0/processed/alignment_m5/clock_offset_summary.json`.
+- **VERIFIED:** sample 0 is the only >1 µs outlier (-123.9 µs); its bracket was 247.9 µs,
+  consistent with process-start scheduling.
+- **CONCLUSION:** no epoch correction is needed to compare CUPTI Activity timestamps with
+  host `CLOCK_REALTIME` at this host and resolution.
+
+### F-0021 Dual-process attempt isolates PM failure from Activity
+- **VERIFIED:** `dual_collector` enables Activity, attempts full PM Sampling setup, and on
+  error 35 records `PARTIAL_PM_BLOCKED` and continues Activity-only.
+- **VERIFIED:** canonical 10-rep run produced 20 kernel records, 1 memset, 0 dropped records,
+  and validator PASS over a 124.48 ms span.
+  Evidence: `data/phase0/processed/alignment_m5/dual/dual_summary.json`.
+- **LIMITATION:** this proves failure isolation, not simultaneous running of Activity and PM
+  Sampling; PM never started.
+
+### F-0022 Activity↔host event pairing
+- **VERIFIED:** with identity clock mapping, `kernel_start - host_start` has median 22.6 µs
+  and p95 69.2 µs; `host_end - kernel_end` has median 1.1 µs and p95 1.9 µs over 20 launches.
+  These deltas are launch/synchronization latency, not clock error.
+  Evidence: `activity_host_alignment.json`, `activity_host_alignment.csv`.
+- **VERIFIED:** the workload now records `CLOCK_REALTIME` host phases with a `clock_id`
+  column, so future runs can be differenced directly against Activity timestamps.
+
+### F-0023 PM fusion remains blocked
+- **BLOCKED:** no PM samples exist, so PM timestamp domain, sample latency, overflow, and
+  sample-to-kernel mapping are unmeasured; no fused `aligned_trace.csv` was produced.
+- **RECOMMENDATION:** when counter access is granted, run the 4-configuration × ≥10-rep
+  matrix in `docs/experiment_plan.md` and re-check whether PM sample timestamps share the
+  Activity/CLOCK_REALTIME timeline before applying any transform.
+
+### F-0024 Alignment tooling
+- **VERIFIED:** `scripts/phase0/analyze_alignment.py` emits the per-launch join CSV and JSON
+  with atomic writes; `validate_activity_trace.py` accepts both the Activity-only and dual
+  summary schemas.
