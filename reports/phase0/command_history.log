@@ -1,0 +1,29 @@
+# BubbleScope Phase 0 Command History
+# Format: timestamp | cwd | command | outcome
+# Local timezone: Asia/Shanghai (UTC+8). Host: spark-76b8.
+# Sensitive values are never recorded here.
+
+2026-12-06 19:08 | /home/zyx | nvidia-smi | OK: NVIDIA GB10, driver 580.178.04, CUDA 13.0
+2026-12-06 19:08 | /home/zyx | nvidia-smi -q | OK: persisted mode on, UMA, memory usage "Not Supported"
+2026-12-06 19:08 | /home/zyx | nvcc --version | OK: release 13.0, V13.0.88
+2026-12-06 19:08 | /home/zyx | nsys --version | OK: 2025.3.2.474
+2026-12-06 19:08 | /home/zyx | ncu --version | OK: 2025.3.1.0
+2026-12-06 19:08 | /home/zyx | uname -a | OK: Linux 7.0.0-1019-nvidia aarch64
+2026-12-06 19:08 | /home/zyx | git config --global --list | FAIL: /home/zyx/.gitconfig missing (no identity)
+2026-12-06 19:08 | /home/zyx | gh auth status | FAIL: gh CLI not installed
+2026-12-06 19:08 | /home/zyx | ssh -T git@github.com | OK: authenticated as JIA6611
+2026-12-06 19:08 | /home/zyx | git ls-remote https://github.com/JIA6611/Bubble-profiler.git | FAIL: timeout
+2026-12-06 19:09 | /home/zyx | curl https://api.github.com/repos/JIA6611/Bubble-profiler | OK: HTTP 200
+2026-12-06 19:09 | /home/zyx | curl .../branches | OK: empty array (no branches)
+2026-12-06 19:11 | /home/zyx | git clone git@github.com:JIA6611/Bubble-profiler.git | FAIL: hung at git-upload-pack
+2026-12-06 19:12 | /home/zyx | nvcc --list-gpu-arch | OK: includes compute_121
+2026-12-06 19:12 | /home/zyx | nvidia-smi --query-gpu=...compute_cap... | OK: 12.1
+2026-12-06 19:12 | /home/zyx | find /usr/local/cuda-13.0 -name 'cupti*.h' | OK: headers under targets/sbsa-linux/include
+2026-12-06 19:13 | /home/zyx | nvidia-smi -q | OK: unified memory evidence, no power limit
+2026-12-06 19:15 | /home/zyx | getent ahosts github.com | OK: 20.6.7.17 (misresolved/unreachable)
+2026-12-06 19:15 | /home/zyx | getent ahosts ssh.github.com | OK: 20.205.243.160
+2026-12-06 19:15 | /home/zyx | curl --resolve github.com:443:20.205.243.166 | PARTIAL: HTTP 200 headers, body stalled
+2026-12-06 19:16 | /home/zyx | ssh -p 443 git@ssh.github.com git-upload-pack ... | OK: exit 0, protocol data received
+2026-12-06 19:17 | /home/zyx/projects | git clone ssh://git@ssh.github.com:443/JIA6611/Bubble-profiler.git Bubble-profiler | OK: empty repository cloned
+2026-12-06 19:18 | /home/zyx/projects/Bubble-profiler | git config user.name/user.email (repo-local) | OK: JIA6611 <208624831+JIA6611@users.noreply.github.com>
+2026-12-06 19:18 | /home/zyx/projects/Bubble-profiler | mkdir -p docs src/phase0/... reports/phase0 | OK

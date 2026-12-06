@@ -1,0 +1,103 @@
+# Development Roadmap
+
+Status: living document. Last revised 2026-12-06 (Phase 0 / M0).
+
+Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
+
+## Phase 0 — GB10 Hardware Feasibility Spike
+
+Branch: `phase0/gb10-feasibility`
+Goal: prove what CUPTI can reliably measure on GB10 and establish evidence-based timestamp
+alignment between Activity and PM Sampling.
+
+| Milestone | Deliverable | Status |
+|---|---|---|
+| M0 Project Bootstrap | Repo, README, AGENTS.md, .gitignore, docs, branch | [x] |
+| M1 Environment Inspection | `reports/phase0/environment_report.md`, env script | [ ] |
+| M2 Hardware Metric Inventory | capability md + inventory csv/json | [ ] |
+| M3 Activity Collector | source, build, `activity_trace.csv`, validation | [ ] |
+| M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [ ] |
+| M5 Dual Collector + Alignment | `aligned_trace.csv`, alignment report, overhead | [ ] |
+| M6 Phase 0 Completion | final report, repro scripts, README update, Phase 1 recommendation | [ ] |
+
+Exit criteria:
+
+- [ ] Environment and metric capability documented with evidence.
+- [ ] Activity collector runs; kernel timeline validated.
+- [ ] PM Sampling collector runs, or blocker evidenced.
+- [ ] Dual collection works in one process (or conflict evidenced).
+- [ ] Timestamp relation measured with error bound.
+- [ ] Overhead measured (>= 10 runs/config).
+- [ ] Final verdict PASS / PARTIAL PASS / BLOCKED.
+
+Known platform constraints to carry forward:
+
+- GB10 unified memory; `nvidia-smi` lacks GPU memory usage/clocks/power limit (VERIFIED).
+- CUDA 13.0 deprecates parts of the legacy CUPTI profiling API; use documented 2025.3 interfaces.
+- Device-level PM samples cannot be attributed to a single kernel under concurrency.
+
+## Phase 1 — Operator Microbenchmark and Resource Characterization
+
+Branch: `phase1/operator-microbench`
+Tasks:
+
+- [ ] Benchmark harness (CUDA C++), operator catalog.
+- [ ] Compute/memory/tensor/reduction/attention-like operators.
+- [ ] Per-operator resource profiles via PM Sampling.
+- [ ] Variance and stability analysis.
+- [ ] Operator profile schema + dataset.
+
+Exit: operator resource-profile table usable as a context-aware baseline.
+
+## Phase 2 — Transition and Concurrent Benchmarking
+
+Branch: `phase2/context-benchmark`
+Tasks:
+
+- [ ] Predecessor-effect matrix.
+- [ ] Homogeneous and heterogeneous concurrency experiments.
+- [ ] Cache-state and shared-resource contention probes.
+- [ ] UMA CPU–GPU bandwidth contention probes.
+
+Exit: quantified context effects with confidence intervals.
+
+## Phase 3 — Profiling Collection and Semantic Mapping
+
+Branch: `phase3/profiling-fusion`
+Tasks:
+
+- [ ] Fused Activity + PM Sampling pipeline with measured alignment.
+- [ ] Optional PC Sampling integration where supported.
+- [ ] Kernel-to-operator semantic mapping.
+- [ ] Fused trace schema and validator.
+
+Exit: validated fused trace pipeline.
+
+## Phase 4 — Bubble Detection and Root Cause Attribution
+
+Branch: `phase4/bubble-detection`
+Tasks:
+
+- [ ] Temporal bubble detector.
+- [ ] Context-aware resource-underutilization detector.
+- [ ] Attribution ranking with evidence.
+- [ ] Baselines (context-free, static thresholds).
+- [ ] Controlled-case evaluation.
+
+Exit: detection/attribution metrics on controlled workloads.
+
+## Phase 5 — Real Workload Evaluation
+
+Branch: `phase5/real-workload`
+Tasks:
+
+- [ ] Real DL workload integration (framework-level).
+- [ ] End-to-end detection/attribution evaluation.
+- [ ] Overhead and usability assessment.
+
+Exit: thesis evaluation results.
+
+## Status Reporting
+
+`reports/phase0/agent_status.md` is updated after every milestone with commit hash and push
+status. Milestone commits are pushed individually; nothing waits for phase completion.

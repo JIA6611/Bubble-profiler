@@ -1,0 +1,63 @@
+# Build outputs
+build/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+*.key
+!*.pub
+secrets/
+credentials*
+
+# Large profiler artifacts (keep local; document SHA256 in reports)
+*.nsys-rep
+*.ncu-rep
+*.qdrep
+*.qdrep.sqlite
+*.sqlite
+*.sqlite3
+*.etl
+*.trace
+*.cubin
+*.ptx
+*.fatbin
+
+# Raw experiment data: keep the directory, ignore bulk binaries.
+# Small raw CSVs may be force-added with justification in reports.
+data/phase0/raw/*
+!data/phase0/raw/.gitkeep
+!data/phase0/raw/README.md
+
+# Logs (command_history.log is intentionally tracked)
+logs/
+*.log
+!reports/phase0/command_history.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+core
+core.*
