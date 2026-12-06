@@ -1,0 +1,82 @@
+{
+  "cupti": {
+    "api_version": "130001",
+    "cuda_root": "/usr/local/cuda",
+    "headers_present": [
+      "cupti.h",
+      "cupti_activity.h",
+      "cupti_pmsampling.h",
+      "cupti_pcsampling.h",
+      "cupti_profiler_target.h",
+      "cupti_range_profiler.h",
+      "cupti_version.h"
+    ],
+    "include_dir": "/usr/local/cuda/targets/sbsa-linux/include",
+    "library_dir": "/usr/local/cuda/targets/sbsa-linux/lib",
+    "library_resolved": "/usr/local/cuda-13.0/targets/sbsa-linux/lib/libcupti.so.2025.3.1",
+    "samples_present": [
+      "activity_trace_async",
+      "autorange_profiling",
+      "callback_profiling",
+      "callback_timestamp",
+      "checkpoint_kernels",
+      "common",
+      "concurrent_profiling",
+      "cuda_graphs_trace",
+      "cuda_memory_trace",
+      "cupti_correlation",
+      "cupti_external_correlation",
+      "cupti_finalize",
+      "cupti_metric_properties",
+      "cupti_nvtx",
+      "cupti_nvtx_ext_payload",
+      "cupti_trace_injection",
+      "extensions",
+      "nested_range_profiling",
+      "openacc_trace",
+      "pc_sampling_continuous",
+      "pc_sampling_start_stop",
+      "pc_sampling_utility",
+      "pm_sampling",
+      "range_profiling",
+      "sass_metrics",
+      "unified_memory",
+      "userrange_profiling"
+    ]
+  },
+  "git": {
+    "branch": "phase0/gb10-feasibility",
+    "commit": "f34ded671120a2d4f0e4a7fe6def288868bdcd49",
+    "origin": "ssh://git@ssh.github.com:443/JIA6611/Bubble-profiler.git"
+  },
+  "gpu": {
+    "nvidia_smi_csv": "NVIDIA GB10, 580.178.04, 12.1, [N/A], 208 MHz, [N/A], Enabled",
+    "profiling_admin_only": "RmProfilingAdminOnly:1"
+  },
+  "host": {
+    "arch": "aarch64",
+    "cpu_count": "20",
+    "disk_root": "3.7T total, 547G avail, 85% used",
+    "hostname": "spark-76b8",
+    "kernel": "7.0.0-1019-nvidia",
+    "mem_total": "125370544 kB",
+    "os": "Ubuntu 24.04.5 LTS",
+    "user": "zyx",
+    "user_groups": [
+      "zyx",
+      "sudo",
+      "users",
+      "docker"
+    ]
+  },
+  "schema": "bubblescope.environment.v1",
+  "timestamp_utc": "2026-12-06T11:19:56Z",
+  "toolchain": {
+    "cmake": "cmake version 3.28.3",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "ncu": "Version 2025.3.1.0 (build 36398880) (public-release)",
+    "nsys": "NVIDIA Nsight Systems version 2025.3.2.474-253236389321v0",
+    "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+    "python": "Python 3.12.3"
+  }
+}

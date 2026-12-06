@@ -27,3 +27,13 @@
 2026-12-06 19:17 | /home/zyx/projects | git clone ssh://git@ssh.github.com:443/JIA6611/Bubble-profiler.git Bubble-profiler | OK: empty repository cloned
 2026-12-06 19:18 | /home/zyx/projects/Bubble-profiler | git config user.name/user.email (repo-local) | OK: JIA6611 <208624831+JIA6611@users.noreply.github.com>
 2026-12-06 19:18 | /home/zyx/projects/Bubble-profiler | mkdir -p docs src/phase0/... reports/phase0 | OK
+2026-12-06 19:21 | /home/zyx/projects/Bubble-profiler | git commit (M0) | OK: f34ded671120a2d4f0e4a7fe6def288868bdcd49
+2026-12-06 19:22 | /home/zyx/projects/Bubble-profiler | git push -u origin main | OK: new branch main
+2026-12-06 19:22 | /home/zyx/projects/Bubble-profiler | git checkout -b phase0/gb10-feasibility | OK
+2026-12-06 19:23 | /home/zyx/projects/Bubble-profiler | git push -u origin phase0/gb10-feasibility | OK: new branch, upstream set
+2026-12-06 19:23 | /home/zyx/projects/Bubble-profiler | git ls-remote origin | OK: main and phase0 branch both at f34ded6
+2026-12-06 19:24 | /home/zyx/projects/Bubble-profiler | grep CUPTI_API_VERSION cupti_version.h | OK: 130001
+2026-12-06 19:24 | /home/zyx/projects/Bubble-profiler | find /usr/local/cuda/extras/CUPTI/samples | OK: 25 sample dirs incl. pm_sampling, pc_sampling_*, range_profiling
+2026-12-06 19:24 | /home/zyx/projects/Bubble-profiler | grep RmProfilingAdminOnly /proc/driver/nvidia/params | OK: 1 (profiling admin-only)
+2026-12-06 19:24 | /home/zyx/projects/Bubble-profiler | nproc; free -h; df -h | OK: 20 CPU, ~119GiB RAM, 547G free
+2026-12-06 19:25 | /home/zyx/projects/Bubble-profiler | ./scripts/phase0/env_check.sh | OK: wrote data/phase0/processed/environment.json

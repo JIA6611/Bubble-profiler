@@ -41,3 +41,26 @@ Each entry records what was run and what it proves.
   SBSA path is authoritative on this machine.
 - **ASSUMPTION (to verify in M2):** GB10 PM Sampling support and metric availability. Header
   presence does not imply runtime support.
+
+## 2026-12-06 — M1 Environment Inspection
+
+### F-0005 Complete software stack
+- **VERIFIED:** CUPTI API version macro is `CUPTI_API_VERSION 130001` (CUPTI 2025.3.1),
+  resolved library `/usr/local/cuda-13.0/targets/sbsa-linux/lib/libcupti.so.2025.3.1`.
+- **VERIFIED:** CUPTI samples are installed under `/usr/local/cuda/extras/CUPTI/samples`,
+  including `pm_sampling`, `pc_sampling_continuous`, `pc_sampling_start_stop`,
+  `range_profiling`, `userrange_profiling`, `autorange_profiling`, `activity_trace_async`,
+  and `concurrent_profiling`. These will be used as API references.
+- **VERIFIED:** `CUDA_HOME` and `LD_LIBRARY_PATH` are unset; `nvcc` resolves through PATH.
+- **VERIFIED:** host has 20 CPUs, ~119 GiB RAM, 547 GiB free disk, no running GPU processes.
+
+### F-0006 Profiling permission risk
+- **VERIFIED:** `/proc/driver/nvidia/params` contains `RmProfilingAdminOnly: 1`.
+- **ASSUMPTION:** this may block performance-counter profiling (PM Sampling) for the non-root
+  user; Activity tracing may be unaffected.
+- **RECOMMENDATION:** test both as the normal user in M3/M4; do not use `sudo` or change
+  system configuration without user approval.
+
+### F-0007 Instrumentation
+- **VERIFIED:** `scripts/phase0/env_check.sh` reproduces the environment inventory and writes
+  `data/phase0/processed/environment.json`.
