@@ -12,8 +12,8 @@
       "status": "complete"
     },
     "CMakeLists.txt": {
-      "sha256": "0c30c432c4baee2f6af89688d74dfbec92f0a4e87b6499710f153bdca914d22b",
-      "size_bytes": 1459,
+      "sha256": "df9210bfcf22b4c042223bb606896b6ffc320ddc4baa675c88b6646a051306bb",
+      "size_bytes": 1510,
       "status": "complete"
     },
     "README.md": {
@@ -66,14 +66,19 @@
       "size_bytes": 14456,
       "status": "complete"
     },
+    "data/phase0/processed/pm_sampling_m4/pm_sampling_summary.json": {
+      "sha256": "3c4c6c7885a35fd734469e2f183d5cb3b9e72bec1ecfe48e7cbf1094a019ccce",
+      "size_bytes": 1342,
+      "status": "complete"
+    },
     "data/phase0/processed/pm_sampling_metric_set_v1.txt": {
       "sha256": "3a6e2c9c4138a9fbfe504cee34c51b71760b0eb5bb2f33ce762ef36fbdbfa9c8",
       "size_bytes": 659,
       "status": "complete"
     },
     "docs/development_roadmap.md": {
-      "sha256": "ad9cc1c5d8385f956427cc908ea947b359dd8349e22189b8dc646fa03b7041dd",
-      "size_bytes": 4423,
+      "sha256": "f2649d42266c9ae7bebd4aa597e28771796d7028798b87a90e980afa8081bd46",
+      "size_bytes": 4474,
       "status": "complete"
     },
     "docs/experiment_plan.md": {
@@ -97,13 +102,13 @@
       "status": "complete"
     },
     "reports/phase0/agent_status.md": {
-      "sha256": "b5543a924f296f6657e5a40a9abaf7023a80de20e700b82713b2f2ba342bc424",
-      "size_bytes": 3332,
+      "sha256": "f964a501868ab00323e8a6bc02bbdbc2a80d7e7cd29d62d85718f485525fed69",
+      "size_bytes": 3694,
       "status": "complete"
     },
     "reports/phase0/command_history.log": {
-      "sha256": "e2681f3b004a1fd894a1464feb218ed8062201fad6181df529de07b58b84ff37",
-      "size_bytes": 7489,
+      "sha256": "91bb949bba171c331bffaac6aa7167ad3714a4760b9ec60054bb8695174a6378",
+      "size_bytes": 8058,
       "status": "complete"
     },
     "reports/phase0/environment_report.md": {
@@ -112,8 +117,8 @@
       "status": "complete"
     },
     "reports/phase0/findings.md": {
-      "sha256": "be5e76adfc074ab4108ae518beee1bdff8644ee4dc081fd85cade965a393c294",
-      "size_bytes": 10420,
+      "sha256": "fdcfdc251fe955877e46a34a9ee6dff94286212e1fb5237947c4e22819a8a077",
+      "size_bytes": 11825,
       "status": "complete"
     },
     "reports/phase0/gb10_metric_capability.md": {
@@ -156,9 +161,19 @@
       "size_bytes": 113,
       "status": "complete"
     },
+    "reports/phase0/logs/m4_pm_sampling_run.log": {
+      "sha256": "7a7247558421d3632cc74183aba9f906c2cce497672804a0b98bac6b75a17578",
+      "size_bytes": 184,
+      "status": "complete"
+    },
+    "reports/phase0/pm_sampling_validation.md": {
+      "sha256": "10394bcf79159dc99a274ca34134aaa82d3021306b9322693ef6b36c21385ac4",
+      "size_bytes": 6496,
+      "status": "complete"
+    },
     "reports/phase0/review_checkpoint.md": {
-      "sha256": "97a3cb054ae00d6ce7d67391b698277bac13c5b9d85a416175b1125e66c47ebf",
-      "size_bytes": 3573,
+      "sha256": "c893c74d8ff631a10a45f91bbddc72ab640f135f90bd9d4ca291393c0c1329a2",
+      "size_bytes": 2944,
       "status": "complete"
     },
     "scripts/phase0/.gitkeep": {
@@ -226,6 +241,16 @@
       "size_bytes": 0,
       "status": "complete"
     },
+    "src/phase0/pm_sampling_collector/CMakeLists.txt": {
+      "sha256": "c65ff577910e9792907559ef99f3a60a30e4a0b04327d86df59bd97de594b670",
+      "size_bytes": 273,
+      "status": "complete"
+    },
+    "src/phase0/pm_sampling_collector/pm_sampling_collector.cu": {
+      "sha256": "bee5905759be35f49e54012a38caec5ee0765e67639a13303059f0f7eb583847",
+      "size_bytes": 22749,
+      "status": "complete"
+    },
     "src/phase0/workload/CMakeLists.txt": {
       "sha256": "32c4436f61ee54ff0144c4afa45b4642833d112d68e39018db333de205c9aa74",
       "size_bytes": 235,
@@ -253,9 +278,9 @@
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-06T19:28:22+08:00",
-  "head_commit": "5f026a8526930644b251e0b95bc3df4a71a9cd6b",
-  "head_subject": "phase0(metrics): record M2 review snapshot",
+  "generated_at": "2026-12-06T19:29:53+08:00",
+  "head_commit": "2ececa80a72d60d98f4cd5777c45f83e8fbf2496",
+  "head_subject": "phase0(activity): implement CUPTI Activity collector",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

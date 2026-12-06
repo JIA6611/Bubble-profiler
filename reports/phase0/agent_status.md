@@ -10,10 +10,10 @@ JIA6611/Bubble-profiler
 phase0/gb10-feasibility
 
 ## Current Milestone
-M3 - CUPTI Activity Collector
+M4 - CUPTI PM Sampling Collector
 
 ## Status
-COMPLETE (deliverables verified; commit pending)
+IMPLEMENTED — RUNTIME BLOCKED (counter privileges); commit pending
 
 ## Completed
 - [x] M0 repository bootstrap, committed f34ded6, pushed
@@ -31,11 +31,16 @@ COMPLETE (deliverables verified; commit pending)
 - [x] Collection run: 10 kernels + 1 memset, 0 dropped records, 61.23 ms span
 - [x] Trace validator passes; reproduction script tested at two configurations
 - [x] `activity_validation.md` written with measured durations and limitations
+- [x] PM Sampling collector implemented with full documented API sequence
+- [x] Blocked run writes honest summary (status BLOCKED, no CSV, exit 3)
+- [x] `pm_sampling_validation.md` written; unverified stages listed
 
 ## In Progress
-- [ ] Commit and push M3 `phase0(activity): implement CUPTI Activity collector`
+- [ ] Commit and push M4 `phase0(pmsampling): implement CUPTI PM collector`
 
 ## Latest Findings
+- PM Sampling collector reproduces the M2 blocker: availability fill error 35, no samples.
+- PM stages after availability fill are implemented but unexecuted (unverified).
 - CUPTI Activity works for the non-root user: 10 kernel records, 0 dropped, validator PASS.
 - Compute kernel ~6.79 ms, memory kernel ~0.52 ms, GPU gap ~5.65 ms for a 5 ms host sleep.
 - Activity timestamps are consistent with Unix-epoch ns; the exact CLOCK_REALTIME offset
@@ -57,17 +62,16 @@ COMPLETE (deliverables verified; commit pending)
   change has been attempted.
 
 ## Latest Commit
-5a8cfaa972d8b95fb749ae3ff479c7de2c9f897a — phase0(metrics): document GB10 profiling capabilities (M2)
-M3 commit pending at the time of writing.
+2ececa80a72d60d98f4cd5777c45f83e8fbf2496 — phase0(activity): implement CUPTI Activity collector (M3)
+M4 commit pending at the time of writing.
 
 ## Latest Push Status
-SUCCESS — origin/phase0/gb10-feasibility at 5f026a8 (M2 review snapshot).
+SUCCESS — origin/phase0/gb10-feasibility at 2ececa8 (M3).
 
 ## Next Actions
-1. Commit and push M3.
-2. M4 PM Sampling collector: implement code, but runtime collection needs the privilege
-   decision before experiments.
-3. M5: two-stream workload, CUPTI↔CLOCK_REALTIME offset measurement, dual collection.
+1. Commit and push M4.
+2. M5: measure CUPTI↔CLOCK_REALTIME offset; dual fusion remains blocked on counter access.
+3. Obtain a user decision on the PM Sampling permission blocker before claiming fusion.
 
 ## Last Updated
-2026-12-06 19:29 (local)
+2026-12-06 19:30 (local)

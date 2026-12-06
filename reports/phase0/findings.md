@@ -168,3 +168,26 @@ Each entry records what was run and what it proves.
   validation; tested with (reps=3, gap=2 ms) and the canonical (reps=5, gap=5 ms).
 - **VERIFIED:** `CUPTI_ACTIVITY_KIND_CONCURRENT_KERNEL`, `MEMCPY`, and `MEMSET` are enabled;
   records are parsed as `CUpti_ActivityKernel10`, `Memcpy6`, and `Memset4`.
+
+## 2026-12-06 — M4 CUPTI PM Sampling
+
+### F-0018 PM Sampling collector implemented; runtime blocked at the same boundary
+- **VERIFIED:** `pm_sampling_collector` builds for `sm_121` and implements the full documented
+  sequence: profiler init, chip name, availability image, host config image, pass check,
+  enable, set config, counter-data image, start/stop, decode, per-sample timestamp and value
+  evaluation.
+- **VERIFIED:** the run stops at `cuptiPmSamplingGetCounterAvailability(fill)` with error 35
+  and stage `counter_availability`; `pm_sampling_summary.json` records status `BLOCKED` and
+  exit code is 3.
+- **VERIFIED:** no `pm_sampling_trace.csv` is created on the blocked path; zero samples are
+  reported. The collector does not fabricate data or silently fall back to another metric.
+- **LIMITATION:** stages after the availability fill (trigger mode, enable, config, sampling,
+  evaluation) are implemented but unexecuted on this host.
+
+### F-0019 Trigger-mode fallback policy
+- **VERIFIED:** the collector requests `GPU_TIME_INTERVAL` first and falls back to
+  `GPU_SYSCLK_INTERVAL` only if the API rejects the request; the chosen mode is recorded.
+- **ASSUMPTION:** GB10 accepts `GPU_TIME_INTERVAL` at runtime; unverified because sampling
+  never starts.
+- **LIMITATION:** a blocked summary has empty `trigger_used` and `sampling_interval=0`
+  because configuration was never reached.

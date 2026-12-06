@@ -16,7 +16,7 @@ alignment between Activity and PM Sampling.
 | M1 Environment Inspection | `reports/phase0/environment_report.md`, env script | [x] |
 | M2 Hardware Metric Inventory | capability md + inventory csv/json | [x] (PARTIAL: PM Sampling runtime blocked by counter privileges) |
 | M3 Activity Collector | source, build, `activity_trace.csv`, validation | [x] |
-| M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [ ] |
+| M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [!] implemented; runtime blocked by counter privileges |
 | M5 Dual Collector + Alignment | `aligned_trace.csv`, alignment report, overhead | [ ] |
 | M6 Phase 0 Completion | final report, repro scripts, README update, Phase 1 recommendation | [ ] |
 

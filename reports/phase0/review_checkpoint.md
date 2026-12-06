@@ -4,87 +4,73 @@ Snapshot for the Live Independent Review Protocol (AGENTS.md section 11.1).
 
 ## 1. Current Milestone and Task
 
-- Milestone: **M3 — CUPTI Activity Collector** (deliverables verified)
-- Task: commit and push `phase0(activity): implement CUPTI Activity collector`, then start M4.
+- Milestone: **M4 — CUPTI PM Sampling Collector** (implemented; runtime blocked)
+- Task: commit and push `phase0(pmsampling): implement CUPTI PM collector`, then M5.
 
 ## 2. Last Completed Step
 
-The Activity collector ran on the controlled workload and the trace validator passed:
-10 kernel records (5 compute + 5 memory), 1 memset, 0 dropped records, 61.23 ms span.
-Activity tracing required no elevated privileges, unlike PM Sampling.
+The PM Sampling collector reproduced the M2 permission blocker in-process at
+`cuptiPmSamplingGetCounterAvailability(fill)` (error 35). It wrote a BLOCKED summary with
+zero samples and did not create a trace CSV. The Activity path remains verified.
 
 ## 3. Files Created or Modified This Checkpoint
 
 Created:
 
-- `src/phase0/workload/controlled_workload.h`
-- `src/phase0/workload/controlled_workload.cu`
-- `src/phase0/workload/CMakeLists.txt`
-- `src/phase0/activity_collector/activity_collector.cu`
-- `src/phase0/activity_collector/CMakeLists.txt`
-- `tests/phase0/validate_activity_trace.py`
-- `scripts/phase0/run_activity_experiment.sh`
-- `reports/phase0/activity_validation.md`
-- `data/phase0/processed/activity_m3/activity_trace.csv`
-- `data/phase0/processed/activity_m3/activity_summary.json`
-- `data/phase0/processed/activity_m3/host_phases.csv`
-- `reports/phase0/logs/m3_activity_run.log`
-- `reports/phase0/logs/m3_validation.log`
+- `src/phase0/pm_sampling_collector/pm_sampling_collector.cu`
+- `src/phase0/pm_sampling_collector/CMakeLists.txt`
+- `reports/phase0/pm_sampling_validation.md`
+- `data/phase0/processed/pm_sampling_m4/pm_sampling_summary.json`
+- `reports/phase0/logs/m4_pm_sampling_run.log`
 
 Modified:
 
-- `CMakeLists.txt` (workload + activity collector subdirectories)
-- `docs/development_roadmap.md` (M3 status, timestamp note)
+- `CMakeLists.txt` (PM Sampling subdirectory)
+- `docs/development_roadmap.md` (M4 blocked status)
 - `reports/phase0/findings.md`, `command_history.log`, `agent_status.md`
 
 ## 4. Commands Run Since the Previous Checkpoint
 
-All successful:
-
-- `cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=121`
-- `cmake --build build -j20`
-- `activity_collector --out data/phase0/processed/activity_m3`
-- `validate_activity_trace.py --reps 5 --gap-us 5000` → PASS
-- `stat`/`date` comparison of activity timestamps to file mtime
-- `run_activity_experiment.sh /tmp/activity_script_test 3 2000` → PASS
-- rebuild, rerun, revalidate canonical configuration → PASS
+- `cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=121`; `cmake --build build -j20`
+- `pm_sampling_collector --out data/phase0/processed/pm_sampling_m4` → exit 3, BLOCKED
+- Inspected `pm_sampling_summary.json` (0 samples, no CSV)
+- Read PM Sampling headers and the official sample to verify the API sequence
 
 ## 5. Build and Test Status
 
-- Build: **PASS** (workload static library and `activity_collector`).
-- Trace validation: **PASS** (`reports/phase0/logs/m3_validation.log`).
-- Reproduction script: **PASS** at two configurations.
-- No unit test framework is used yet; the validator is a standalone script.
+- Build: **PASS** for all four binaries.
+- PM Sampling runtime: **BLOCKED** at the counter-availability fill.
+- No PM samples exist; no PM validation of values, interval, or timestamps has run.
+- Activity validation from M3 remains **PASS**.
 
 ## 6. Experiments in Progress
 
-None. The canonical M3 experiment is complete; its artifacts are in
-`data/phase0/processed/activity_m3/`.
+None. M4 stopped at the documented permission boundary.
 
 ## 7. Known Blockers
 
-- `RmProfilingAdminOnly: 1` still blocks non-root PM Sampling and Nsight Compute counter
-  queries. M4 code can be written, but runtime collection needs a user decision.
+- `RmProfilingAdminOnly: 1` blocks non-root counter access. M5 fusion and PM overhead need
+  a user decision: privileged run, driver policy change, or accepting a PM-blocked result.
 
 ## 8. Review These First
 
-1. `reports/phase0/activity_validation.md` — results, measurements, limitations.
-2. `data/phase0/processed/activity_m3/activity_trace.csv` — actual kernel timeline.
-3. `tests/phase0/validate_activity_trace.py` — acceptance checks.
-4. `src/phase0/activity_collector/activity_collector.cu` — CUPTI API use and callbacks.
-5. `data/phase0/processed/activity_m3/activity_summary.json` — run metadata.
+1. `reports/phase0/pm_sampling_validation.md` — implemented vs unverified stages.
+2. `data/phase0/processed/pm_sampling_m4/pm_sampling_summary.json` — blocker evidence.
+3. `src/phase0/pm_sampling_collector/pm_sampling_collector.cu` — API sequence and refusal
+   to fabricate data.
+4. `reports/phase0/logs/m4_pm_sampling_run.log` — exact error and exit path.
 
 ## 9. Incomplete or Unverified
 
-- Exact CUPTI timestamp ↔ `CLOCK_REALTIME` offset: unmeasured (M5).
-- Overlapping/concurrent kernels: not exercised; workload is single-stream.
-- Profiling overhead: not measured yet (M7).
-- PM Sampling and dual collection: blocked (M4/M5).
-- M3 commit/push pending at snapshot time.
+- Trigger mode, enable/config/start, sample cadence, overflow, and value evaluation:
+  implemented but unexecuted.
+- PM↔Activity timestamp relation: unmeasured.
+- Dual collection and overhead evaluation: not implemented/measured.
+- M4 commit/push pending at snapshot time.
 
 ## 10. Snapshot Metadata
 
-- Timestamp: 2026-12-06 19:30 (Asia/Shanghai)
+- Timestamp: 2026-12-06 19:31 (Asia/Shanghai)
 - Branch: `phase0/gb10-feasibility`
-- HEAD at snapshot: `5f026a8526930644b251e0b95bc3df4a71a9cd6b` (M2 review snapshot)
+- HEAD at snapshot: `2ececa80a72d60d98f4cd5777c45f83e8fbf2496` (M3)
 - Manifest: `reports/phase0/review_manifest.json`

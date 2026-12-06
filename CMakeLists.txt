@@ -40,5 +40,6 @@ message(STATUS "BubbleScope: CUPTI library: ${CUPTI_LIBRARY}")
 add_subdirectory(src/phase0/metric_inventory)
 add_subdirectory(src/phase0/workload)
 add_subdirectory(src/phase0/activity_collector)
+add_subdirectory(src/phase0/pm_sampling_collector)
 
 enable_testing()

@@ -1,0 +1,2 @@
+pm_sampling_collector: cuptiPmSamplingGetCounterAvailability(fill) failed: 35 (CUPTI_ERROR_INSUFFICIENT_PRIVILEGES) at stage counter_availability
+pm_sampling_collector: status=BLOCKED
