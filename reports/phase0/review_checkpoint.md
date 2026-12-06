@@ -84,6 +84,6 @@ None. No counter-based experiment can proceed without a permission decision.
 
 - Timestamp: 2026-12-06 19:41 (Asia/Shanghai)
 - Branch: `phase0/gb10-feasibility`
-- HEAD at snapshot: `c9e569c` (M6 review snapshot, pushed)
-- Working tree: final review snapshot commit pending at snapshot
+- Milestone HEAD: `11f251c` (M6, pushed); review snapshots: `c9e569c`, `3909e51`
+- Working tree: clean after this snapshot is committed
 - Manifest: `reports/phase0/review_manifest.json`
