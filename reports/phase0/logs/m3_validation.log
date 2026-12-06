@@ -1,0 +1,1 @@
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=61.23 ms, timestamps consistent with Unix-epoch ns

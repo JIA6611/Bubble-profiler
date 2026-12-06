@@ -10,10 +10,10 @@ JIA6611/Bubble-profiler
 phase0/gb10-feasibility
 
 ## Current Milestone
-M2 - GB10 Metric Capability Inventory
+M3 - CUPTI Activity Collector
 
 ## Status
-COMPLETE — PARTIAL PASS (capability inventoried; PM Sampling runtime blocked by privileges)
+COMPLETE (deliverables verified; commit pending)
 
 ## Completed
 - [x] M0 repository bootstrap, committed f34ded6, pushed
@@ -26,11 +26,20 @@ COMPLETE — PARTIAL PASS (capability inventoried; PM Sampling runtime blocked b
 - [x] Validated 10-metric single-pass set (`pm_sampling_metric_set_v1.txt`)
 - [x] `gb10_metric_capability.md` written with VERIFIED/ASSUMPTION markers
 - [x] Review checkpoint, manifest generator, and evidence logs in place
+- [x] Controlled compute/memory/gap workload implemented (`src/phase0/workload`)
+- [x] CUPTI Activity collector implemented and built for `sm_121`
+- [x] Collection run: 10 kernels + 1 memset, 0 dropped records, 61.23 ms span
+- [x] Trace validator passes; reproduction script tested at two configurations
+- [x] `activity_validation.md` written with measured durations and limitations
 
 ## In Progress
-- None. M3 not started.
+- [ ] Commit and push M3 `phase0(activity): implement CUPTI Activity collector`
 
 ## Latest Findings
+- CUPTI Activity works for the non-root user: 10 kernel records, 0 dropped, validator PASS.
+- Compute kernel ~6.79 ms, memory kernel ~0.52 ms, GPU gap ~5.65 ms for a 5 ms host sleep.
+- Activity timestamps are consistent with Unix-epoch ns; the exact CLOCK_REALTIME offset
+  is unmeasured (M5 task). Host phase CSV currently uses CLOCK_MONOTONIC.
 - Device support: RANGE_PROFILING, PC_SAMPLING, SASS_METRICS, PM_SAMPLING all SUPPORTED.
 - Runtime PM Sampling is **blocked for the non-root user**:
   `cuptiPmSamplingGetCounterAvailability` size query OK (9,184 bytes), fill call returns
@@ -49,13 +58,16 @@ COMPLETE — PARTIAL PASS (capability inventoried; PM Sampling runtime blocked b
 
 ## Latest Commit
 5a8cfaa972d8b95fb749ae3ff479c7de2c9f897a — phase0(metrics): document GB10 profiling capabilities (M2)
+M3 commit pending at the time of writing.
 
 ## Latest Push Status
-SUCCESS — origin/phase0/gb10-feasibility at 5a8cfaa (verified with ls-remote).
+SUCCESS — origin/phase0/gb10-feasibility at 5f026a8 (M2 review snapshot).
 
 ## Next Actions
-1. Start M3 CUPTI Activity collector (not blocked by counter permissions).
-2. Ask the user for a decision on the PM Sampling permission blocker before M4/M5.
+1. Commit and push M3.
+2. M4 PM Sampling collector: implement code, but runtime collection needs the privilege
+   decision before experiments.
+3. M5: two-stream workload, CUPTI↔CLOCK_REALTIME offset measurement, dual collection.
 
 ## Last Updated
-2026-12-06 19:27 (local)
+2026-12-06 19:29 (local)

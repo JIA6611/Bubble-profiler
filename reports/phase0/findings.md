@@ -127,3 +127,44 @@ Each entry records what was run and what it proves.
 - **VERIFIED:** `scripts/phase0/update_review_manifest.py` generates
   `reports/phase0/review_manifest.json` with SHA256 sums via temp-file + rename.
 - **VERIFIED:** `reports/phase0/logs/` is no longer ignored by `.gitignore`.
+
+## 2026-12-06 — M3 CUPTI Activity
+
+### F-0014 Activity collection works without profiling privileges
+- **VERIFIED:** `activity_collector` built for `sm_121` and ran as the normal user. No
+  `CUPTI_ERROR_INSUFFICIENT_PRIVILEGES` and no `ERR_NVGPUCTRPERM` occurred, unlike PM
+  Sampling and Nsight Compute.
+- **VERIFIED:** one run of the controlled workload (5 reps) produced 10 kernel records,
+  1 memset record, 0 memcpy records, 0 dropped records, and 1 CUPTI buffer.
+  Evidence: `data/phase0/processed/activity_m3/activity_summary.json`.
+- **VERIFIED:** `tests/phase0/validate_activity_trace.py` passes on the trace: correct kernel
+  counts, alternating compute→memory order, monotonic non-zero timestamps, and GPU gaps of
+  at least half the requested host gap.
+- **CONCLUSION:** Activity tracing is a viable Phase 0 data source on GB10 even while
+  hardware-counter access is blocked.
+
+### F-0015 Controlled timeline measurements
+- **VERIFIED (one run, descriptive only):** compute kernel 6.749–6.802 ms
+  (mean 6.788 ms), memory kernel 0.499–0.551 ms (mean 0.516 ms), memset 0.655 ms.
+  GPU gap from memory-kernel end to the next compute-kernel start: 5.548–5.827 ms for a
+  requested 5,000 µs host sleep.
+- **VERIFIED:** kernel busy-time sum 36.52 ms over a 61.23 ms span (59.6% active).
+- **VERIFIED:** host compute bracket mean 6.880 ms vs GPU 6.788 ms; the ~92 µs difference is
+  synchronization/launch/record latency, not kernel execution time.
+- **LIMITATION:** single run, single stream, no concurrent kernels; these are not overhead
+  or bubble statistics.
+
+### F-0016 Activity timestamp domain
+- **VERIFIED:** activity timestamps are nanosecond values numerically consistent with Unix
+  epoch. First record `1796556461914165562` ns maps to `2026-12-06T11:27:41.914Z`; the trace
+  file was written 68 ms later. The run was at 19:27 local (UTC+8).
+- **ASSUMPTION:** the exact CUPTI↔CLOCK_REALTIME nanosecond offset may be nonzero; M5 must
+  measure it with `cuptiGetTimestamp` and `clock_gettime(CLOCK_REALTIME)` in one process.
+- **LIMITATION:** the workload's host phase CSV currently uses `CLOCK_MONOTONIC`, so it
+  cannot be directly differenced against CUPTI timestamps. M5 will record `CLOCK_REALTIME`.
+
+### F-0017 Activity instrumentation
+- **VERIFIED:** `scripts/phase0/run_activity_experiment.sh` reproduces collection and
+  validation; tested with (reps=3, gap=2 ms) and the canonical (reps=5, gap=5 ms).
+- **VERIFIED:** `CUPTI_ACTIVITY_KIND_CONCURRENT_KERNEL`, `MEMCPY`, and `MEMSET` are enabled;
+  records are parsed as `CUpti_ActivityKernel10`, `Memcpy6`, and `Memset4`.

@@ -54,3 +54,9 @@
 2026-12-06 19:26 | /home/zyx/projects/Bubble-profiler | git push origin phase0/gb10-feasibility | OK: c292f19..5a8cfaa
 2026-12-06 19:26 | /home/zyx/projects/Bubble-profiler | git ls-remote origin refs/heads/phase0/gb10-feasibility | OK: 5a8cfaa (matches HEAD)
 2026-12-06 19:27 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase0/update_review_manifest.py | OK: post-commit snapshot regenerated
+2026-12-06 19:27 | /home/zyx/projects/Bubble-profiler | cmake -S . -B build -DCMAKE_CUDA_ARCHITECTURES=121 && cmake --build build -j20 | OK: activity_collector + workload built
+2026-12-06 19:27 | /home/zyx/projects/Bubble-profiler | ./build/src/phase0/activity_collector/activity_collector --out data/phase0/processed/activity_m3 | OK: 10 kernels, 1 memset, 0 dropped, span 61.23 ms
+2026-12-06 19:27 | /home/zyx/projects/Bubble-profiler | python3 tests/phase0/validate_activity_trace.py --trace ... --summary ... --phases ... --reps 5 --gap-us 5000 | PASS
+2026-12-06 19:27 | /home/zyx/projects/Bubble-profiler | stat -c '%y %W' data/phase0/processed/activity_m3/activity_trace.csv; date -u -d @1796556441.743789 | OK: activity timestamps consistent with Unix epoch
+2026-12-06 19:28 | /home/zyx/projects/Bubble-profiler | ./scripts/phase0/run_activity_experiment.sh /tmp/activity_script_test 3 2000 | PASS: 3 compute + 3 memory, 0 dropped
+2026-12-06 19:29 | /home/zyx/projects/Bubble-profiler | cmake --build build -j20 && rerun collector + validator | PASS: 5 compute + 5 memory, span 61.23 ms

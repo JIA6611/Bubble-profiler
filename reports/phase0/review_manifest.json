@@ -12,8 +12,8 @@
       "status": "complete"
     },
     "CMakeLists.txt": {
-      "sha256": "a0b7449e9b7dd16e3c665b9386913488553d973263c58a570d0b57b4fdbc0c92",
-      "size_bytes": 1373,
+      "sha256": "0c30c432c4baee2f6af89688d74dfbec92f0a4e87b6499710f153bdca914d22b",
+      "size_bytes": 1459,
       "status": "complete"
     },
     "README.md": {
@@ -24,6 +24,21 @@
     "data/phase0/processed/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "size_bytes": 0,
+      "status": "complete"
+    },
+    "data/phase0/processed/activity_m3/activity_summary.json": {
+      "sha256": "a88fcec4ff33eb6202db9cb161c408ba01b8a425ff88d591832251852aa75db6",
+      "size_bytes": 1012,
+      "status": "complete"
+    },
+    "data/phase0/processed/activity_m3/activity_trace.csv": {
+      "sha256": "a1f4fbaa1fe1a9fdbd650732822307d0ca462312c0d07517ef64f8c9551b3e76",
+      "size_bytes": 2424,
+      "status": "complete"
+    },
+    "data/phase0/processed/activity_m3/host_phases.csv": {
+      "sha256": "1c969271c1c60908a55927410cc5497d397cd042ebecf9a31c9e5582f0236244",
+      "size_bytes": 641,
       "status": "complete"
     },
     "data/phase0/processed/candidate_metrics_ncu_pmsampling.txt": {
@@ -57,8 +72,8 @@
       "status": "complete"
     },
     "docs/development_roadmap.md": {
-      "sha256": "703435903e056190b73be6873ad35301871bdcf748881ddc527e087bf93e25ae",
-      "size_bytes": 4172,
+      "sha256": "ad9cc1c5d8385f956427cc908ea947b359dd8349e22189b8dc646fa03b7041dd",
+      "size_bytes": 4423,
       "status": "complete"
     },
     "docs/experiment_plan.md": {
@@ -76,14 +91,19 @@
       "size_bytes": 7567,
       "status": "complete"
     },
+    "reports/phase0/activity_validation.md": {
+      "sha256": "2b0e5826799255d3e15bb53a5dc1638bb6c1fe67ff9868151ea3cb7ab5276526",
+      "size_bytes": 8040,
+      "status": "complete"
+    },
     "reports/phase0/agent_status.md": {
-      "sha256": "8fa7ae97b8eff987594f3a6215287e07c21da1478927198597af53653dc02785",
-      "size_bytes": 2490,
+      "sha256": "b5543a924f296f6657e5a40a9abaf7023a80de20e700b82713b2f2ba342bc424",
+      "size_bytes": 3332,
       "status": "complete"
     },
     "reports/phase0/command_history.log": {
-      "sha256": "da8403f22dedd2620db97a0efe20dc8529bc3977bedcd93d98b23b305c28d8d5",
-      "size_bytes": 6395,
+      "sha256": "e2681f3b004a1fd894a1464feb218ed8062201fad6181df529de07b58b84ff37",
+      "size_bytes": 7489,
       "status": "complete"
     },
     "reports/phase0/environment_report.md": {
@@ -92,8 +112,8 @@
       "status": "complete"
     },
     "reports/phase0/findings.md": {
-      "sha256": "202f52f56afdf7429bbfb51f7c1f54b969d623ed2cb5f8d6a45370bda64a6ff8",
-      "size_bytes": 7809,
+      "sha256": "be5e76adfc074ab4108ae518beee1bdff8644ee4dc081fd85cade965a393c294",
+      "size_bytes": 10420,
       "status": "complete"
     },
     "reports/phase0/gb10_metric_capability.md": {
@@ -126,9 +146,19 @@
       "size_bytes": 181,
       "status": "complete"
     },
+    "reports/phase0/logs/m3_activity_run.log": {
+      "sha256": "75ff4b9d443d0e3fc5758de9c17694a753b163a806b9fb5758f016c863c5ccb7",
+      "size_bytes": 165,
+      "status": "complete"
+    },
+    "reports/phase0/logs/m3_validation.log": {
+      "sha256": "576439b6bee50063971f2cc8f9e326c95e2808e84acd5dee58b14eb6ae7de397",
+      "size_bytes": 113,
+      "status": "complete"
+    },
     "reports/phase0/review_checkpoint.md": {
-      "sha256": "944807456daf1b593e8f46bbf95f0be3d0ed8f1e0c0b942e973c5a17fc0a9764",
-      "size_bytes": 4404,
+      "sha256": "97a3cb054ae00d6ce7d67391b698277bac13c5b9d85a416175b1125e66c47ebf",
+      "size_bytes": 3573,
       "status": "complete"
     },
     "scripts/phase0/.gitkeep": {
@@ -139,6 +169,11 @@
     "scripts/phase0/env_check.sh": {
       "sha256": "cab9209db32341df5098f02563db30d1568f0db000d420b902b7c64b443f37f8",
       "size_bytes": 5522,
+      "status": "complete"
+    },
+    "scripts/phase0/run_activity_experiment.sh": {
+      "sha256": "d9469364caa89947ab09979cf1f179e430721da5dbd89220ed1814b8f612c356",
+      "size_bytes": 1029,
       "status": "complete"
     },
     "scripts/phase0/update_review_manifest.py": {
@@ -154,6 +189,16 @@
     "src/phase0/activity_collector/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "size_bytes": 0,
+      "status": "complete"
+    },
+    "src/phase0/activity_collector/CMakeLists.txt": {
+      "sha256": "0d3786ad0b9cd735d1bc0c2e40cc438c7f0aaf451712951171e5fe840ea18e7e",
+      "size_bytes": 261,
+      "status": "complete"
+    },
+    "src/phase0/activity_collector/activity_collector.cu": {
+      "sha256": "43cffe13ae49a4e5f7c3b433e94bd7c0ebce20ad77b0b5011ffff8d15afa3aa2",
+      "size_bytes": 16820,
       "status": "complete"
     },
     "src/phase0/dual_collector/.gitkeep": {
@@ -181,16 +226,36 @@
       "size_bytes": 0,
       "status": "complete"
     },
+    "src/phase0/workload/CMakeLists.txt": {
+      "sha256": "32c4436f61ee54ff0144c4afa45b4642833d112d68e39018db333de205c9aa74",
+      "size_bytes": 235,
+      "status": "complete"
+    },
+    "src/phase0/workload/controlled_workload.cu": {
+      "sha256": "0091b56ca8a41c2fbdad2633958e09e8a9c8d57e7dffafb3aa4907dfa9399301",
+      "size_bytes": 6426,
+      "status": "complete"
+    },
+    "src/phase0/workload/controlled_workload.h": {
+      "sha256": "96fd41ab2861c5cdcdff0c7f2db6af8216b00396d2bed92ed20d22628fdd9d31",
+      "size_bytes": 1311,
+      "status": "complete"
+    },
     "tests/phase0/.gitkeep": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "size_bytes": 0,
       "status": "complete"
+    },
+    "tests/phase0/validate_activity_trace.py": {
+      "sha256": "1b901cea40a4b1b32fb1db42a809ff6fbebb6605b1a9fc51c4d731a322ec471d",
+      "size_bytes": 5597,
+      "status": "complete"
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-06T19:25:50+08:00",
-  "head_commit": "5a8cfaa972d8b95fb749ae3ff479c7de2c9f897a",
-  "head_subject": "phase0(metrics): document GB10 profiling capabilities",
+  "generated_at": "2026-12-06T19:28:22+08:00",
+  "head_commit": "5f026a8526930644b251e0b95bc3df4a71a9cd6b",
+  "head_subject": "phase0(metrics): record M2 review snapshot",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

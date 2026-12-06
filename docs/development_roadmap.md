@@ -15,7 +15,7 @@ alignment between Activity and PM Sampling.
 | M0 Project Bootstrap | Repo, README, AGENTS.md, .gitignore, docs, branch | [x] |
 | M1 Environment Inspection | `reports/phase0/environment_report.md`, env script | [x] |
 | M2 Hardware Metric Inventory | capability md + inventory csv/json | [x] (PARTIAL: PM Sampling runtime blocked by counter privileges) |
-| M3 Activity Collector | source, build, `activity_trace.csv`, validation | [ ] |
+| M3 Activity Collector | source, build, `activity_trace.csv`, validation | [x] |
 | M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [ ] |
 | M5 Dual Collector + Alignment | `aligned_trace.csv`, alignment report, overhead | [ ] |
 | M6 Phase 0 Completion | final report, repro scripts, README update, Phase 1 recommendation | [ ] |
@@ -39,6 +39,9 @@ Known platform constraints to carry forward:
   (VERIFIED in M2); M4/M5 need a user-approved access route.
 - No `dram__*` PM Sampling metrics on GB10; L1TEX/LTS counters are the memory proxies (VERIFIED).
 - SM and warp/scheduler metrics cannot share a single-pass PM Sampling config (VERIFIED).
+- CUPTI Activity works for the non-root user; PM Sampling does not (VERIFIED in M2/M3).
+- Activity timestamps are consistent with Unix-epoch ns; exact offset to CLOCK_REALTIME
+  must be measured in M5 (VERIFIED consistency / ASSUMPTION exact offset).
 
 ## Phase 1 — Operator Microbenchmark and Resource Characterization
 

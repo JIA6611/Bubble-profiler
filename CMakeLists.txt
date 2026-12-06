@@ -38,5 +38,7 @@ message(STATUS "BubbleScope: CUPTI library: ${CUPTI_LIBRARY}")
 # M5: dual_collector. Each source directory is added with its implementation commit so
 # that every commit builds.
 add_subdirectory(src/phase0/metric_inventory)
+add_subdirectory(src/phase0/workload)
+add_subdirectory(src/phase0/activity_collector)
 
 enable_testing()

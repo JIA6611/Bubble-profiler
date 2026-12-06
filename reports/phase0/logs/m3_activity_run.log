@@ -1,0 +1,2 @@
+activity_collector: wrote data/phase0/processed/activity_m3/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=61225791
