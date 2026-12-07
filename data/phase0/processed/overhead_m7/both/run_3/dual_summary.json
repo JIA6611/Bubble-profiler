@@ -1,0 +1,21 @@
+{
+  "schema": "bubblescope.dual_summary.v1",
+  "generated_at": "2026-12-07T05:36:12Z",
+  "host": "spark-76b8",
+  "cupti_api_version": 130001,
+  "device_name": "NVIDIA GB10",
+  "compute_capability": "12.1",
+  "status": "OK",
+  "dropped_records": 0,
+  "csv_rows": 11,
+  "collection_wall_ns": 84690731,
+  "records": {"kernel": 10, "memcpy": 0, "memset": 1},
+  "activity": {"dropped": 0, "csv_rows": 11, "span": {"min_start_ns": 1796621772628595828, "max_end_ns": 1796621772687712983}},
+  "host_phase_means_ns": {"compute": 6.87836e+06, "memory": 531905, "gap": 5.08036e+06},
+  "span": {"min_start_ns": 1796621772628595828, "max_end_ns": 1796621772687712983},
+  "pm": {"status": "OK", "chip_name": "GB20B", "stage": "decode", "blocked": false, "error": {"call": "", "code": 0, "string": ""},
+         "trigger_used": "time", "sampling_interval": 100000, "config_passes": 1, "samples": {"total": 10000, "populated": 736, "completed": 736}, "overflow": 0, "decode_stop_reason": 2, "csv_rows": 736},
+  "attribution_scope": "device_level",
+  "timestamp_domain": "CUPTI Activity and PM Sampling raw nanoseconds; relation measured in M5",
+  "workload": {"reps": 5, "gap_us": 5000, "compute_host_ns_mean": 6.87836e+06, "memory_host_ns_mean": 531905, "gap_host_ns_mean": 5.08036e+06}
+}

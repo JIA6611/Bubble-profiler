@@ -1,0 +1,40 @@
+pm_sampling_collector: samples=704 rows=704 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_1/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_1/pm_sampling_summary.json pm_samples 704
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_1/dual_summary.json pm_samples 724
+pm_sampling_collector: samples=737 rows=737 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_2/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_2/pm_sampling_summary.json pm_samples 737
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_2/dual_summary.json pm_samples 719
+pm_sampling_collector: samples=710 rows=710 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_3/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_3/pm_sampling_summary.json pm_samples 710
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_3/dual_summary.json pm_samples 736
+pm_sampling_collector: samples=728 rows=728 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_4/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_4/pm_sampling_summary.json pm_samples 728
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_4/dual_summary.json pm_samples 723
+pm_sampling_collector: samples=708 rows=708 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_5/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_5/pm_sampling_summary.json pm_samples 708
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_5/dual_summary.json pm_samples 733
+pm_sampling_collector: samples=716 rows=716 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_6/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_6/pm_sampling_summary.json pm_samples 716
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_6/dual_summary.json pm_samples 724
+pm_sampling_collector: samples=721 rows=721 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_7/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_7/pm_sampling_summary.json pm_samples 721
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_7/dual_summary.json pm_samples 730
+pm_sampling_collector: samples=707 rows=707 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_8/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_8/pm_sampling_summary.json pm_samples 707
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_8/dual_summary.json pm_samples 715
+pm_sampling_collector: samples=704 rows=704 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_9/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_9/pm_sampling_summary.json pm_samples 704
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_9/dual_summary.json pm_samples 725
+pm_sampling_collector: samples=717 rows=717 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7/pm/run_10/pm_sampling_trace.csv
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/pm/run_10/pm_sampling_summary.json pm_samples 717
+PASS /home/zyx/projects/Bubble-profiler/data/phase0/processed/overhead_m7/both/run_10/dual_summary.json pm_samples 722

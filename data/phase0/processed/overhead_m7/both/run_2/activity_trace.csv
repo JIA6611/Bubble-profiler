@@ -1,0 +1,12 @@
+record_type,name,start_ns,end_ns,duration_ns,device_id,context_id,stream_id,correlation_id,grid_x,grid_y,grid_z,block_x,block_y,block_z,registers_per_thread,static_shared_mem_bytes,dynamic_shared_mem_bytes,bytes,copy_kind,memory_kind
+memset,"memset",1796621769161900443,1796621769162552048,651605,0,1,7,1,0,0,0,0,0,0,0,0,0,134217728,"memset","device",
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce021phase0_compute_kernelEPfiff",1796621769163752465,1796621769170559161,6806696,0,1,7,2,256,1,1,256,1,1,16,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce020phase0_memory_kernelEPK6float4PS2_m",1796621769170568889,1796621769171070914,502025,0,1,7,3,1024,1,1,256,1,1,18,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce021phase0_compute_kernelEPfiff",1796621769176271367,1796621769183077934,6806567,0,1,7,4,256,1,1,256,1,1,16,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce020phase0_memory_kernelEPK6float4PS2_m",1796621769183085711,1796621769183591192,505481,0,1,7,5,1024,1,1,256,1,1,18,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce021phase0_compute_kernelEPfiff",1796621769188968876,1796621769195830199,6861323,0,1,7,6,256,1,1,256,1,1,16,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce020phase0_memory_kernelEPK6float4PS2_m",1796621769195843032,1796621769196446889,603857,0,1,7,7,1024,1,1,256,1,1,18,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce021phase0_compute_kernelEPfiff",1796621769201921605,1796621769208797521,6875916,0,1,7,8,256,1,1,256,1,1,16,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce020phase0_memory_kernelEPK6float4PS2_m",1796621769208805202,1796621769209307867,502665,0,1,7,9,1024,1,1,256,1,1,18,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce021phase0_compute_kernelEPfiff",1796621769214490079,1796621769221295847,6805768,0,1,7,10,256,1,1,256,1,1,16,0,0,0,,,
+kernel,"_ZN11bubblescope6phase055_GLOBAL__N__6f369f61_22_controlled_workload_cu_63fdcce020phase0_memory_kernelEPK6float4PS2_m",1796621769221303527,1796621769221806064,502537,0,1,7,11,1024,1,1,256,1,1,18,0,0,0,,,

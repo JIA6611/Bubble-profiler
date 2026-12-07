@@ -1,0 +1,333 @@
+{
+  "schema": "bubblescope.overhead_summary.v2",
+  "experiment": "Task 7 four-configuration controlled workload overhead",
+  "reps_per_run": 5,
+  "gap_us": 5000,
+  "pm_interval_ns": 100000,
+  "runs_per_config": 10,
+  "execution": "Docker root container (--privileged --gpus all) because PM Sampling requires privileges under RmProfilingAdminOnly=1; no host configuration changed",
+  "configs": {
+    "none": {
+      "runs": 10,
+      "phases": {
+        "compute": {
+          "n": 10,
+          "mean": 6883878.0,
+          "stdev": 19384.130278830326,
+          "min": 6852670.0,
+          "p05": 6852670.0,
+          "median": 6888730.0,
+          "p95": 6894060.0,
+          "max": 6916410.0
+        },
+        "memory": {
+          "n": 10,
+          "mean": 518348.8,
+          "stdev": 4296.1919779161535,
+          "min": 512531.0,
+          "p05": 512531.0,
+          "median": 519449.0,
+          "p95": 523017.0,
+          "max": 524086.0
+        },
+        "gap": {
+          "n": 10,
+          "mean": 5216689.0,
+          "stdev": 57135.64570388612,
+          "min": 5152380.0,
+          "p05": 5152380.0,
+          "median": 5189600.0,
+          "p95": 5273690.0,
+          "max": 5331380.0
+        }
+      },
+      "wall_ns": {
+        "n": 10,
+        "mean": 71205207.6,
+        "stdev": 3286052.6462761164,
+        "min": 69341172.0,
+        "p05": 69341172.0,
+        "median": 70358857.0,
+        "p95": 71089460.0,
+        "max": 80394590.0
+      },
+      "gpu_kernel_duration_ns": {
+        "compute": {
+          "n": 0
+        },
+        "memory": {
+          "n": 0
+        }
+      }
+    },
+    "activity": {
+      "runs": 10,
+      "phases": {
+        "compute": {
+          "n": 10,
+          "mean": 6891986.0,
+          "stdev": 19333.147240483693,
+          "min": 6866870.0,
+          "p05": 6866870.0,
+          "median": 6890715.0,
+          "p95": 6906760.0,
+          "max": 6932250.0
+        },
+        "memory": {
+          "n": 10,
+          "mean": 523248.1,
+          "stdev": 11897.425468002171,
+          "min": 513712.0,
+          "p05": 513712.0,
+          "median": 520378.5,
+          "p95": 531811.0,
+          "max": 553315.0
+        },
+        "gap": {
+          "n": 10,
+          "mean": 5203256.0,
+          "stdev": 92253.17317035767,
+          "min": 5064680.0,
+          "p05": 5064680.0,
+          "median": 5180825.0,
+          "p95": 5272170.0,
+          "max": 5409110.0
+        }
+      },
+      "wall_ns": {
+        "n": 10,
+        "mean": 72237516.4,
+        "stdev": 726001.5622389375,
+        "min": 71520613.0,
+        "p05": 71520613.0,
+        "median": 72135287.5,
+        "p95": 73036786.0,
+        "max": 73848517.0
+      },
+      "gpu_kernel_duration_ns": {
+        "compute": {
+          "n": 10,
+          "mean": 6823211.220000001,
+          "stdev": 14558.891588289063,
+          "min": 6803865.4,
+          "p05": 6803865.4,
+          "median": 6826450.7,
+          "p95": 6830614.8,
+          "max": 6854131.0
+        },
+        "memory": {
+          "n": 10,
+          "mean": 515349.5,
+          "stdev": 11781.027344091115,
+          "min": 505607.6,
+          "p05": 505607.6,
+          "median": 512526.4,
+          "p95": 524271.2,
+          "max": 544914.4
+        }
+      }
+    },
+    "pm": {
+      "runs": 10,
+      "phases": {
+        "compute": {
+          "n": 10,
+          "mean": 6892027.659999999,
+          "stdev": 17809.28911328135,
+          "min": 6863260.6,
+          "p05": 6863260.6,
+          "median": 6888021.699999999,
+          "p95": 6911728.8,
+          "max": 6923256.6
+        },
+        "memory": {
+          "n": 10,
+          "mean": 519712.34,
+          "stdev": 5231.788114168565,
+          "min": 514076.2,
+          "p05": 514076.2,
+          "median": 518023.0,
+          "p95": 525877.6,
+          "max": 530473.6
+        },
+        "gap": {
+          "n": 10,
+          "mean": 5222896.8,
+          "stdev": 73915.26601123167,
+          "min": 5121077.6,
+          "p05": 5121077.6,
+          "median": 5207972.7,
+          "p95": 5288397.2,
+          "max": 5359648.4
+        }
+      },
+      "wall_ns": {
+        "n": 10,
+        "mean": 73317308.1,
+        "stdev": 1103295.1673421508,
+        "min": 72169355.0,
+        "p05": 72169355.0,
+        "median": 73094656.5,
+        "p95": 74635090.0,
+        "max": 75496734.0
+      },
+      "gpu_kernel_duration_ns": {
+        "compute": {
+          "n": 0
+        },
+        "memory": {
+          "n": 0
+        }
+      },
+      "pm_populated_samples": {
+        "n": 10,
+        "mean": 715.2,
+        "stdev": 10.92194528867861,
+        "min": 704,
+        "p05": 704,
+        "median": 713.0,
+        "p95": 728,
+        "max": 737
+      }
+    },
+    "both": {
+      "runs": 10,
+      "phases": {
+        "compute": {
+          "n": 10,
+          "mean": 6905284.0,
+          "stdev": 19401.022424375245,
+          "min": 6878360.0,
+          "p05": 6878360.0,
+          "median": 6905800.0,
+          "p95": 6922400.0,
+          "max": 6939050.0
+        },
+        "memory": {
+          "n": 10,
+          "mean": 526044.5,
+          "stdev": 7492.13792733571,
+          "min": 518877.0,
+          "p05": 518877.0,
+          "median": 523319.5,
+          "p95": 531905.0,
+          "max": 543448.0
+        },
+        "gap": {
+          "n": 10,
+          "mean": 5234429.0,
+          "stdev": 84859.51808724817,
+          "min": 5080360.0,
+          "p05": 5080360.0,
+          "median": 5236010.0,
+          "p95": 5282550.0,
+          "max": 5390480.0
+        }
+      },
+      "wall_ns": {
+        "n": 10,
+        "mean": 83695175.3,
+        "stdev": 1091228.7213181143,
+        "min": 81941834.0,
+        "p05": 81941834.0,
+        "median": 83480795.0,
+        "p95": 84690731.0,
+        "max": 85684077.0
+      },
+      "gpu_kernel_duration_ns": {
+        "compute": {
+          "n": 10,
+          "mean": 6832284.359999999,
+          "stdev": 11663.512104869742,
+          "min": 6813484.0,
+          "p05": 6813484.0,
+          "median": 6832257.7,
+          "p95": 6839152.8,
+          "max": 6856727.6
+        },
+        "memory": {
+          "n": 10,
+          "mean": 518532.75999999995,
+          "stdev": 6529.967286492853,
+          "min": 511664.0,
+          "p05": 511664.0,
+          "median": 516469.9,
+          "p95": 523421.4,
+          "max": 533302.8
+        }
+      },
+      "pm_populated_samples": {
+        "n": 10,
+        "mean": 725.1,
+        "stdev": 6.332456079595025,
+        "min": 715,
+        "p05": 715,
+        "median": 724.0,
+        "p95": 733,
+        "max": 736
+      }
+    }
+  },
+  "vs_none": {
+    "activity": {
+      "compute": {
+        "delta_ns": 8108.0,
+        "delta_percent": 0.11778244762617816
+      },
+      "memory": {
+        "delta_ns": 4899.299999999988,
+        "delta_percent": 0.9451743690734865
+      },
+      "gap": {
+        "delta_ns": -13433.0,
+        "delta_percent": -0.25750049504580397
+      },
+      "wall": {
+        "delta_ns": 1032308.8000000119,
+        "delta_percent": 1.4497658735848022
+      }
+    },
+    "pm": {
+      "compute": {
+        "delta_ns": 8149.659999999218,
+        "delta_percent": 0.11838762976332842
+      },
+      "memory": {
+        "delta_ns": 1363.5400000000373,
+        "delta_percent": 0.2630545300770519
+      },
+      "gap": {
+        "delta_ns": 6207.799999999814,
+        "delta_percent": 0.11899885157040824
+      },
+      "wall": {
+        "delta_ns": 2112100.5,
+        "delta_percent": 2.9662163361208993
+      }
+    },
+    "both": {
+      "compute": {
+        "delta_ns": 21406.0,
+        "delta_percent": 0.3109584452252059
+      },
+      "memory": {
+        "delta_ns": 7695.700000000012,
+        "delta_percent": 1.4846566636211005
+      },
+      "gap": {
+        "delta_ns": 17740.0,
+        "delta_percent": 0.3400624419052008
+      },
+      "wall": {
+        "delta_ns": 12489967.700000003,
+        "delta_percent": 17.54080652381948
+      }
+    }
+  },
+  "notes": [
+    "All phase values are host CLOCK_REALTIME durations over one workload repetition; 5 repetitions are averaged per run.",
+    "none wall_ns covers the workload only. activity/both collection_wall_ns additionally cover Activity flush; pm/both additionally cover PM Sampling stop. Deltas are therefore upper bounds on the steady-state collection cost.",
+    "GPU kernel durations are reported separately for activity and both; they are not host wall time.",
+    "10 runs per configuration, interleaved none->activity->pm->both within each iteration; 5 workload repetitions per run."
+  ]
+}

@@ -1,0 +1,6 @@
+# Privileged PM Sampling probe via Docker root (user-authorized 2026-12-07)
+# command: docker run --rm --privileged --gpus all ... pm_sampling_collector --out /work/data/phase0/processed/privileged_m7/pm_probe --reps 3
+# host RmProfilingAdminOnly remains 1; no system configuration changed.
+pm_sampling_collector: samples=450 rows=450 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/privileged_m7/pm_probe/pm_sampling_trace.csv
+pm_probe_rc=0

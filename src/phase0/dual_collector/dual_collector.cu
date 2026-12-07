@@ -726,6 +726,7 @@ int main(int argc, char** argv) {
                    ex.what());
     }
 
+    const auto workload_wall_start = std::chrono::steady_clock::now();
     const auto workload_result =
         run_controlled_workload(options.workload, phase_path);
     CUDA_CHECK(cudaStreamSynchronize(0));
@@ -740,6 +741,11 @@ int main(int argc, char** argv) {
 
     check(cuptiActivityFlushAll(CUPTI_ACTIVITY_FLAG_FLUSH_FORCED),
           "cuptiActivityFlushAll");
+    const auto workload_wall_end = std::chrono::steady_clock::now();
+    const auto collection_wall_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(
+            workload_wall_end - workload_wall_start)
+            .count();
     check(cuptiActivityDisable(CUPTI_ACTIVITY_KIND_CONCURRENT_KERNEL),
           "cuptiActivityDisable(CONCURRENT_KERNEL)");
     check(cuptiActivityDisable(CUPTI_ACTIVITY_KIND_MEMCPY),
@@ -767,6 +773,7 @@ int main(int argc, char** argv) {
          << "\",\n"
          << "  \"dropped_records\": " << activity.dropped_records << ",\n"
          << "  \"csv_rows\": " << activity.csv_rows << ",\n"
+         << "  \"collection_wall_ns\": " << collection_wall_ns << ",\n"
          << "  \"records\": {\"kernel\": " << activity.kernel_records
          << ", \"memcpy\": " << activity.memcpy_records
          << ", \"memset\": " << activity.memset_records << "},\n"

@@ -1,0 +1,30 @@
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_1/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=59712804
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.71 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_2/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=59857217
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.86 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_3/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=60549013
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.55 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_4/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=59374716
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.37 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_5/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=59607909
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.61 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_6/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=59664787
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.66 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_7/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=59643823
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.64 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_8/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=59453907
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.45 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_9/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=59486815
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.49 ms, timestamps consistent with Unix-epoch ns
+activity_collector: wrote /work/data/phase0/processed/overhead_m7/activity/run_10/activity_trace.csv (11 rows)
+activity_collector: kernels=10 memcpy=0 memset=1 dropped=0 span_ns=60129010
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.13 ms, timestamps consistent with Unix-epoch ns

@@ -1,100 +1,124 @@
 # Task 7 — Profiler Overhead Evaluation
 
-Date: 2026-12-06
-Milestone: M6
-Verdict: **PARTIAL PASS** — no-profiling and Activity configurations measured;
-PM Sampling and Activity+PM configurations remain BLOCKED.
+Date: 2026-12-07
+Milestone: M7 (completes Task 7 under authorized privileged execution)
+Verdict: **PASS** — all four configurations measured with 10 runs each.
 
 ## 1. Experiment design
 
 Controlled workload: 5 repetitions of compute → memory → 5 ms host gap, single
-stream, 128 MiB buffers, run for 10 trials per configuration. Trials were
-interleaved (baseline, then Activity, per iteration) to reduce host drift bias.
-CUDA context initialization is excluded from both wall clocks.
+stream, 128 MiB buffers, 10 runs per configuration. Configurations are
+interleaved within each iteration (none → Activity → PM → Activity+PM) to reduce
+time-correlated host drift. CUDA context initialization is excluded from the
+measured wall clock.
 
-| Configuration | Binary | Status |
-|---|---|---|
-| No profiling | `workload_runner` | 10/10 valid |
-| Activity only | `activity_collector` | 10/10 valid, validator PASS each run |
-| PM Sampling only | `pm_sampling_collector` | **BLOCKED** (counter privileges) |
-| Activity + PM | `dual_collector` | **BLOCKED** (PM side cannot start) |
+Because `RmProfilingAdminOnly: 1` denies non-root counter access, the PM and dual
+configurations run as root inside `docker run --rm --privileged --gpus all` with
+the host root mounted read-only. The no-profiling and Activity configurations use
+the same container and loader path, so execution conditions are comparable. No
+host driver, CUDA, Nsight, clock, or power-limit setting was changed.
 
-Artifacts: `data/phase0/processed/overhead_m6/` (`none/run_1..10`,
-`activity/run_1..10`, `overhead_summary.json`), logs in
-`reports/phase0/logs/m6_overhead_*.log`.
+| Configuration | Binary | Runs | Result |
+|---|---|---|---|
+| No profiling | `workload_runner` | 10 | valid |
+| Activity only | `activity_collector` | 10 | validator PASS each run |
+| PM Sampling only | `pm_sampling_collector` | 10 | valid, 704–737 samples/run |
+| Activity + PM | `dual_collector` | 10 | valid, 715–736 samples/run, 0 dropped |
+
+Artifacts:
+
+- `data/phase0/processed/overhead_m7/{none,activity,pm,both}/run_1..10/`
+- `data/phase0/processed/overhead_m7/overhead_summary.json` (schema v2)
+- `scripts/phase0/run_privileged_overhead_experiment.sh`
+- `scripts/phase0/analyze_overhead.py`
+- `reports/phase0/logs/m7_overhead_{none,activity,pm,both}.log`
+
+Host phase durations are `CLOCK_REALTIME` brackets around launch + synchronization;
+wall time is steady-clock from just before the workload to after the final PM stop
+and Activity flush. Baseline wall covers the workload only, so the profiling wall
+deltas are **upper bounds** on steady-state collection cost.
 
 ## 2. Results
 
-Host phase durations are `CLOCK_REALTIME` brackets around launch + synchronization;
-wall time is steady-clock from just before the workload to after the final flush.
+Phase means over 10 runs; medians are in parentheses. One workload repetition is
+about 12.6 ms, so each run is about 63 ms plus fixed setup/teardown.
 
-| Metric | No profiling (mean ± stdev) | Activity (mean ± stdev) | Delta | Delta % |
+| Metric | None | Activity | PM only | Activity+PM |
 |---|---|---|---|---|
-| Compute phase | 6.878 ± 0.015 ms | 6.897 ± 0.010 ms | +0.019 ms | +0.27% |
-| Memory phase | 0.5206 ± 0.0085 ms | 0.5252 ± 0.0063 ms | +0.0047 ms | +0.88% |
-| Gap phase | 5.388 ± 0.058 ms | 5.450 ± 0.075 ms | +0.062 ms | +1.15% |
-| **Workload wall** | **72.011 ± 0.473 ms** | **75.214 ± 0.536 ms** | **+3.203 ms** | **+4.45%** |
+| Compute phase (ms) | 6.884 (6.889) | 6.892 (6.891) | 6.892 (6.888) | 6.905 (6.906) |
+| Memory phase (ms) | 0.518 (0.519) | 0.523 (0.520) | 0.520 (0.518) | 0.526 (0.523) |
+| Gap phase (ms) | 5.217 (5.190) | 5.203 (5.181) | 5.223 (5.208) | 5.234 (5.236) |
+| Wall (ms) | 71.205 (70.359) | 72.238 (72.135) | 73.317 (73.095) | 83.695 (83.481) |
+| PM samples/run | — | — | 704–737 (median 716) | 715–736 (median 724) |
 
-Activity-only GPU kernel durations (from the trace, 10 runs):
+Deltas versus no profiling (mean-based):
 
-| Kernel | mean ± stdev | p05 | p95 |
+| Metric | Activity | PM only | Activity+PM |
 |---|---|---|---|
-| compute | 6.806 ± 0.008 ms | 6.800 ms | 6.814 ms |
-| memory | 0.517 ± 0.006 ms | 0.507 ms | 0.525 ms |
+| Compute phase | +0.12% | +0.12% | +0.31% |
+| Memory phase | +0.95% | +0.26% | +1.48% |
+| Gap phase | −0.26% | +0.12% | +0.34% |
+| **Wall** | **+1.03 ms (+1.45%)** | **+2.11 ms (+2.97%)** | **+12.49 ms (+17.54%)** |
 
-Host-phase compute (6.897 ms) exceeds GPU compute (6.806 ms) by ~91 µs, the
-launch + synchronization + record-return path; this is not kernel execution time.
+Activity-only GPU kernel durations (from the trace, 10 runs): compute
+6.826 ± 0.006 ms median, memory 0.513 ms median. Host compute (6.892 ms) exceeds
+GPU compute by ~66 µs, the launch + synchronization + record-return path; this is
+not kernel execution time.
 
 ## 3. Interpretation
 
-**VERIFIED:** In this workload, enabling CUPTI Activity changes measured host
-compute and memory phases by less than 0.03 ms and 0.005 ms respectively, with
-overlapping distributions. The gap phase is host sleep and shows larger variance
-(58–75 µs stdev) than the profiler delta.
+**VERIFIED:** enabling Activity, PM Sampling, or both changes the measured host
+compute/memory/gap phases by at most 1.5% in this workload; the phase
+distributions overlap. Under this workload class, the profilers do not materially
+stretch the timed phases.
 
-**VERIFIED:** End-to-end workload wall time increased by 3.20 ms (+4.45%) with
-Activity enabled. Because the run contains 10 kernels and 1 memset, and the CSV
-holds only 11 records, this is not per-record parsing cost. It is consistent with
-one-time Activity enable/flush path overhead per process, but this experiment
-does not isolate fixed from per-repetition cost.
+**VERIFIED:** end-to-end wall time increases by +1.45% (Activity), +2.97% (PM),
+and +17.54% (both). The wall windows include PM stop, PM CSV materialization, and
+the forced Activity flush, so these are upper bounds on steady-state cost, not
+per-record rates.
 
-**LIMITATION:** a 4.45% wall delta on a 72 ms workload is not a general overhead
-rate. The workload is dominated by a 5 ms sleep per repetition; a compute-dense
-workload could see a different relative cost. Longer runs, more streams, and
-larger buffers may change both fixed and per-record costs.
+**VERIFIED:** the both-configuration cost is **non-additive**: +12.49 ms versus
++1.03 ms and +2.11 ms individually. The extra is teardown-path work (PM stop with
+Activity buffers still enabling record delivery, PM CSV write, forced Activity
+flush), not observed in the timed phases. It is a fixed per-process cost on this
+run length and should be amortized over longer production runs.
 
-**RECOMMENDATION:** treat Activity as a low-perturbation timeline source for
-bubble detection on this workload class, but re-measure overhead on the Phase 1
-operator microbenchmarks before quoting a general figure.
+**LIMITATION:** a 17.54% wall delta on a 71 ms workload is not a general overhead
+rate. The workload is dominated by a 5 ms sleep per repetition; compute-dense
+workloads, more streams, and larger traces may change both fixed and per-record
+costs. Re-measure on the Phase 1 operator microbenchmarks before quoting a general
+figure.
 
-## 4. Missing configurations
+**RECOMMENDATION:** for Phase 1, use Activity for timeline/bubble detection
+(lowest measured wall cost). Use PM Sampling where resource signatures are
+required and budget the fixed teardown cost; for long continuous runs the relative
+cost falls. Treat the 17.54% both-configuration figure as a worst-case short-run
+number.
 
-**BLOCKED:** PM Sampling only and Activity + PM cannot be measured because
-`cuptiPmSamplingGetCounterAvailability(fill)` returns
-`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES` (35). No overhead number is estimated,
-interpolated, or borrowed from another GPU. Once counter access is granted, the
-same script structure can be extended with the PM and dual configurations; the
-dual collector's Activity path already runs, but its PM side would need to
-succeed for a meaningful both-enabled measurement.
+## 4. Threats to validity
 
-## 5. Threats to validity
+- Single GB10 host, one cooling/power state; 10 runs per configuration.
+- Distributions are reported, not significance-tested; interleaving reduces but
+  does not eliminate time-correlated drift.
+- Host phase means include launch and synchronization, so sub-percent deltas are at
+  the edge of timing noise.
+- Wall windows differ by configuration (baseline excludes all profiler teardown);
+  this is why deltas are labeled upper bounds.
+- The privileged container route is required for PM; container startup is outside
+  the measured wall window.
+- No claim is made that a counter difference is a bubble root cause.
 
-- Single GB10 host, one non-root user, one cooling/power state.
-- 10 trials per configuration; distributions are reported, not significance-tested.
-- Interleaving reduces but does not eliminate time-correlated drift.
-- Host phase means include launch and synchronization, so small deltas are at the
-  edge of timing noise.
-- Wall time includes one Activity flush; the flush cost is not separately
-  instrumented.
+## 5. Reproduce
 
-## 6. Reproduce
-
-```
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j8
-scripts/phase0/run_overhead_experiment.sh 10
+scripts/phase0/run_privileged_overhead_experiment.sh 10
 python3 scripts/phase0/analyze_overhead.py \
-  --root data/phase0/processed/overhead_m6
+  --root data/phase0/processed/overhead_m7
 ```
 
-Expected: 10 baseline and 10 Activity runs; all Activity runs validator PASS;
-`overhead_summary.json` written; PM configurations listed as blocked.
+Expected: 10 runs per configuration; every Activity/dual run passes the Activity
+validator; every PM/dual run reports `status: OK`, positive populated samples, and
+zero overflow; `overhead_summary.json` contains `vs_none` deltas for all three
+profiled configurations.

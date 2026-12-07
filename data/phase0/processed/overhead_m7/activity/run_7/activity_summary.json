@@ -1,0 +1,21 @@
+{
+  "schema": "bubblescope.activity_summary.v1",
+  "generated_at": "2026-12-07T05:36:24Z",
+  "host": "spark-76b8",
+  "timestamp_domain": "CUPTI activity nanoseconds; observed consistent with Unix epoch on this host, exact CLOCK_REALTIME offset not yet measured",
+  "cupti_api_version": 130001,
+  "device_name": "NVIDIA GB10",
+  "compute_capability": "12.1",
+  "kinds_enabled": ["CONCURRENT_KERNEL", "MEMCPY", "MEMSET"],
+  "buffer_size_bytes": 8388608,
+  "buffers_completed": 1,
+  "records": {"kernel": 10, "memcpy": 0, "memset": 1},
+  "csv_rows": 11,
+  "dropped_records": 0,
+  "distinct_streams": 1,
+  "span": {"min_start_ns": 1796621784666828609, "max_end_ns": 1796621784726472432},
+  "kernel_busy_ns_sum": 36703865,
+  "workload": {"reps": 5, "compute_blocks": 256, "compute_threads": 256, "compute_iters": 200000, "mem_blocks": 1024, "mem_threads": 256, "mem_mb": 128, "gap_us": 5000},
+  "host_phase_means_ns": {"compute": 6.90101e+06, "memory": 520067, "gap": 5.18572e+06},
+  "collection_wall_ns": 71857709
+}

@@ -1,0 +1,2 @@
+pm_sampling_collector: samples=710 rows=710 trigger=time interval=100000 overflow=0
+pm_sampling_collector: wrote /work/data/phase0/processed/overhead_m7_smoke/pm_sampling_trace.csv

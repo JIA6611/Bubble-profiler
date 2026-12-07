@@ -213,6 +213,7 @@ struct RunState {
   uint8_t overflow = 0;
   int decode_stop_reason = -1;
   size_t csv_rows = 0;
+  uint64_t collection_wall_ns = 0;
   std::vector<std::string> metrics;
 };
 
@@ -257,6 +258,7 @@ std::string build_summary_json(const Options& options, const RunState& state,
        << static_cast<int>(state.overflow) << ",\n"
        << "  \"decode_stop_reason\": " << state.decode_stop_reason << ",\n"
        << "  \"csv_rows\": " << state.csv_rows << ",\n"
+       << "  \"collection_wall_ns\": " << state.collection_wall_ns << ",\n"
        << "  \"workload\": {\"reps\": " << options.workload.reps
        << ", \"gap_us\": " << options.workload.gap_us << "},\n"
        << "  \"host_phase_csv\": \"" << json_escape(workload_phase_path)
@@ -439,6 +441,7 @@ int main(int argc, char** argv) {
     check(cuptiPmSamplingStart(&start), "cuptiPmSamplingStart");
 
     state.stage = "workload";
+    const auto workload_wall_start = std::chrono::steady_clock::now();
     const auto workload_result =
         run_controlled_workload(options.workload, phase_path);
     CUDA_CHECK(cudaStreamSynchronize(0));
@@ -448,6 +451,11 @@ int main(int argc, char** argv) {
         CUpti_PmSampling_Stop_Params_STRUCT_SIZE};
     stop.pPmSamplingObject = sampler;
     check(cuptiPmSamplingStop(&stop), "cuptiPmSamplingStop");
+    const auto workload_wall_end = std::chrono::steady_clock::now();
+    state.collection_wall_ns =
+        std::chrono::duration_cast<std::chrono::nanoseconds>(
+            workload_wall_end - workload_wall_start)
+            .count();
 
     state.stage = "decode";
     CUpti_PmSampling_DecodeData_Params decode = {

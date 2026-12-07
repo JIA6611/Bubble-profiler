@@ -1,0 +1,30 @@
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=724
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_1/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_1/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_1/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.95 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=719
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_2/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_2/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_2/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.91 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=736
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_3/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_3/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_3/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.12 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=723
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_4/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_4/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_4/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.94 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=733
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_5/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_5/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_5/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.46 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=724
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_6/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_6/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_6/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.10 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=730
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_7/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_7/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_7/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=60.04 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=715
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_8/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_8/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_8/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.43 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=725
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_9/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_9/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_9/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.73 ms, timestamps consistent with Unix-epoch ns
+dual_collector: activity_kernels=10 dropped=0 pm_status=OK pm_samples=722
+dual_collector: wrote /work/data/phase0/processed/overhead_m7/both/run_10/activity_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_10/pm_sampling_trace.csv, /work/data/phase0/processed/overhead_m7/both/run_10/dual_summary.json
+PASS: 5 compute + 5 memory kernels, 1 memset, dropped=0, span=59.77 ms, timestamps consistent with Unix-epoch ns

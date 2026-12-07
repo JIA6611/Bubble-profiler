@@ -1,0 +1,9 @@
+{
+  "schema": "bubblescope.workload_runner.v1",
+  "generated_at": "2026-12-07T05:36:20Z",
+  "profiler": "none",
+  "reps": 5,
+  "gap_us": 5000,
+  "wall_ns": 69973053,
+  "host_phase_means_ns": {"compute": 6.89239e+06, "memory": 518182, "gap": 5.15238e+06}
+}

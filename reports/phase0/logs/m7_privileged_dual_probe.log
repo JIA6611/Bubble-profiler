@@ -1,0 +1,6 @@
+# Privileged dual Activity+PM probe via Docker root (user-authorized 2026-12-07)
+# command: dual_collector --out /work/data/phase0/processed/privileged_m7/dual_probe --reps 10 --gap-us 5000 --interval-ns 100000
+# host RmProfilingAdminOnly remains 1; no system configuration changed.
+dual_collector: activity_kernels=20 dropped=0 pm_status=OK pm_samples=1357
+dual_collector: wrote /work/data/phase0/processed/privileged_m7/dual_probe/activity_trace.csv, /work/data/phase0/processed/privileged_m7/dual_probe/pm_sampling_trace.csv, /work/data/phase0/processed/privileged_m7/dual_probe/dual_summary.json
+dual_probe_rc=0
