@@ -1,0 +1,8 @@
+BubbleScope Phase 1 runner
+run_id=compute_concurrent_activity_001 benchmark=compute workload=compute mode=concurrent streams=2 instrumentation=activity
+allocation: 67108864 bytes
+repetitions: explicit 400
+post-enable warmup flush: 1871875 ns
+warmup complete: iterations=10
+measurement: reps=400 duration_ns=16148699
+status=OK total_wall_ns=538382732

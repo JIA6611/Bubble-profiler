@@ -1,0 +1,25 @@
+{
+  "schema": "bubblescope.benchmark_config.v1",
+  "benchmark": "memory",
+  "run_id": "memory_concurrent_activity_001",
+  "workload": {
+    "type": "memory",
+    "data_type": "fp32",
+    "blocks": 512,
+    "threads": 256,
+    "iters": 1,
+    "mem_mb": 64,
+    "seed": 1234
+  },
+  "execution": {
+    "streams": 2,
+    "mode": "concurrent"
+  },
+  "warmup_iterations": 10,
+  "repetitions": 100,
+  "phase_target_ms": 15.0,
+  "instrumentation": {
+    "activity": true,
+    "pm_sampling": false
+  }
+}

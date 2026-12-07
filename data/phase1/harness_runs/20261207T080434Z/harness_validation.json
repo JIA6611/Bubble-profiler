@@ -1,0 +1,692 @@
+{
+  "schema": "bubblescope.harness_validation.v1",
+  "root": "/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T080434Z",
+  "runs": [
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T080434Z/compute_auto_calibration",
+      "run_id": "compute_auto_calibration_001",
+      "profiling_mode": "activity",
+      "measurement_ns": 17697326,
+      "repetitions": 518,
+      "checks": [
+        {
+          "name": "metadata_schema",
+          "passed": true,
+          "detail": "bubblescope.run_metadata.v1"
+        },
+        {
+          "name": "summary_schema",
+          "passed": true,
+          "detail": "bubblescope.run_summary.v1"
+        },
+        {
+          "name": "summary_status_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "run_id_consistent",
+          "passed": true,
+          "detail": "compute_auto_calibration_001 vs compute_auto_calibration_001"
+        },
+        {
+          "name": "gpu_reported",
+          "passed": true,
+          "detail": "NVIDIA GB10"
+        },
+        {
+          "name": "compute_capability",
+          "passed": true,
+          "detail": "12.1"
+        },
+        {
+          "name": "phase_sequence",
+          "passed": true,
+          "detail": "['setup', 'allocation', 'initialization', 'warmup', 'measurement', 'collection', 'cleanup']"
+        },
+        {
+          "name": "phase_ids_contiguous",
+          "passed": true,
+          "detail": "[0, 1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "name": "phase_timestamps_monotonic",
+          "passed": true,
+          "detail": "each phase starts at/after the previous end"
+        },
+        {
+          "name": "measurement_nonzero",
+          "passed": true,
+          "detail": "17697326 ns"
+        },
+        {
+          "name": "repetitions_positive",
+          "passed": true,
+          "detail": "518"
+        },
+        {
+          "name": "metadata_repetitions_match",
+          "passed": true,
+          "detail": "518 vs 518"
+        },
+        {
+          "name": "grid_block_consistent",
+          "passed": true,
+          "detail": "grid=256 block=256 summary=256/256"
+        },
+        {
+          "name": "activity_file_exists",
+          "passed": true,
+          "detail": "activity_trace.csv"
+        },
+        {
+          "name": "activity_phase_ids_known",
+          "passed": true,
+          "detail": "warmup=13 measurement=518 other=0"
+        },
+        {
+          "name": "measurement_kernel_count",
+          "passed": true,
+          "detail": "518 vs 518"
+        },
+        {
+          "name": "warmup_kernel_count",
+          "passed": true,
+          "detail": "13 rows in the warm-up phase"
+        },
+        {
+          "name": "measurement_stream_count",
+          "passed": true,
+          "detail": "1 vs 1"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=531 rows=531"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "every record matches metadata grid/block"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "name": "activity_record_count_consistent",
+          "passed": true,
+          "detail": "summary=531 csv=531"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T080434Z/compute_concurrent_activity",
+      "run_id": "compute_concurrent_activity_001",
+      "profiling_mode": "activity",
+      "measurement_ns": 16148699,
+      "repetitions": 400,
+      "checks": [
+        {
+          "name": "metadata_schema",
+          "passed": true,
+          "detail": "bubblescope.run_metadata.v1"
+        },
+        {
+          "name": "summary_schema",
+          "passed": true,
+          "detail": "bubblescope.run_summary.v1"
+        },
+        {
+          "name": "summary_status_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "run_id_consistent",
+          "passed": true,
+          "detail": "compute_concurrent_activity_001 vs compute_concurrent_activity_001"
+        },
+        {
+          "name": "gpu_reported",
+          "passed": true,
+          "detail": "NVIDIA GB10"
+        },
+        {
+          "name": "compute_capability",
+          "passed": true,
+          "detail": "12.1"
+        },
+        {
+          "name": "phase_sequence",
+          "passed": true,
+          "detail": "['setup', 'allocation', 'initialization', 'warmup', 'measurement', 'collection', 'cleanup']"
+        },
+        {
+          "name": "phase_ids_contiguous",
+          "passed": true,
+          "detail": "[0, 1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "name": "phase_timestamps_monotonic",
+          "passed": true,
+          "detail": "each phase starts at/after the previous end"
+        },
+        {
+          "name": "measurement_nonzero",
+          "passed": true,
+          "detail": "16148699 ns"
+        },
+        {
+          "name": "repetitions_positive",
+          "passed": true,
+          "detail": "400"
+        },
+        {
+          "name": "metadata_repetitions_match",
+          "passed": true,
+          "detail": "400 vs 400"
+        },
+        {
+          "name": "grid_block_consistent",
+          "passed": true,
+          "detail": "grid=128 block=256 summary=128/256"
+        },
+        {
+          "name": "activity_file_exists",
+          "passed": true,
+          "detail": "activity_trace.csv"
+        },
+        {
+          "name": "activity_phase_ids_known",
+          "passed": true,
+          "detail": "warmup=6 measurement=400 other=0"
+        },
+        {
+          "name": "measurement_kernel_count",
+          "passed": true,
+          "detail": "400 vs 400"
+        },
+        {
+          "name": "warmup_kernel_count",
+          "passed": true,
+          "detail": "6 rows in the warm-up phase"
+        },
+        {
+          "name": "measurement_stream_count",
+          "passed": true,
+          "detail": "2 vs 2"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=406 rows=406"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "every record matches metadata grid/block"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "name": "activity_record_count_consistent",
+          "passed": true,
+          "detail": "summary=406 csv=406"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T080434Z/compute_serial_activity",
+      "run_id": "compute_serial_activity_001",
+      "profiling_mode": "activity",
+      "measurement_ns": 15828922,
+      "repetitions": 200,
+      "checks": [
+        {
+          "name": "metadata_schema",
+          "passed": true,
+          "detail": "bubblescope.run_metadata.v1"
+        },
+        {
+          "name": "summary_schema",
+          "passed": true,
+          "detail": "bubblescope.run_summary.v1"
+        },
+        {
+          "name": "summary_status_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "run_id_consistent",
+          "passed": true,
+          "detail": "compute_serial_activity_001 vs compute_serial_activity_001"
+        },
+        {
+          "name": "gpu_reported",
+          "passed": true,
+          "detail": "NVIDIA GB10"
+        },
+        {
+          "name": "compute_capability",
+          "passed": true,
+          "detail": "12.1"
+        },
+        {
+          "name": "phase_sequence",
+          "passed": true,
+          "detail": "['setup', 'allocation', 'initialization', 'warmup', 'measurement', 'collection', 'cleanup']"
+        },
+        {
+          "name": "phase_ids_contiguous",
+          "passed": true,
+          "detail": "[0, 1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "name": "phase_timestamps_monotonic",
+          "passed": true,
+          "detail": "each phase starts at/after the previous end"
+        },
+        {
+          "name": "measurement_nonzero",
+          "passed": true,
+          "detail": "15828922 ns"
+        },
+        {
+          "name": "repetitions_positive",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "name": "metadata_repetitions_match",
+          "passed": true,
+          "detail": "200 vs 200"
+        },
+        {
+          "name": "grid_block_consistent",
+          "passed": true,
+          "detail": "grid=256 block=256 summary=256/256"
+        },
+        {
+          "name": "activity_file_exists",
+          "passed": true,
+          "detail": "activity_trace.csv"
+        },
+        {
+          "name": "activity_phase_ids_known",
+          "passed": true,
+          "detail": "warmup=3 measurement=200 other=0"
+        },
+        {
+          "name": "measurement_kernel_count",
+          "passed": true,
+          "detail": "200 vs 200"
+        },
+        {
+          "name": "warmup_kernel_count",
+          "passed": true,
+          "detail": "3 rows in the warm-up phase"
+        },
+        {
+          "name": "measurement_stream_count",
+          "passed": true,
+          "detail": "1 vs 1"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=203 rows=203"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "every record matches metadata grid/block"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "name": "activity_record_count_consistent",
+          "passed": true,
+          "detail": "summary=203 csv=203"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T080434Z/compute_serial_none",
+      "run_id": "compute_serial_none_001",
+      "profiling_mode": "none",
+      "measurement_ns": 12789749,
+      "repetitions": 200,
+      "checks": [
+        {
+          "name": "metadata_schema",
+          "passed": true,
+          "detail": "bubblescope.run_metadata.v1"
+        },
+        {
+          "name": "summary_schema",
+          "passed": true,
+          "detail": "bubblescope.run_summary.v1"
+        },
+        {
+          "name": "summary_status_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "run_id_consistent",
+          "passed": true,
+          "detail": "compute_serial_none_001 vs compute_serial_none_001"
+        },
+        {
+          "name": "gpu_reported",
+          "passed": true,
+          "detail": "NVIDIA GB10"
+        },
+        {
+          "name": "compute_capability",
+          "passed": true,
+          "detail": "12.1"
+        },
+        {
+          "name": "phase_sequence",
+          "passed": true,
+          "detail": "['setup', 'allocation', 'initialization', 'warmup', 'measurement', 'collection', 'cleanup']"
+        },
+        {
+          "name": "phase_ids_contiguous",
+          "passed": true,
+          "detail": "[0, 1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "name": "phase_timestamps_monotonic",
+          "passed": true,
+          "detail": "each phase starts at/after the previous end"
+        },
+        {
+          "name": "measurement_nonzero",
+          "passed": true,
+          "detail": "12789749 ns"
+        },
+        {
+          "name": "repetitions_positive",
+          "passed": true,
+          "detail": "200"
+        },
+        {
+          "name": "metadata_repetitions_match",
+          "passed": true,
+          "detail": "200 vs 200"
+        },
+        {
+          "name": "grid_block_consistent",
+          "passed": true,
+          "detail": "grid=256 block=256 summary=256/256"
+        },
+        {
+          "name": "no_activity_file_in_none_mode",
+          "passed": true,
+          "detail": "activity_trace.csv absent"
+        },
+        {
+          "name": "activity_disabled_in_summary",
+          "passed": true,
+          "detail": "False"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T080434Z/memory_concurrent_activity",
+      "run_id": "memory_concurrent_activity_001",
+      "profiling_mode": "activity",
+      "measurement_ns": 74041403,
+      "repetitions": 100,
+      "checks": [
+        {
+          "name": "metadata_schema",
+          "passed": true,
+          "detail": "bubblescope.run_metadata.v1"
+        },
+        {
+          "name": "summary_schema",
+          "passed": true,
+          "detail": "bubblescope.run_summary.v1"
+        },
+        {
+          "name": "summary_status_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "run_id_consistent",
+          "passed": true,
+          "detail": "memory_concurrent_activity_001 vs memory_concurrent_activity_001"
+        },
+        {
+          "name": "gpu_reported",
+          "passed": true,
+          "detail": "NVIDIA GB10"
+        },
+        {
+          "name": "compute_capability",
+          "passed": true,
+          "detail": "12.1"
+        },
+        {
+          "name": "phase_sequence",
+          "passed": true,
+          "detail": "['setup', 'allocation', 'initialization', 'warmup', 'measurement', 'collection', 'cleanup']"
+        },
+        {
+          "name": "phase_ids_contiguous",
+          "passed": true,
+          "detail": "[0, 1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "name": "phase_timestamps_monotonic",
+          "passed": true,
+          "detail": "each phase starts at/after the previous end"
+        },
+        {
+          "name": "measurement_nonzero",
+          "passed": true,
+          "detail": "74041403 ns"
+        },
+        {
+          "name": "repetitions_positive",
+          "passed": true,
+          "detail": "100"
+        },
+        {
+          "name": "metadata_repetitions_match",
+          "passed": true,
+          "detail": "100 vs 100"
+        },
+        {
+          "name": "grid_block_consistent",
+          "passed": true,
+          "detail": "grid=512 block=256 summary=512/256"
+        },
+        {
+          "name": "activity_file_exists",
+          "passed": true,
+          "detail": "activity_trace.csv"
+        },
+        {
+          "name": "activity_phase_ids_known",
+          "passed": true,
+          "detail": "warmup=6 measurement=100 other=0"
+        },
+        {
+          "name": "measurement_kernel_count",
+          "passed": true,
+          "detail": "100 vs 100"
+        },
+        {
+          "name": "warmup_kernel_count",
+          "passed": true,
+          "detail": "6 rows in the warm-up phase"
+        },
+        {
+          "name": "measurement_stream_count",
+          "passed": true,
+          "detail": "2 vs 2"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=106 rows=106"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "every record matches metadata grid/block"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "name": "activity_record_count_consistent",
+          "passed": true,
+          "detail": "summary=106 csv=106"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T080434Z/tiny_serial_activity",
+      "run_id": "tiny_serial_activity_001",
+      "profiling_mode": "activity",
+      "measurement_ns": 6382586,
+      "repetitions": 2000,
+      "checks": [
+        {
+          "name": "metadata_schema",
+          "passed": true,
+          "detail": "bubblescope.run_metadata.v1"
+        },
+        {
+          "name": "summary_schema",
+          "passed": true,
+          "detail": "bubblescope.run_summary.v1"
+        },
+        {
+          "name": "summary_status_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "run_id_consistent",
+          "passed": true,
+          "detail": "tiny_serial_activity_001 vs tiny_serial_activity_001"
+        },
+        {
+          "name": "gpu_reported",
+          "passed": true,
+          "detail": "NVIDIA GB10"
+        },
+        {
+          "name": "compute_capability",
+          "passed": true,
+          "detail": "12.1"
+        },
+        {
+          "name": "phase_sequence",
+          "passed": true,
+          "detail": "['setup', 'allocation', 'initialization', 'warmup', 'measurement', 'collection', 'cleanup']"
+        },
+        {
+          "name": "phase_ids_contiguous",
+          "passed": true,
+          "detail": "[0, 1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "name": "phase_timestamps_monotonic",
+          "passed": true,
+          "detail": "each phase starts at/after the previous end"
+        },
+        {
+          "name": "measurement_nonzero",
+          "passed": true,
+          "detail": "6382586 ns"
+        },
+        {
+          "name": "repetitions_positive",
+          "passed": true,
+          "detail": "2000"
+        },
+        {
+          "name": "metadata_repetitions_match",
+          "passed": true,
+          "detail": "2000 vs 2000"
+        },
+        {
+          "name": "grid_block_consistent",
+          "passed": true,
+          "detail": "grid=8 block=32 summary=8/32"
+        },
+        {
+          "name": "activity_file_exists",
+          "passed": true,
+          "detail": "activity_trace.csv"
+        },
+        {
+          "name": "activity_phase_ids_known",
+          "passed": true,
+          "detail": "warmup=3 measurement=2000 other=0"
+        },
+        {
+          "name": "measurement_kernel_count",
+          "passed": true,
+          "detail": "2000 vs 2000"
+        },
+        {
+          "name": "warmup_kernel_count",
+          "passed": true,
+          "detail": "3 rows in the warm-up phase"
+        },
+        {
+          "name": "measurement_stream_count",
+          "passed": true,
+          "detail": "1 vs 1"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=2003 rows=2003"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "every record matches metadata grid/block"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "name": "activity_record_count_consistent",
+          "passed": true,
+          "detail": "summary=2003 csv=2003"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

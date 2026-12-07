@@ -48,6 +48,10 @@ class ActivityRecorder {
   void enable(const std::string& csv_path, std::string run_id,
               int phase_id);
 
+  // Changes the phase_id written to subsequent Activity records. Used to
+  // separate the labelled post-enable warm-up from the measurement phase.
+  void set_phase_id(int phase_id);
+
   // Forces a flush and returns the wall time spent in the flush call in ns.
   uint64_t flush();
 

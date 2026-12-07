@@ -176,6 +176,11 @@ void ActivityRecorder::enable(const std::string& csv_path, std::string run_id,
   active_ = true;
 }
 
+void ActivityRecorder::set_phase_id(int phase_id) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  phase_id_ = phase_id;
+}
+
 uint64_t ActivityRecorder::flush() {
   if (!active_) return 0;
   const auto start = std::chrono::steady_clock::now();

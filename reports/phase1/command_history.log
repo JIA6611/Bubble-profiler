@@ -19,3 +19,8 @@
 2026-12-07 | /home/zyx/projects/Bubble-profiler | cmake --build build -j 8 | OK: all Phase 0 and Phase 1 targets build, exit 0
 2026-12-07 | /home/zyx/projects/Bubble-profiler | scripts/phase1/run_multistream_validation.sh | OK: scenarios A-D executed; dropped=0; data/phase1/multistream/20261207T075858Z
 2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 tests/phase1/validate_multistream.py --root data/phase1/multistream/20261207T075858Z | OK: A/B/C/D PASS; B overlap 13.634 ms (85.7%); C gap 2.88 us; D per-stream order holds
+2026-12-07 | /home/zyx/projects/Bubble-profiler | git commit -m "phase1(activity): validate multi-stream timeline"; git push origin phase1/operator-microbench | OK: 6ee9215 pushed and remote verified
+2026-12-07 | /home/zyx/projects/Bubble-profiler | cmake -S . -B build; cmake --build build --target benchmark_runner -j 8 | OK after fixes: workload, instrumentation, runner build
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 tests/phase1/test_config_validation.py build/src/phase1/runner/benchmark_runner | OK: 7 invalid cases exit 5; minimal valid config exit 0; non-empty out rejected
+2026-12-07 | /home/zyx/projects/Bubble-profiler | scripts/phase1/run_harness_tests.sh | OK: 6 reference runs PASS; 0 dropped; phase 3 warm-up and phase 4 measurement separated
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 tests/phase1/validate_harness.py --root data/phase1/harness_runs/20261207T080434Z | OK: overall PASS; auto-calibration 518 reps / 17.697 ms for 15 ms target

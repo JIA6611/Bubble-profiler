@@ -162,8 +162,10 @@ P1-M0 implements three synthetic modules:
 Constraints:
 
 - One Activity recorder per process (CUPTI callbacks are process-global).
-- Activity starts after warm-up and stops after the measurement sync, so
-  warm-up kernels do not pollute the measured trace.
+- Activity starts after the unlabelled warm-up. A short labelled post-enable
+  warm-up and the calibration probes absorb CUPTI activation cost; a forced
+  flush at the phase boundary writes them with the warm-up phase id. Only
+  measurement-phase rows are used for measured kernel statistics.
 - PM sampling is device-level; no per-kernel attribution is emitted.
 - PC Sampling is reserved as a separate diagnostic path; the main runner does
   not enable it in P1-M0. The config-image buffer and the `GetData` buffer must

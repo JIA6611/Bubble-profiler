@@ -10,13 +10,14 @@ JIA6611/Bubble-profiler
 phase1/operator-microbench
 
 ## Current Milestone
-M0.2 — Multi-stream Activity Validation — **COMPLETE, COMMIT PENDING**
+M0.3 — Benchmark Harness Implementation — **COMPLETE, COMMIT PENDING**
 
 ## Status
-M0.1 design is committed and pushed (`73fa7f1`, `86602d2`). The Phase 1
-Activity recorder and four-scenario multi-stream validation pass all metadata,
-ordering, overlap, and dropped-record checks. M0.3 harness implementation is
-next.
+M0.1 and M0.2 are committed and pushed (`86602d2`, `6ee9215`). The
+configuration-driven runner, workload interface, three synthetic workloads,
+phase markers, Activity integration, output schemas, and validators are
+implemented and pass. PM Sampling modes (`pm`, `both`) are rejected until
+M0.4.
 
 ## Environment Check (2026-12-07)
 - GPU: NVIDIA GB10, compute capability 12.1, 48 SMs (VERIFIED)
@@ -30,54 +31,49 @@ next.
 - Counters therefore use the Phase 0 authorized privileged-container route
 
 ## Completed
-- [x] Inspected Phase 0 final state: branch `phase0/gb10-feasibility` at
-      `bfd3499`, pushed, only untracked handoff artifacts
-- [x] Created `phase1/operator-microbench` at `bfd3499` and pushed it
-- [x] Wrote `docs/phase1/infrastructure_architecture.md`
-- [x] Wrote `docs/phase1/benchmark_schema.md`
-- [x] Wrote `docs/phase1/metric_policy.md`
-- [x] Wrote `docs/phase1/execution_protocol.md`
-- [x] Updated `docs/development_roadmap.md` and `AGENTS.md`
-- [x] Added Phase 1 review-manifest generator and review artifacts
-- [x] Committed and pushed M0.1: `73fa7f1`, `86602d2`
-- [x] Implemented `ActivityRecorder` wrapper (`src/phase1/infrastructure/instrumentation`)
-- [x] Implemented four-scenario multi-stream validation program
-- [x] Implemented trace validator and scenario runner
-- [x] Built all targets; Phase 0 targets unchanged and buildable
-- [x] Validated scenarios A–D: all PASS, zero dropped records
-- [x] Wrote `reports/phase1/multistream_activity_validation.md`
+- [x] M0.1 design and review infrastructure, committed/pushed (`73fa7f1`, `86602d2`)
+- [x] M0.2 Activity recorder and four-scenario validation, committed/pushed (`6ee9215`)
+- [x] Strict JSON config parser with duplicate-key and depth checks
+- [x] Workload interface and compute/memory/tiny synthetic workloads
+- [x] Config-driven runner with serial/concurrent streams
+- [x] Phase markers `setup` through `cleanup` in `workload_phases.csv`
+- [x] Activity integration with forced phase-boundary flush
+- [x] Calibration with instrumentation active and ten probes
+- [x] Six reference runs plus negative config tests: all PASS
+- [x] `reports/phase1/harness_validation.md`
 
 ## In Progress
-- [ ] M0.2 commit and push
-- [ ] M0.3 benchmark runner and synthetic workloads
-- [ ] M0.4 Activity/PM Sampling integration
-- [ ] M0.5 overhead evaluation and final report
+- [ ] M0.3 commit and push
+- [ ] M0.4 PM Sampling integration (`pm`, `both`, root Docker route)
+- [ ] M0.4 long-format PM CSV and boundary/validity labeling
+- [ ] M0.5 four-configuration overhead matrix and final report
 
 ## Current Blockers
-None for Activity-only work. PM Sampling and range profiling still require the
-authorized Docker root route because host `sudo -n` is unavailable and
-`RmProfilingAdminOnly: 1` is unchanged.
+None for M0.3. M0.4 PM Sampling requires the authorized Docker root route
+because host `sudo -n` is unavailable and `RmProfilingAdminOnly: 1` is
+unchanged.
 
 ## Latest Milestone Commit
-M0.1 at `86602d2`, pushed and verified on `origin/phase1/operator-microbench`.
+M0.2 at `6ee9215`, pushed and verified on `origin/phase1/operator-microbench`.
 
 ## Latest Push Status
-`origin/phase1/operator-microbench` = `86602d2`. M0.2 push pending.
+`origin/phase1/operator-microbench` = `6ee9215`. M0.3 push pending.
 
-## Key Validation Results
-- A independent streams: 2 kernels, 2 streams, 0 dropped, overlap 0.911 ms
-- B real overlap: 13.634 ms overlap = 85.7% of the shorter kernel
-- C event dependency: 2.88 µs gap, zero overlap
-- D multiple kernels/stream: 6 kernels, per-stream stage order 1→2→3 holds
-- First launch after Activity enable costs 1.51–1.79 ms host time; later
-  launches 2.7–14.9 µs; forced flush 0.61–0.94 ms; CSV close ~0.05 ms
+## Key Harness Results
+- `none` vs `activity` compute, 200 reps: 12.790 ms vs 15.829 ms
+- Concurrent 2-stream compute, 400 reps: 16.149 ms, 2 stream IDs
+- Memory 64 MiB, 2 streams, 100 reps: 74.041 ms
+- Tiny 2000 reps: 6.383 ms
+- Auto-calibration: 518 reps, 17.697 ms for a 15 ms target
+- All runs: zero dropped Activity records; warm-up phase 3 and measurement
+  phase 4 correctly separated
+- Negative config tests: 7 expected exit-5 cases and non-empty output rejection
 
 ## Next Actions
-1. Commit and push M0.2 (`phase1(activity): validate multi-stream timeline`).
-2. Implement the config-driven runner and synthetic workloads (M0.3), with a
-   labelled post-enable warm-up phase.
-3. Integrate PM Sampling and boundary sample labelling (M0.4).
-4. Run the four-configuration overhead matrix and write the final report (M0.5).
+1. Commit and push M0.3 (`phase1(harness): implement benchmark runner`).
+2. Implement PM Sampling wrapper and `pm`/`both` modes (M0.4).
+3. Run PM in the authorized Docker route and classify sample validity.
+4. Run the 4-config × ≥10-run overhead matrix and write the final M0 report.
 5. Do not start operator resource profiling or Phase 2 before P1-M0 acceptance.
 
 ## Last Updated

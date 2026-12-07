@@ -187,8 +187,11 @@ run_id,phase_id,record_type,name,start_ns,end_ns,duration_ns,device_id,context_i
 - `record_type`: `kernel`, `memcpy`, or `memset`.
 - Kernel rows carry grid/block/register/shared-memory fields; memcpy/memset
   rows carry `bytes` and kind fields.
-- `phase_id` is the measurement phase for M0 runs; warm-up kernels are not
-  recorded because Activity starts after warm-up.
+- `phase_id` refers to the `workload_phases.csv` row active when the record is
+  written. CUPTI decodes buffers on delivery, so the runner forces a flush at
+  the warm-up/measurement boundary: post-enable warm-up and calibration
+  records carry the warm-up phase id; measurement records carry the
+  measurement phase id.
 - Timestamps are raw CUPTI nanoseconds.
 
 ## 7. pm_sampling_trace.csv

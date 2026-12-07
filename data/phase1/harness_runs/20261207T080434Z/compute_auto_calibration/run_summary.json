@@ -1,0 +1,12 @@
+{
+  "schema": "bubblescope.run_summary.v1",
+  "status": "OK",
+  "run_id": "compute_auto_calibration_001",
+  "profiling_mode": "activity",
+  "timings_ns": {"setup": 187736759, "allocation": 4647784, "initialization": 741969, "warmup": 12738565, "measurement": 17697326, "pm_start": 0, "pm_stop": 0, "pm_decode": 0, "pm_csv_write": 0, "activity_flush": 796897, "activity_csv_write": 44464, "total_wall": 226158503},
+  "measurement_phase": {"start_ns": 1796630678210720955, "end_ns": 1796630678228418281, "duration_ns": 17697326},
+  "activity": {"enabled": true, "buffers_completed": 2, "records": 531, "csv_rows": 531, "dropped_records": 0, "distinct_streams": 1, "span": 20786735},
+  "pm": {"enabled": false, "status": "disabled", "samples": 0, "overflow": false, "config_passes": 0, "trigger": "none", "interval_ns": 0, "valid_samples": 0, "boundary_samples": 0, "outside_samples": 0, "startup_anomaly_samples": 0},
+  "workload": {"type": "compute", "blocks": 256, "threads": 256, "bytes_allocated": 134217728, "elements": 33554432, "repetitions": 518, "per_launch_ns_estimate": 34164.7},
+  "error": null
+}

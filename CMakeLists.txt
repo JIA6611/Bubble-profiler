@@ -45,8 +45,10 @@ add_subdirectory(src/phase0/alignment)
 add_subdirectory(src/phase0/dual_collector)
 add_subdirectory(src/phase0/deep_profiling)
 
-# Phase 1 infrastructure: shared instrumentation + multi-stream validation.
+# Phase 1 infrastructure: shared instrumentation, workloads, validation, runner.
 add_subdirectory(src/phase1/infrastructure/instrumentation)
+add_subdirectory(src/phase1/workload)
 add_subdirectory(src/phase1/multistream)
+add_subdirectory(src/phase1/runner)
 
 enable_testing()

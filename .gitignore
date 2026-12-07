@@ -60,6 +60,9 @@ logs/
 !reports/phase1/command_history.log
 !reports/phase1/logs/
 !reports/phase1/logs/**
+# Per-run runner logs are part of the unified Phase 1 output.
+!data/phase1/**/logs/
+!data/phase1/**/logs/**
 
 # Temporary files
 *.tmp

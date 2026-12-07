@@ -2,8 +2,8 @@
   "branch": "phase1/operator-microbench",
   "files": {
     ".gitignore": {
-      "sha256": "e7b280eb07feb42e6d7d2c79503151222dfedf73f0cb8240c6e08c330a9899d1",
-      "size_bytes": 999,
+      "sha256": "f498acd792548d6e8e6fb282f13b2e1ee854e60ada9f8827ca659cf457559bdd",
+      "size_bytes": 1107,
       "status": "complete"
     },
     "AGENTS.md": {
@@ -12,13 +12,198 @@
       "status": "complete"
     },
     "CMakeLists.txt": {
-      "sha256": "e467b40e46546e373ed70e42f9e0dbae0b19a56929ffab364e5aa55023014b4b",
-      "size_bytes": 1815,
+      "sha256": "34720fc6c720ad7785a0266d5ef0382667b24a0ec8bd32c3519863b2a9c3d3cc",
+      "size_bytes": 1894,
       "status": "complete"
     },
     "README.md": {
       "sha256": "bbc0a9b6150d8e0bff15101fbdb469cbdb64da67a66d587a1f87118db4c567fd",
       "size_bytes": 7328,
+      "status": "complete"
+    },
+    "configs/phase1/compute_auto_calibration.json": {
+      "sha256": "35bde7f60763f56843d6f04978af154d8582e53305b71f1174bca5ce65ef2242",
+      "size_bytes": 493,
+      "status": "complete"
+    },
+    "configs/phase1/compute_concurrent_activity.json": {
+      "sha256": "50e9f0339244360985a24ed3d0afa061af08d3447ac83b3997fb09f3e8a4c462",
+      "size_bytes": 501,
+      "status": "complete"
+    },
+    "configs/phase1/compute_serial_activity.json": {
+      "sha256": "a1fa5b60560524d93ac72c7fac9f2cd492fad3fc44d5ef1727cede4d5bc6ba56",
+      "size_bytes": 494,
+      "status": "complete"
+    },
+    "configs/phase1/compute_serial_none.json": {
+      "sha256": "e7999277ba6d943cb46ed17c63b92dbf142b2b2d0e26ac263a088dcf30975723",
+      "size_bytes": 491,
+      "status": "complete"
+    },
+    "configs/phase1/memory_concurrent_activity.json": {
+      "sha256": "903a528faf7f6d1934cb9e6437ad7006e09ac7cff453ce6703f2294a857a6e61",
+      "size_bytes": 495,
+      "status": "complete"
+    },
+    "configs/phase1/tiny_serial_activity.json": {
+      "sha256": "c9e892ef075acbf148a75532d28c9db3a72bcc19fa4cb827d8339f3e3b96930d",
+      "size_bytes": 479,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_auto_calibration/activity_trace.csv": {
+      "sha256": "1239a380d6b28633f421dbfc31d05c40b66f97f8f1e82b16f3279830ddbcba0f",
+      "size_bytes": 81920,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_auto_calibration/logs/runner.log": {
+      "sha256": "f358704a5a1b13ec9b3003c9421476f8fd8cfc815a68aa279eb482566b853c0f",
+      "size_bytes": 395,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_auto_calibration/run_metadata.json": {
+      "sha256": "047ff4aa4707825a82b1a4ee1fd894c3d9d977fa06c1906110409a93be0ce540",
+      "size_bytes": 1773,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_auto_calibration/run_summary.json": {
+      "sha256": "c0e3a914e8166b916e2d61c90a4197c285022e7c596adb821a4038f82bc0723f",
+      "size_bytes": 1107,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_auto_calibration/workload_phases.csv": {
+      "sha256": "04dfaf8d006e1990ce0341c00667eff23163dd3bf7f6cf45564d68429c5167f8",
+      "size_bytes": 851,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_concurrent_activity/activity_trace.csv": {
+      "sha256": "e3df4db2b3f6b9e606bd08bbd75079a9ce4cd658b0546312ed43e43faedf7d06",
+      "size_bytes": 63890,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_concurrent_activity/logs/runner.log": {
+      "sha256": "9d884d7f69112dc492a829373a38d10be51db3c408bd8ff913cabfc7f866c127",
+      "size_bytes": 350,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_concurrent_activity/run_metadata.json": {
+      "sha256": "c0eb8f7024bc7d7b7f64607e75d6d69f4de181e43f9c3c2664713f5384b2ad65",
+      "size_bytes": 1785,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_concurrent_activity/run_summary.json": {
+      "sha256": "2004eeb769033176ca3525386ac0b95afe90188e11507393714de686b2a1cd41",
+      "size_bytes": 1111,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_concurrent_activity/workload_phases.csv": {
+      "sha256": "df23733ee5f0f8281b30b11e21a5eed35ed3f1e1ab8697b902ededef8981666a",
+      "size_bytes": 900,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_activity/activity_trace.csv": {
+      "sha256": "f2056199ae9e09f60a9a4b5a89c42200488ff05593489626f0f253306240f560",
+      "size_bytes": 31205,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_activity/logs/runner.log": {
+      "sha256": "e7418a1ea1cc8a23efd8f82af63cdab466a697e16add7b725a2ed7421d9a2635",
+      "size_bytes": 343,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_activity/run_metadata.json": {
+      "sha256": "9e55458f9d46fb590a5b784dd2e51554fe72981c1dc62d98a2a103bb94a6085a",
+      "size_bytes": 1770,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_activity/run_summary.json": {
+      "sha256": "b8da376037a06683f3945945fd5fe95b08336cd6224caf2931ca2d29ec197746",
+      "size_bytes": 1108,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_activity/workload_phases.csv": {
+      "sha256": "07699a8f52092fbc3ff0c421574654ed7d4669dd919b0068c99116eaa173a24f",
+      "size_bytes": 844,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_none/logs/runner.log": {
+      "sha256": "1b6d365b1c2c36179ada533aece800ed13d589ab82f088d85ea3586fece18657",
+      "size_bytes": 298,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_none/run_metadata.json": {
+      "sha256": "203359bd70bd645fd11e023d3dbd925bbd1c4ca7308a0fd68ed4f6f7f3b24fc3",
+      "size_bytes": 1755,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_none/run_summary.json": {
+      "sha256": "b3bbdbb7e7d7be37b7c1d6f354cc33939c3ff3acc481a541cc08796c2d0a1204",
+      "size_bytes": 1080,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/compute_serial_none/workload_phases.csv": {
+      "sha256": "b83603846f69b7483171097ebf82fc479f1e9124612d118455ce2ea1e5741671",
+      "size_bytes": 816,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/harness_validation.json": {
+      "sha256": "6d29d28b791df367c546ff1ad4980bad46e9b75e5a5fa7ebaa74f34cea80889b",
+      "size_bytes": 19061,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/harness_validation.md": {
+      "sha256": "f578ee1e99e36b1b9c8ed798c6a1c27b70c90abd54d60bfb6f2682e030ce8224",
+      "size_bytes": 501,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/memory_concurrent_activity/activity_trace.csv": {
+      "sha256": "4209f6a776ea38144b73eb9c5107cd252aecf26b479b610715593e6a1b1a3dfd",
+      "size_bytes": 16759,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/memory_concurrent_activity/logs/runner.log": {
+      "sha256": "145b04487f0ba04b97a17a0bf153ae3763262b1f925bddb2b290eed4d23b4c8a",
+      "size_bytes": 346,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/memory_concurrent_activity/run_metadata.json": {
+      "sha256": "99e8288099ee04a10792b5f74d543f0d512bbd1573341317c44b1d1506d887d4",
+      "size_bytes": 1792,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/memory_concurrent_activity/run_summary.json": {
+      "sha256": "91eef432607d7b26b06515df13e283052751c2557c5f65285bf8e54f7320d2bd",
+      "size_bytes": 1106,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/memory_concurrent_activity/workload_phases.csv": {
+      "sha256": "1e7b710ca88c0319aa9b29950cbbd4a1003f7e7cd3d036dbad0bef8ceaaecedc",
+      "size_bytes": 886,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/tiny_serial_activity/activity_trace.csv": {
+      "sha256": "d02662b459c792d8e3609020223487132b81a0f9bb1565086648cea41c1a478d",
+      "size_bytes": 285644,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/tiny_serial_activity/logs/runner.log": {
+      "sha256": "88638961fa8161f3dc1cf53424a2adafcc9c8f70031c70d0879c980a34772003",
+      "size_bytes": 329,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/tiny_serial_activity/run_metadata.json": {
+      "sha256": "806ff2b43dd4a516a037846f736e9820eb50a3bba4d7f3fe9f2da99ed7ef5567",
+      "size_bytes": 1743,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/tiny_serial_activity/run_summary.json": {
+      "sha256": "45aa3011a831f992e056e4bf964c3246f86d1f1bb40c92969fae362b044f9a36",
+      "size_bytes": 1086,
+      "status": "complete"
+    },
+    "data/phase1/harness_runs/20261207T080434Z/tiny_serial_activity/workload_phases.csv": {
+      "sha256": "3c66cd1b5667aa56b5ad9bbbed26c2704d473e3a345576cdca4eb4f58870e564",
+      "size_bytes": 802,
       "status": "complete"
     },
     "data/phase1/multistream/20261207T075858Z/scenario_A/activity_trace.csv": {
@@ -72,8 +257,8 @@
       "status": "complete"
     },
     "docs/phase1/benchmark_schema.md": {
-      "sha256": "32bcc8fdacf3f8ef82c4b5be9b0bd5e498f6907c9b38a527e68ae22cad8865fd",
-      "size_bytes": 9550,
+      "sha256": "215935b5c60d9e7fbeb68538800d18090d45aa3a9e8b55cc8f370e0f14954207",
+      "size_bytes": 9746,
       "status": "complete"
     },
     "docs/phase1/execution_protocol.md": {
@@ -82,8 +267,8 @@
       "status": "complete"
     },
     "docs/phase1/infrastructure_architecture.md": {
-      "sha256": "3020c1251439332ae704601662324e2392df97412c83d8035d1a2d29332520d1",
-      "size_bytes": 9524,
+      "sha256": "7e5af35c85be64689e0c6ac27cc3c131aa4fa1209e002cec7e62da4e4317a8aa",
+      "size_bytes": 9691,
       "status": "complete"
     },
     "docs/phase1/metric_policy.md": {
@@ -92,18 +277,28 @@
       "status": "complete"
     },
     "reports/phase1/agent_status.md": {
-      "sha256": "4014de398d344e84676bdebdf8911d6f93d45a788f851e6ec2f5d436f9f4e0cb",
-      "size_bytes": 3626,
+      "sha256": "c0b75cab8133e8be999fe6b41cb353c25c9aaad33e343d5d5385785f24a07842",
+      "size_bytes": 3367,
       "status": "complete"
     },
     "reports/phase1/command_history.log": {
-      "sha256": "2067cc2a33dbec0e5dd4725a84a49d6ed1f49c51dbf3dac43cef200448089890",
-      "size_bytes": 2668,
+      "sha256": "16c6fa6e96a371cb810f1faa64f15100191f0e7437793450d628f31fd84afa4c",
+      "size_bytes": 3659,
       "status": "complete"
     },
     "reports/phase1/findings.md": {
-      "sha256": "cbf39d480e215e15f2b05a0f416868b1cbad53396956dddc323688bcf826a58e",
-      "size_bytes": 3733,
+      "sha256": "9b5fc29ea2febe307e2942adc6f774dff465f2d8d258fd7338f273c0659c17ac",
+      "size_bytes": 5097,
+      "status": "complete"
+    },
+    "reports/phase1/harness_validation.md": {
+      "sha256": "58cbc0f356f656f4a0f2cc3a0b5ff1819d60ef9e8d51b4d474bd83a12912ea9a",
+      "size_bytes": 7570,
+      "status": "complete"
+    },
+    "reports/phase1/logs/harness_validation.log": {
+      "sha256": "54bbf4f96a628a0ca26681834e09a2b2579d963ce462049e0ad6d181cd48a8e5",
+      "size_bytes": 3046,
       "status": "complete"
     },
     "reports/phase1/logs/multistream_validation.log": {
@@ -117,8 +312,13 @@
       "status": "complete"
     },
     "reports/phase1/review_checkpoint.md": {
-      "sha256": "d26262afce0478a36f582de7ccd962e9b428982b88796f021f367c4f38d6dc9c",
-      "size_bytes": 3774,
+      "sha256": "8cfeed13991e4fc5194886e42641841fc42966a3302669fa39b88743d6c6b60b",
+      "size_bytes": 3966,
+      "status": "complete"
+    },
+    "scripts/phase1/run_harness_tests.sh": {
+      "sha256": "23f4edb1c1eb85133d5503e72c9bb2829f803e8bff88e4c6ee12f83aac73fa84",
+      "size_bytes": 1485,
       "status": "complete"
     },
     "scripts/phase1/run_multistream_validation.sh": {
@@ -131,19 +331,24 @@
       "size_bytes": 4689,
       "status": "complete"
     },
+    "src/phase1/infrastructure/config/json_parser.h": {
+      "sha256": "cd0698e3d4975b617c82946b1755fc5df21727981f7f69f578b41edc907c3507",
+      "size_bytes": 10395,
+      "status": "complete"
+    },
     "src/phase1/infrastructure/instrumentation/CMakeLists.txt": {
       "sha256": "68edc1fc6633e3fcf88e10e202fd2266a4531ae76c58d2b94209f28781c8db50",
       "size_bytes": 312,
       "status": "complete"
     },
     "src/phase1/infrastructure/instrumentation/activity_recorder.cu": {
-      "sha256": "ada29001f3461cc9e9378598f7e401c1d8be3bee6a770d37e25598ccbc040f77",
-      "size_bytes": 11538,
+      "sha256": "d4103913276ca3e1c2378e5361965113c17f9ca8c189b7a2cabbfc7c26b3b693",
+      "size_bytes": 11661,
       "status": "complete"
     },
     "src/phase1/infrastructure/instrumentation/activity_recorder.h": {
-      "sha256": "533158ebccdd1d8ed563780f94b0a01f08814b0c1c9819a89f78d9e466f7b683",
-      "size_bytes": 2691,
+      "sha256": "5d752b0be58dc61e9a532489dde24300d1e8a9d42e609ca6c21aab55adb01a11",
+      "size_bytes": 2876,
       "status": "complete"
     },
     "src/phase1/multistream/CMakeLists.txt": {
@@ -156,6 +361,41 @@
       "size_bytes": 15221,
       "status": "complete"
     },
+    "src/phase1/runner/CMakeLists.txt": {
+      "sha256": "7c5aed5d6ce17bc833fac30f6cee5971957d2c1341d19318f21826703ed8f530",
+      "size_bytes": 325,
+      "status": "complete"
+    },
+    "src/phase1/runner/benchmark_runner.cu": {
+      "sha256": "39924e82dbc3b26d9e104ca32bc324e9ed37a57566f6771fb4f64ca4785b9f1d",
+      "size_bytes": 31826,
+      "status": "complete"
+    },
+    "src/phase1/workload/CMakeLists.txt": {
+      "sha256": "e3935343de4316a7abe2e9fa6ba7c41724df2478a3249e8f7306728f783a86aa",
+      "size_bytes": 235,
+      "status": "complete"
+    },
+    "src/phase1/workload/synthetic_workloads.cu": {
+      "sha256": "714cd6a07957f4932f23c156857444f947192a5b5d4cfbcb51c17ddfa56e38d4",
+      "size_bytes": 7966,
+      "status": "complete"
+    },
+    "src/phase1/workload/workload.h": {
+      "sha256": "0fe5cf06eecdce7d15b6a31a3f905b0201ac3bfb0a2a626ba292f212db3cc18e",
+      "size_bytes": 1495,
+      "status": "complete"
+    },
+    "tests/phase1/test_config_validation.py": {
+      "sha256": "835b5dd88c1d38f4e9218acecb4e0f58dae9439e7e8984936ecacd9b1ae6b97a",
+      "size_bytes": 3934,
+      "status": "complete"
+    },
+    "tests/phase1/validate_harness.py": {
+      "sha256": "840ee0fd2ed49770c874bc8ee9b3313d571ee842c13960d11d30f111523fbe5a",
+      "size_bytes": 8613,
+      "status": "complete"
+    },
     "tests/phase1/validate_multistream.py": {
       "sha256": "e651778075719c8c242383ae6834dee666b57783ca0b0bca6d4009760c73b1b7",
       "size_bytes": 12472,
@@ -163,9 +403,9 @@
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-07T15:59:53+08:00",
-  "head_commit": "86602d28b1271960799b630b4a203ab565d7b53f",
-  "head_subject": "phase1(report): add Phase 1 command history",
+  "generated_at": "2026-12-07T16:05:46+08:00",
+  "head_commit": "6ee9215083e0a5f11de859d4b2d735e7633b850a",
+  "head_subject": "phase1(activity): validate multi-stream timeline",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

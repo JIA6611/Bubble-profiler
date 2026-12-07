@@ -82,3 +82,31 @@ kernel phase duration and workload wall time.
 
 Evidence: per-launch host timestamps in each scenario's `summary.json`;
 `reports/phase1/multistream_activity_validation.md` section 4.3.
+
+## F1-0008 | 2026-12-07 | VERIFIED
+
+CUPTI Activity buffers are decoded and written when delivered, not when the
+kernel executes. A `phase_id` captured at buffer-completion time therefore
+labels every record with the phase current at the final flush. The first
+harness implementation assigned all 201 records (including the post-enable
+warm-up) to the measurement phase.
+
+Fix and verification: force `cuptiActivityFlushAll(FORCED)` at the
+warm-up/measurement boundary while the warm-up phase id is current, then switch
+the recorder phase. All harness runs now show warm-up rows at phase 3 and
+measurement rows only at phase 4.
+
+Evidence: `reports/phase1/harness_validation.md` section 1.1;
+`data/phase1/harness_runs/20261207T080434Z/*/activity_trace.csv`.
+
+## F1-0009 | 2026-12-07 | VERIFIED
+
+Automatic repetition calibration must run with the recorder in its final
+state. A single pre-enable probe measured 2.33 ms per launch and produced 6
+repetitions for a 15 ms target (actual 4.62 ms). Ten probes measured 48 µs per
+launch but still omitted Activity cost, producing 312 repetitions and 24.4 ms.
+Calibration with Activity enabled, ten probes, and in-band per-launch
+accounting produced 518 repetitions and 17.7 ms for the 15 ms target.
+
+Evidence: runner logs and `run_summary.json` under
+`data/phase1/harness_runs/20261207T080434Z/compute_auto_calibration/`.
