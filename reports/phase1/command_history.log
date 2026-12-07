@@ -1,0 +1,16 @@
+# BubbleScope Phase 1 Command History
+# Format: timestamp | cwd | command | outcome
+# Local timezone: Asia/Shanghai (UTC+8). Host: spark-76b8.
+# Sensitive values are never recorded here.
+
+2026-12-07 | /home/zyx/projects/Bubble-profiler | git status --short --untracked-files=all; git branch --show-current; git log --oneline -12; git remote -v | OK: phase0/gb10-feasibility at bfd3499; only handoff-only untracked files
+2026-12-07 | /home/zyx/projects/Bubble-profiler | nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv,noheader | OK: NVIDIA GB10, 12.1, 580.178.04
+2026-12-07 | /home/zyx/projects/Bubble-profiler | nvcc --version; nsys --version; ncu --version | OK: CUDA 13.0 V13.0.88; nsys 2025.3.2.474; ncu 2025.3.1.0
+2026-12-07 | /home/zyx/projects/Bubble-profiler | sudo -n true | FAIL: password required; no sudo use, Phase 0 Docker route retained
+2026-12-07 | /home/zyx/projects/Bubble-profiler | docker info; docker images | OK: Docker 29.2.1 aarch64; authorized image cached
+2026-12-07 | /home/zyx/projects/Bubble-profiler | git ls-remote --heads origin | OK: main and phase0 branches only; no remote phase1 branch
+2026-12-07 | /home/zyx/projects/Bubble-profiler | git checkout -b phase1/operator-microbench | OK: branched from bfd3499
+2026-12-07 | /home/zyx/projects/Bubble-profiler | git push -u origin phase1/operator-microbench | OK: new branch at bfd3499
+2026-12-07 | /home/zyx/projects/Bubble-profiler | write docs/phase1/{infrastructure_architecture,benchmark_schema,metric_policy,execution_protocol}.md | OK
+2026-12-07 | /home/zyx/projects/Bubble-profiler | update docs/development_roadmap.md and AGENTS.md for Phase 1 | OK
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/update_review_manifest.py | OK: Phase 1 review manifest generated
