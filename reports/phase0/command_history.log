@@ -87,3 +87,20 @@
 - [M6] git push origin phase0/gb10-feasibility -> exit 0 (11f251c..c9e569c)
 - [M6] git commit "phase0(report): finalize phase 0 status" -> 3909e51; push exit 0 (c9e569c..3909e51)
 - [M6] final validation: activity validator PASS (10+10 kernels, 0 dropped); build PASS; git status clean
+
+## 2026-12-07 M7 privileged completion (user-authorized root via Docker)
+- [M7] docker run --rm --privileged --gpus all -v /:/host:ro -v "$PWD:/work" ... pm_sampling_collector --out .../privileged_m7/pm_probe --reps 3 -> exit 0; samples=450 rows=450 trigger=time interval=100000 overflow=0
+- [M7] docker run ... dual_collector --out .../privileged_m7/dual_probe --reps 10 --gap-us 5000 --interval-ns 100000 -> exit 0; activity_kernels=20 dropped=0 pm_status=OK pm_samples=1357
+- [M7] scripts/phase0/run_privileged_overhead_experiment.sh 10 -> exit 0; 40 runs (none/activity/pm/both x 10), all validators PASS
+- [M7] python3 scripts/phase0/analyze_overhead.py --root data/phase0/processed/overhead_m7 -> exit 0; wall +1.45%/+2.97%/+17.54%
+- [M7] python3 scripts/phase0/analyze_pm_alignment.py --root .../overhead_m7 --out .../alignment_m7 -> exit 0; 7,241 valid samples, cadence median 100,008 ns
+- [M7] docker run ... pc_sampling_collector --json .../pc_collector/run_N.json --launches 2 (x3) -> 219/220/1,324 samples, 26-27 PCs, 0 dropped
+- [M7] docker run ... deep_profiling_probe --skip-range --json .../deep_profiling/pc_sampling_probe.json -> exit 0; 23,777 samples, 36 stall reasons, 0 dropped
+- [M7] docker run ... deep_profiling_probe --skip-pc --json .../deep_profiling/range_profiling_probe.json -> exit 0; availability fill SUCCESS (9,184 bytes)
+- [M7] docker run ... /work/data/phase0/processed/privileged_m7/range_sample -> exit 0; 3 ranges, 1 pass, sm__ctas_launched.sum=196, verification passed
+- [M7] docker run ... ncu --version -> 2025.3.1; ncu --query-metrics -> "Failed to initialize the performance metric collection layer"
+- [M7] PC zero-sample root cause: distinct CUpti_PCSamplingData objects required for config vs GetData; fixed in pc_sampling_collector.cu and deep_profiling_probe.cu
+- [M7] git commit "phase0(pmsampling): collect privileged PM and dual traces" -> 847edfe
+- [M7] git commit "phase0(alignment): fuse privileged PM samples with Activity" -> e0d997f
+- [M7] git commit "phase0(deep_profiling): validate PC and Range under privilege" -> af0f051
+- [M7] git commit "phase0(report): complete Phase 0 privileged validation" -> 5da19ad

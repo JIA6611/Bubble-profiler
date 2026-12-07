@@ -75,12 +75,13 @@ privileged container route; non-root remains blocked.
 - **PM scope:** device-level only; no per-kernel attribution.
 
 ## Latest Milestone Commit
-M7 commits are the privileged evidence/report commits on
-`phase0/gb10-feasibility` (see `git log`). M6 baseline is `11f251c`.
+M7 commits on `phase0/gb10-feasibility`: `847edfe` (PM/dual traces),
+`e0d997f` (fusion), `af0f051` (PC/Range), `5da19ad` (reports). M6 baseline is
+`11f251c`.
 
 ## Latest Push Status
-M0–M6 pushed at `3909e51`. M7 push status is recorded by the follow-up status
-commit after the push completes.
+M0–M6 pushed at `3909e51`. M7 commits are local as of this snapshot; the push
+result is recorded in the follow-up status commit.
 
 ## Next Actions
 1. User confirmation before starting Phase 1.
