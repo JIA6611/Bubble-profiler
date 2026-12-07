@@ -41,3 +41,9 @@
 2026-12-07 | /home/zyx/projects/Bubble-profiler | ITERATIONS=14 scripts/phase1/run_matrix.sh | OK: 168/168 exit 0, evidence data/phase1/matrix/20261207T082349Z
 2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/analyze_matrix.py --root data/phase1/matrix/20261207T082349Z | OK: 166/168 valid, 12/12 cells >=10, aligned rows match
 2026-12-07 | /home/zyx/projects/Bubble-profiler | scripts/phase1/run_harness_tests.sh | OK: 6/6 harness PASS after warm-up bound change; config tests PASS; evidence data/phase1/harness_runs/20261207T082826Z
+2026-12-07 | /home/zyx/projects/Bubble-profiler | read phase1 status, checkpoint, command history, manifest, findings, final M0 report, benchmark schema; read update_review_manifest.py | OK: current state and review surface verified
+2026-12-07 | /home/zyx/projects/Bubble-profiler | grep/ls inspection: benchmark_runner parser/calibration, synthetic workload factory, cuBLAS headers/libs, frozen metric list; python3 analytical FLOP/footprint calculations | OK: schema gaps and library availability confirmed; no GPU work
+2026-12-07 | /home/zyx/projects/Bubble-profiler | write docs/phase1/P1-M1-{design,workload-matrix,metrics,validation}.md | OK: design only; no runner/workload/collector change; no experiment launched
+2026-12-07 | /home/zyx/projects/Bubble-profiler | update findings.md F1-0018..F1-0024 and H1-H6; atomic update agent_status.md, review_checkpoint.md | OK: status pending Codex review and user approval
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/update_review_manifest.py | OK: manifest regenerated for design files
+2026-12-07 | /home/zyx/projects/Bubble-profiler | git commit -m "phase1(design): define operator resource characterization"; git push origin phase1/operator-microbench | PENDING at write time; result recorded in follow-up status commit

@@ -1,114 +1,150 @@
 # Phase 1 Review Checkpoint
 
-Snapshot for the Live Independent Review Protocol (AGENTS.md section 11.1).
+Snapshot for the Live Independent Review Protocol (AGENTS.md section 11.1) and
+the Codex Heartbeat Reviewer.
 
 ## 1. Current Milestone and Task
 
-- Milestone: **P1-M0.5 - Experimental Validation and Final Report**
-- Task: 3 workloads x 4 instrumentation modes x >=10 valid runs, interleaved
-  with rotated order; overhead statistics; derived aligned traces; final
-  PASS/PARTIAL/BLOCKED report.
-- M0.4 is committed and pushed at `41e97b6`; M0.5 is committed with this
-  checkpoint.
+- Milestone: **P1-M1 - Operator Resource Characterization (design stage)**
+- Task: inspect the real code and docs, then write the experiment design,
+  workload matrix, metric policy, and validation/acceptance protocol. No GPU
+  experiments, no operator implementation, no Phase 2.
+- Base commit: `36ad8b4` (P1-M0 complete)
+- Branch: `phase1/operator-microbench`
 
-## 2. Last Completed Step
+## 2. Expected Results (declared before the work)
 
-Ran and analyzed the 12-cell overhead matrix
-`data/phase1/matrix/20261207T082349Z`: 168 runs, 166 valid, every cell has at
-least 10 valid runs. Derived `aligned_trace.csv` for every valid `both` run;
-row counts equal valid PM samples. Wrote `matrix_results.md` and
-`final_p1_m0_report.md` (verdict PASS).
+| Expected item | Expected evidence |
+|---|---|
+| Four design documents | `docs/phase1/P1-M1-{design,workload-matrix,metrics,validation}.md` |
+| Operator coverage | Real GEMM, real Attention (prefill/decode), MLP, Memory, Tiny |
+| Implementation identities | cuBLASLt GEMM; unfused cuBLAS+softmax Attention; two-GEMM+SiLU MLP; no false FlashAttention claim |
+| Workload matrix | Shapes, dtype, layout, implementation, stream config, warm-up, repetitions, modes, run budget |
+| Metrics | Ten-metric frozen set, derived features, device-level scope, no DRAM claim, no per-kernel PM attribution |
+| Validation | Per-run gates, overhead, tenant/clock control, statistics, PASS/PARTIAL/BLOCKED definitions |
+| Findings | New limitations/recommendations/hypotheses in `findings.md` |
+| No experiment | No GPU matrix, no code changes to runner/workloads/collectors, no Phase 2 |
+| Review state | Design waits for Codex and user; Claude does not declare PASS |
 
-No formal operator profiling was performed.
+## 3. Acceptance Criteria for This Design Milestone
 
-## 3. Files Created or Modified This Checkpoint
+| ID | Criterion | Status |
+|---|---|---|
+| D1 | Four documents exist, are internally consistent, and answer the eight research questions | Provisional PASS (self-check) |
+| D2 | GEMM/Attention/MLP are specified as real implementations, with no synthetic FMA substituted for GEMM | Provisional PASS |
+| D3 | Attention is correctly labeled unfused because no fused library is installed | Provisional PASS |
+| D4 | PM is device-level only; no per-kernel attribution; no DRAM bandwidth claim | Provisional PASS |
+| D5 | Workload matrix has concrete shapes, dtype, implementation, warm-up, repetitions, modes, run budget | Provisional PASS |
+| D6 | Validation defines gates, interference, statistics, acceptance, rerun/retention | Provisional PASS |
+| D7 | No experiment was run and no Phase 2 work was started | Verified |
+| D8 | Codex independent review and user approval | **PENDING** |
+
+The design milestone is not final until D8. Claude's status is provisional.
+
+## 4. Actual Results
+
+- Created `docs/phase1/P1-M1-design.md`.
+- Created `docs/phase1/P1-M1-workload-matrix.md`.
+- Created `docs/phase1/P1-M1-metrics.md`.
+- Created `docs/phase1/P1-M1-validation.md`.
+- Appended F1-0018 through F1-0024 and hypotheses H1-H6 to
+  `reports/phase1/findings.md`.
+- No source/config/data file under `src/phase1`, `configs/phase1`, or
+  `data/phase1` was modified.
+- No GPU command was executed for M1; no operator matrix exists.
+- No Phase 2, LMTracer, bubble-detector, or kernel-zoo work was started.
+
+## 5. Files Created or Modified This Checkpoint
 
 Created:
 
-- `configs/phase1/matrix/{compute,memory,tiny}_{none,activity,pm,both}.json`
-- `scripts/phase1/run_matrix.sh`
-- `scripts/phase1/analyze_matrix.py`
-- `reports/phase1/matrix_results.md`
-- `reports/phase1/final_p1_m0_report.md`
-- `reports/phase1/logs/matrix_run.log`
-- `data/phase1/matrix/20261207T082349Z/` (168 runs, aligned traces, summary)
+- `docs/phase1/P1-M1-design.md`
+- `docs/phase1/P1-M1-workload-matrix.md`
+- `docs/phase1/P1-M1-metrics.md`
+- `docs/phase1/P1-M1-validation.md`
 
 Modified:
 
-- `src/phase1/runner/benchmark_runner.cu` - warm-up bound 10000 -> 100000 for
-  clock stabilization.
-- `docs/phase1/benchmark_schema.md` - warm-up range.
-- `docs/phase1/metric_policy.md` - l1tex is workload-dependent, not globally
-  zero; exclusion retained.
-- `reports/phase1/findings.md` - F1-0014 through F1-0017.
-- `reports/phase1/instrumentation_integration.md` - corrected always-zero
-  limitation.
-- `reports/phase1/agent_status.md`, `review_checkpoint.md`,
-  `command_history.log`, `review_manifest.json`.
+- `reports/phase1/findings.md` - F1-0018 through F1-0024, H1-H6.
+- `reports/phase1/agent_status.md`
+- `reports/phase1/review_checkpoint.md`
+- `reports/phase1/command_history.log`
+- `reports/phase1/review_manifest.json`
 
-## 4. Commands Run Since the Previous Checkpoint
+## 6. Commands Run Since the Previous Checkpoint
 
-- `cmake --build build -j$(nproc)` -> PASS
-- `python3 tests/phase1/test_config_validation.py ...` -> PASS
-- `python3 tests/phase1/validate_pm_sampling.py --root .../20261207T081632Z`
-  -> 5/5 PASS
-- Pilot matrices -> exposed clock-state sensitivity; first full matrix
-  discarded
-- `ITERATIONS=14 scripts/phase1/run_matrix.sh` -> 168/168 exit 0
-- `python3 scripts/phase1/analyze_matrix.py --root .../20261207T082349Z`
-  -> 12/12 cells valid, aligned row counts match
+- Read `reports/phase1/{agent_status.md,review_checkpoint.md,command_history.log,
+  review_manifest.json,findings.md,final_p1_m0_report.md}` and
+  `docs/phase1/benchmark_schema.md`.
+- Read `scripts/phase1/update_review_manifest.py`.
+- `grep`/`ls` inspection of `src/phase1/runner/benchmark_runner.cu`,
+  `src/phase1/workload/synthetic_workloads.cu`, cuBLAS headers/libraries, and
+  the frozen metric list.
+- `python3` calculation of analytical FLOPs/footprints for the matrix.
+- Wrote the design documents and status files.
+- Regenerated `review_manifest.json`; commit and push at milestone end.
 
-## 5. Build and Test Status
+No CUDA program, benchmark, Docker counter run, or experiment was executed.
 
-- Build: PASS (all Phase 0 and Phase 1 targets)
-- M0.3 harness regression: 6/6 PASS; configuration tests PASS
-- M0.4 PM validation: 5/5 PASS
-- M0.5 matrix: 166/168 valid, 12/12 cells >=10 valid
-- Aligned row counts: compute 1618, memory 1748, tiny 2062; all match
-- Dropped Activity records: zero in every run
-- PM: one pass, trigger `time`, zero overflow in every valid run
-- Two excluded runs: compute/both 22.77 ms and memory/pm 9.53 ms phase gate
+## 7. Build and Test Status
 
-## 6. Experiments in Progress
+- No source change, so no build or test was required for this design milestone.
+- Last verified state remains M0.5: build PASS; harness 6/6; config tests PASS;
+  PM validation 5/5; matrix 166/168 valid, 12/12 cells >=10 valid.
+- Those results are P1-M0 evidence, not P1-M1 evidence.
 
-None. M0.5 evidence is complete.
+## 8. Experiments in Progress
 
-## 7. Known Blockers
+None. No M1 experiment has started.
 
-- Host `sudo -n` unavailable and `RmProfilingAdminOnly: 1` unchanged; PM
-  counters require the authorized Docker root route.
-- Nsight Compute remains unusable; not required for P1-M0.
-- PM sample 0 carries a multi-day window; labeled `startup_anomaly`.
-- Shared GB10: a co-tenant vLLM process was resident during the session. It was
-  idle before/after the final matrix; per-run tenant utilization was not
-  sampled. An earlier matrix attempt during tenant activity was discarded and
-  retained outside the repository.
+## 9. Known Blockers and Limitations
 
-## 8. Review These First
+- Host `sudo -n` unavailable; PM counters require the authorized Docker route.
+- `RmProfilingAdminOnly: 1` unchanged; no host configuration change.
+- No cuDNN/PyTorch/transformers/flash-attn/vLLM/CUTLASS; Attention must be the
+  unfused implementation described in the design.
+- cuBLASLt heuristic stability on GB10 is unverified; the pilot must pin and
+  verify `algo_id` or document a fallback.
+- Planning durations and repetition counts are hypotheses; the pilot must
+  measure them before the formal matrix.
+- Shared GB10 co-tenancy requires the monitor/rejection protocol; no
+  per-run tenant sampling existed in M0.5.
+- PM cannot resolve per-kernel or per-stage attribution.
 
-1. `scripts/phase1/analyze_matrix.py` - validity gates, statistics, aligned
-   trace derivation.
-2. `scripts/phase1/run_matrix.sh` - rotation, fixed repetitions, warm-up,
-   privilege split, chown.
-3. `reports/phase1/matrix_results.md` - all tables.
-4. `reports/phase1/final_p1_m0_report.md` - verdict and limitations.
-5. `src/phase1/runner/benchmark_runner.cu` - warm-up bound change only since
-   M0.4.
+## 10. Codex Issues and Responses
 
-## 9. Incomplete or Unverified
+No Codex ISSUE or BLOCKED message was received in this design window. If one
+arrives, it will be recorded here with severity and one of ACCEPTED, REJECTED
+WITH REASON, or DEFERRED, and dependent experiments will pause.
 
-- M0.5 commit and push are pending at checkpoint time; verified at the end of
-  the milestone.
-- Per-run co-tenant GPU utilization was not recorded; residual interference
-  cannot be excluded.
-- PM values are device-level; no per-kernel attribution is claimed.
-- Excluded and exploratory metrics are retained raw but not interpreted.
-- No formal Attention/MLP/GEMM profiling or Phase 2 work was started.
+## 11. Review These First
 
-## 10. Snapshot Metadata
+1. `docs/phase1/P1-M1-design.md` - architecture, operator identities, schema
+   v2, Phase 2 profile contract, open questions.
+2. `docs/phase1/P1-M1-workload-matrix.md` - concrete shapes, expected
+   composition, reps, run budget.
+3. `docs/phase1/P1-M1-metrics.md` - device-level scope, exclusions, derived
+   features, forbidden claims.
+4. `docs/phase1/P1-M1-validation.md` - gates, interference, statistics,
+   acceptance.
+5. `reports/phase1/findings.md` - F1-0018 through F1-0024, H1-H6.
+
+## 12. Incomplete or Unverified
+
+- No M1 implementation, correctness test, pilot, or formal matrix exists.
+- No cuBLASLt algorithm stability result exists.
+- No fused Attention library is installed; the unfused decision needs user
+  confirmation or approval for a separate installation.
+- The workload matrix planning durations are unverified hypotheses.
+- Open questions in `P1-M1-design.md` section 12 remain for Codex/user.
+- The final design commit hash and push verification are recorded in the
+  follow-up status commit and `command_history.log`.
+
+## 13. Snapshot Metadata
 
 - Timestamp: 2026-12-07 (Asia/Shanghai)
 - Branch: `phase1/operator-microbench`
-- Base HEAD: `41e97b6` (M0.4); M0.5 commit pending
-- Working tree: M0.5 sources, configs, data, docs, and reports uncommitted
+- Base HEAD: `36ad8b4`
+- Working tree: design docs and status updates pending commit
 - Manifest: `reports/phase1/review_manifest.json`
+- Verdict: **PENDING INDEPENDENT REVIEW** (not PASS)

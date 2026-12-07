@@ -220,3 +220,110 @@ excluded from interpretation under the metric policy until its GB10 semantics
 are separately validated.
 
 Evidence: `reports/phase1/matrix_results.md` PM metric table.
+
+## F1-0018 | 2026-12-07 | LIMITATION
+
+The installed environment has cuBLAS and cuBLASLt 13.1.1.3
+(`libcublas.so.13.1.1.3`, `libcublasLt.so.13.1.1.3`; headers 13.1.1) but no
+cuDNN, PyTorch, transformers, flash-attn, vLLM, or CUTLASS in the system Python
+or CUDA installation. A "real Attention" workload therefore cannot use a fused
+production attention library without a separate, user-approved installation.
+M1 defines Attention as an explicitly unfused implementation: cuBLAS strided
+batched GEMM for QK^T and PV, plus a custom row-wise softmax kernel. It must not
+be labeled FlashAttention, cuDNN attention, or a fused kernel.
+
+Evidence: `/usr/local/cuda/lib64/libcublas*`,
+`/usr/local/cuda/include/cublasLt.h`; environment inspection recorded in
+`reports/phase1/command_history.log`.
+
+## F1-0019 | 2026-12-07 | LIMITATION
+
+The current runner cannot express operator workloads. The parser accepts only
+`bubblescope.benchmark_config.v1`; `workload.type` is limited to `compute`,
+`memory`, and `tiny`; the factory rejects any `data_type` other than `fp32`.
+`run_metadata.json` has no operator identity, library/API/algorithm, dtype,
+layout, shape, or expected-composition fields. Automatic calibration clamps to
+at least 10 repetitions, which is unsuitable for a single long GEMM kernel.
+M1 needs a v2 schema (with v1 backward compatibility), BF16 operator
+workloads, cuBLAS/cuBLASLt linkage, metadata extension, and explicit fixed
+repetitions.
+
+Evidence: `src/phase1/runner/benchmark_runner.cu` parser and calibration;
+`src/phase1/workload/synthetic_workloads.cu` factory;
+`docs/phase1/benchmark_schema.md`.
+
+## F1-0020 | 2026-12-07 | RECOMMENDATION
+
+PM Sampling at ~100 us can support operator-class profiles only as
+composition-weighted, device-level signals over a sustained repeated operator
+phase. A 10-20 ms phase yields roughly 100-200 valid windows. It cannot resolve
+individual kernels or split one window among the stages of Attention or MLP.
+M1 therefore uses Activity for kernel timing and composition, PM for
+class-level resource signals, and never attributes a PM sample to a kernel.
+Each profile reports valid-window counts, valid ratio, inside-kernel fraction,
+and a `low_kernel_resolution` flag when kernels are too short.
+
+Evidence: F1-0015, F1-0016, `docs/phase1/P1-M1-metrics.md`.
+
+## F1-0021 | 2026-12-07 | RECOMMENDATION
+
+Operator identity must be explicit and must not be reduced to one GEMM. M1
+measures GEMM (cuBLASLt), Attention (QK + softmax + PV as an unfused module),
+and MLP (up GEMM + SiLU + down GEMM as a module). Component diagnostics may be
+run only when module composition is ambiguous, are labeled `component_only`,
+and are never substituted for the module baseline. The MLP profile is invalid
+if the activation kernel is absent; the Attention profile is invalid if the
+softmax kernel is absent.
+
+Evidence: `docs/phase1/P1-M1-design.md` sections 5 and 6;
+`docs/phase1/P1-M1-workload-matrix.md`.
+
+## F1-0022 | 2026-12-07 | RECOMMENDATION
+
+The M0.5 co-tenant incident requires per-run interference evidence. M1 records
+pre/during/post GPU state and per-process utilization, rejects a run when an
+external PID shows >=5% SM in two consecutive monitor samples (or equivalent
+tenant changes), retains rejected runs, and reruns under a documented rule. A
+cell with more than 20% contaminated runs is paused and may be reported
+BLOCKED. No clock locking is used. The threshold is a design choice, not a
+hardware fact, and must be frozen before the formal matrix.
+
+Evidence: F1-0014, `reports/phase1/final_p1_m0_report.md` limitations;
+`docs/phase1/P1-M1-validation.md` section 3.
+
+## F1-0023 | 2026-12-07 | RECOMMENDATION
+
+Cross-operator comparison must be clock-normalized and run-level. M1 reports
+`active_fraction`, `effective_clock_ghz`, `lts_sectors_per_kcycle`,
+`l1tex_sectors_per_kcycle`, and `l1tex_miss_per_kcycle`; tests and confidence
+intervals use per-run medians, not pooled windows. Absolute phase times are
+reported with clock context. No DRAM, occupancy, or tensor-efficiency claim is
+derived from these features.
+
+Evidence: `docs/phase1/P1-M1-metrics.md` sections 3 and 8;
+`docs/phase1/P1-M1-validation.md` section 6.
+
+## F1-0024 | 2026-12-07 | VERIFIED
+
+The P1-M1 design deliverables exist in the working tree:
+`docs/phase1/P1-M1-design.md`, `P1-M1-workload-matrix.md`, `P1-M1-metrics.md`,
+and `P1-M1-validation.md`. No operator workload has been implemented or run,
+no formal GPU matrix has been launched, and Phase 2 has not been entered.
+Milestone status is pending independent Codex review and user acceptance.
+
+Evidence: this commit; `reports/phase1/agent_status.md`,
+`reports/phase1/review_checkpoint.md`.
+
+## P1-M1 Planning Hypotheses (unverified)
+
+These are `ASSUMPTION` items until the pilot measures them. They are not
+acceptance criteria, and a negative result is a valid outcome.
+
+| ID | Hypothesis | Consequence if false |
+|---|---|---|
+| H1 | GEMM block time scales with `2*M*N*K` within a clock state | Repetition pilot must be re-run per shape |
+| H2 | Attention prefill has a significant softmax/memory component | Profile is GEMM-dominated; report as such |
+| H3 | Decode attention and decode MLP are KV/weight-read dominated | Tensor/cache interpretation is revised |
+| H4 | MLP composition is exactly two GEMM stages plus one SiLU stage | Implementation identity needs review |
+| H5 | Per-cycle LTS/L1TEX rates separate classes better than raw counts | Absolute counts with clock context |
+| H6 | Tensor metric responds to tensor-core paths | Metric remains exploratory only |
