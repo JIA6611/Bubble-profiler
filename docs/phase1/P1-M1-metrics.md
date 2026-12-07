@@ -41,9 +41,20 @@ Values are retained raw; status below controls interpretation.
 | 9 | `sm__pipe_tensor_cycles_active_realtime.avg.pct_of_peak_sustained_elapsed` | pct | PM, 100 us, device | Tensor-pipe active cycles relative to sustained peak | **Exploratory** | Clearly labeled exploratory context | Tensor Core utilization, Model FLOPs utilization, efficiency claim |
 | 10 | `gpc__cgas_active_realtime.avg` | value | PM, 100 us, device | Observed zero in M0 | **Excluded** | Raw retention only | Any interpretation |
 
-The exact canonical list and SHA256 are recorded in `run_metadata.json`. A run
-whose metric list differs is invalid for M1. Adding a metric is a new metric-set
-version and a new validation, not an edit to this set.
+The exact canonical list and SHA256 are recorded in `run_metadata.json`. Two
+hashes must be checked and reported separately:
+
+- metric-file SHA256:
+  `3a6e2c9c4138a9fbfe504cee34c51b71760b0eb5bb2f33ce762ef36fbdbfa9c8`
+  (`data/phase0/processed/pm_sampling_metric_set_v1.txt`);
+- canonical metric-list SHA256:
+  `c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4`.
+
+Canonicalization: remove comments and blank lines, strip surrounding
+whitespace from each metric name, preserve file order, join names with a single
+`\n`, append one trailing `\n`, encode as UTF-8, then SHA256. A run whose metric
+list differs in either hash is invalid for M1. Adding a metric is a new
+metric-set version and a new validation, not an edit to this set.
 
 ## 3. Derived Features
 
@@ -61,7 +72,7 @@ never computed by pooling all windows of different runs.
 | `tensor_pct_exploratory` | reported metric / 100 | ratio | Exploratory tensor-pipe signal | Not validated as utilization |
 | `kernel_duration_us` | Activity end - start | us | Exact kernel duration | Per kernel; not from PM |
 | `composition_fraction` | kernel duration / sum of kernel durations | ratio | Share of kernel time by stage | Serial single stream; gaps excluded |
-| `phase_gap_fraction` | `(phase_ns - union_kernel_ns)/phase_ns` | ratio | Host/launch gap share | Single stream expected near zero; report if not |
+| `phase_gap_fraction` | `max(0, phase_ns - U)/phase_ns` | ratio | Host/launch gap share | Single stream expected near zero; report if not |
 | `inside_kernel_fraction` | inside-kernel valid windows / valid windows | ratio | PM windows fully containing one kernel | Not a per-kernel attribution; indicates resolution |
 
 Guard rails:
@@ -87,9 +98,9 @@ Activity supplies facts PM cannot:
 | `kernel_duration_us` | Per-record duration; median/p95 per name | Stage timing |
 | `composition_counts` | Count per stage/name | Expected QK/softmax/PV or up/SiLU/down |
 | `composition_fraction` | Duration share per stage | Module composition, not PM attribution |
-| `stream_ids` | Distinct streams used | Must be `{0}` for the baseline |
-| `gap_ns` | Measurement phase minus union of kernel intervals | Launch/CPU gaps |
-| `overlap_ns` | Union minus sum of kernel durations | Must be ~0 for single stream |
+| `stream_ids` | Distinct CUPTI stream IDs used | Exactly one stable ID from an explicitly created non-default stream; record the application handle-to-CUPTI-ID mapping. The ID need not be `0`; the M0 trace uses `13` |
+| `gap_ns` | `max(0, phase_span - U)`, where `U` is the union of kernel intervals | Launch/CPU gaps |
+| `overlap_ns` | `max(0, S - U)`, where `S` is the sum of kernel durations and `U` the union | Must be ~0 for single stream; no negative values |
 | `grid/block/registers/shared` | Per-kernel launch metadata | Implementation record |
 | `dropped_records` | CUPTI drop count | Must be zero |
 | `activity_flush_ns`, `activity_csv_write_ns` | Outside measurement | Overhead |
@@ -117,7 +128,8 @@ From `workload_phases.csv` and `run_summary.json`:
 | `collection_ns`, `cleanup_ns` | Post-measurement phases | Overhead |
 | `pm_init_ns`, `pm_start_ns`, `pm_stop_ns`, `pm_decode_ns`, `pm_csv_write_ns`, `pm_teardown_ns` | PM lifecycle | Overhead attribution |
 | `activity_flush_ns`, `activity_csv_write_ns` | Activity teardown | Overhead attribution |
-| `total_wall_ns` | Process wall | Reproducibility |
+| `total_wall_ns` | Runner-measured wall; stops before final phases/metadata/summary serialization | Reproducibility; not end-to-end process wall |
+| `driver_process_wall_ns` | Driver-measured start-to-exit process wall | End-to-end overhead; M1 addition |
 | `phase_ratio(mode)` | phase(mode)/phase(none) | Activity/PM perturbation |
 | `wall_ratio(mode)` | wall(mode)/wall(none) | Process cost |
 | `collection_ratio(mode)` | collection(mode)/collection(none) | Collector lifecycle cost |
@@ -148,7 +160,16 @@ Gates (detailed in `P1-M1-validation.md`):
 - one config pass, zero overflow, zero dropped Activity records;
 - >=100 valid windows and >=80% valid ratio;
 - phase 10-20 ms (or documented exception);
-- metric-list SHA256 equals the frozen set.
+- both metric-file and canonical metric-list SHA256 equal the frozen values;
+- every required metric has 100% finite coverage among valid samples;
+- `sm_cycles_elapsed.avg > 0` for ratio features; zero-elapsed windows are
+  counted and may not exceed 5% of valid samples.
+
+Required metrics are the five core metrics plus `l1tex__t_sectors.sum` and
+`l1tex__t_sectors_lookup_miss.sum`. `NaN`, `+Inf`, and `-Inf` in any required
+metric invalidate the run; they are never coerced to zero or omitted from the
+denominator. Excluded and exploratory metrics are retained raw, but their
+missing counts are reported separately and do not satisfy a core gate.
 
 No sample is zero-filled, interpolated, or assigned to the nearest kernel.
 

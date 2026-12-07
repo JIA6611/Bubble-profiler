@@ -46,4 +46,9 @@
 2026-12-07 | /home/zyx/projects/Bubble-profiler | write docs/phase1/P1-M1-{design,workload-matrix,metrics,validation}.md | OK: design only; no runner/workload/collector change; no experiment launched
 2026-12-07 | /home/zyx/projects/Bubble-profiler | update findings.md F1-0018..F1-0024 and H1-H6; atomic update agent_status.md, review_checkpoint.md | OK: status pending Codex review and user approval
 2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/update_review_manifest.py | OK: manifest regenerated for design files
-2026-12-07 | /home/zyx/projects/Bubble-profiler | git commit -m "phase1(design): define operator resource characterization"; git push origin phase1/operator-microbench | PENDING at write time; result recorded in follow-up status commit
+2026-12-07 | /home/zyx/projects/Bubble-profiler | git commit -m "phase1(design): define operator resource characterization" | OK: 00036d1, 9 files, design docs plus status/findings/manifest
+2026-12-07 | /home/zyx/projects/Bubble-profiler | git push origin phase1/operator-microbench; git ls-remote --heads origin phase1/operator-microbench | OK: 36ad8b4..00036d1 pushed; remote head verified 00036d1
+2026-12-07 | /home/zyx/projects/Bubble-profiler | read docs/phase1/codex_review/{heartbeat_log,findings,milestone_verdicts,experiment_cross_validation}.md | OK: Heartbeat #1 WATCH, no P0; CR-M1-001..008 open
+2026-12-07 | /home/zyx/projects/Bubble-profiler | sha256sum metric file; python3 canonical list hash and run_metadata check | OK: file 3a6e2c9c... and canonical c1f5af7e... independently verified
+2026-12-07 | /home/zyx/projects/Bubble-profiler | fix P1-M1 design: stream ID, overlap/gap formulas, dual metric hashes, memory-tenant rule, NaN/coverage gate, wall-time naming, Activity decode gate; update checkpoint responses | OK: all CR-M1-001..008 ACCEPTED; no GPU experiment
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/update_review_manifest.py; git add design/status/Codex records; git commit -m "phase1(design): address independent review findings"; git push | OK: correction commit created and pushed; Codex records committed unchanged

@@ -53,6 +53,13 @@ The design milestone is not final until D8. Claude's status is provisional.
   `data/phase1` was modified.
 - No GPU command was executed for M1; no operator matrix exists.
 - No Phase 2, LMTracer, bubble-detector, or kernel-zoo work was started.
+- Design milestone committed at `00036d1` and pushed to
+  `origin/phase1/operator-microbench`; remote head verified by `git ls-remote`.
+- Codex Heartbeat #1 reviewed the preliminary design and opened CR-M1-001
+  through CR-M1-008 (no P0). All eight were addressed in the design text; no
+  experiment was running, so no experiment was paused.
+- The Codex review records under `docs/phase1/codex_review/` are committed
+  unchanged; they are not edited or deleted.
 
 ## 5. Files Created or Modified This Checkpoint
 
@@ -62,6 +69,9 @@ Created:
 - `docs/phase1/P1-M1-workload-matrix.md`
 - `docs/phase1/P1-M1-metrics.md`
 - `docs/phase1/P1-M1-validation.md`
+- `docs/phase1/codex_review/{heartbeat_log,findings,milestone_verdicts,
+  experiment_cross_validation}.md` (created by the independent reviewer,
+  committed unchanged)
 
 Modified:
 
@@ -82,7 +92,11 @@ Modified:
   the frozen metric list.
 - `python3` calculation of analytical FLOPs/footprints for the matrix.
 - Wrote the design documents and status files.
-- Regenerated `review_manifest.json`; commit and push at milestone end.
+- Regenerated `review_manifest.json`; committed and pushed `00036d1`.
+- Read Codex Heartbeat #1 and findings CR-M1-001..008.
+- Verified the metric-file SHA256 and canonical metric-list SHA256 independently.
+- Corrected stream-ID, overlap, metric-identity, interference, missing-value,
+  wall-time, Activity-decode, and control-record text; added no GPU work.
 
 No CUDA program, benchmark, Docker counter run, or experiment was executed.
 
@@ -113,9 +127,24 @@ None. No M1 experiment has started.
 
 ## 10. Codex Issues and Responses
 
-No Codex ISSUE or BLOCKED message was received in this design window. If one
-arrives, it will be recorded here with severity and one of ACCEPTED, REJECTED
-WITH REASON, or DEFERRED, and dependent experiments will pause.
+Heartbeat #1 (2026-12-07T17:15:50+0800) status WATCH, no P0. All findings are
+answered below. No experiment was running; dependent experiments were already
+not started.
+
+| Issue | Sev | Response | Action and evidence |
+|---|---|---|---|
+| CR-M1-001 stream-ID gate | P1 | **ACCEPTED** | Replaced literal stream `0` with one stable CUPTI stream ID plus handle mapping; the ID need not be `0` (M0 uses `13`). Updated metrics, V7, A6, matrix contract. |
+| CR-M1-002 overlap formula | P1 | **ACCEPTED** | Defined `overlap_ns = max(0, S-U)` and `gap_ns = max(0, P-U)`; added synthetic disjoint/touching/overlap/gap tests. |
+| CR-M1-003 metric identity | P1 | **ACCEPTED** | Added both exact hashes and full canonicalization: file `3a6e2c9c...`, canonical `c1f5af7e...`; V12 updated. Independently recomputed both. |
+| CR-M1-004 bandwidth tenant | P1 | **ACCEPTED** | Added per-process `mem >= 5%` and device `utilization.memory` +10 pp rules; conservative rejection of sustained external memory activity. |
+| CR-M1-005 missing core values | P1 | **ACCEPTED** | Added V21: 100% finite coverage of required metrics, no NaN/Inf, zero-elapsed <=5%, per-metric counts; no coercion to zero. |
+| CR-M1-006 total_wall | P2 | **ACCEPTED** | Relabeled as runner-measured, excluding final serialization; added driver `process_wall_ns`; V22. |
+| CR-M1-007 Activity parse gate | P2 | **ACCEPTED** | Added decode/callback error count requirement and zero-error gate to design/V6; implementation will expose it in stats/metadata. |
+| CR-M1-008 stale controls | P2 | **ACCEPTED** | Status, checkpoint, manifest, history, and findings are updated; design is committed and declared final for review. Snapshot predated completion. |
+
+All responses are design corrections; none required a GPU rerun because no M1
+experiment has started. Status remains WATCH/PENDING until the next independent
+heartbeat.
 
 ## 11. Review These First
 
@@ -137,14 +166,16 @@ WITH REASON, or DEFERRED, and dependent experiments will pause.
   confirmation or approval for a separate installation.
 - The workload matrix planning durations are unverified hypotheses.
 - Open questions in `P1-M1-design.md` section 12 remain for Codex/user.
-- The final design commit hash and push verification are recorded in the
-  follow-up status commit and `command_history.log`.
+- The design commit `00036d1` and its push are verified. The review-correction
+  commit is recorded in `git log` and `command_history.log`; it changes design
+  text only.
+- Re-review of the corrected design is pending; no design verdict is claimed.
 
 ## 13. Snapshot Metadata
 
 - Timestamp: 2026-12-07 (Asia/Shanghai)
 - Branch: `phase1/operator-microbench`
 - Base HEAD: `36ad8b4`
-- Working tree: design docs and status updates pending commit
+- Working tree: design `00036d1`; review corrections pending this commit
 - Manifest: `reports/phase1/review_manifest.json`
-- Verdict: **PENDING INDEPENDENT REVIEW** (not PASS)
+- Verdict: **PENDING INDEPENDENT RE-REVIEW** (not PASS)

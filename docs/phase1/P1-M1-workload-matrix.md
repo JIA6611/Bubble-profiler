@@ -13,7 +13,7 @@ recorded before the formal matrix.
 
 | Item | Value |
 |---|---|
-| Streams | 1 |
+| Streams | 1 explicitly created non-default application stream; record its stable CUPTI stream ID (not assumed `0`) |
 | Execution mode | serial |
 | Primary dtype | BF16 input/output, FP32 compute/accumulation |
 | Phase target | 10-20 ms |

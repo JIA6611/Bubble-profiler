@@ -54,7 +54,8 @@ Record, without modifying anything:
 
 ```bash
 nvidia-smi --query-gpu=name,driver_version,compute_cap,clocks.sm,clocks.mem,\
-temperature.gpu,power.draw,utilization.gpu,memory.used --format=csv,noheader
+temperature.gpu,power.draw,utilization.gpu,utilization.memory,memory.used \
+--format=csv,noheader
 nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
 nvidia-smi pmon -c 1
 pgrep -a nvidia-cuda-mps || true
@@ -69,9 +70,14 @@ batch with timestamps.
 
 A monitor process records, at 100-500 ms intervals:
 
-- GPU utilization, SM/memory clocks, temperature, power;
-- per-process SM utilization (`nvidia-smi pmon`), PID, and process name;
+- GPU SM utilization, memory utilization, SM/memory clocks, temperature, power;
+- per-process SM and memory utilization (`nvidia-smi pmon`), PID, and process
+  name;
 - time-aligned host timestamps.
+
+`utilization.memory` is the device memory-throughput utilization percentage.
+It is not a DRAM byte counter and is used only as a pressure/interference
+signal.
 
 The runner's own process is identified by name (`benchmark_runner`) and by the
 run's start time. Any other PID with GPU compute activity is external.
@@ -80,8 +86,10 @@ run's start time. Any other PID with GPU compute activity is external.
 
 A run is `contaminated` and invalid when:
 
-- an external compute PID shows `sm >= 5%` in at least two consecutive monitor
-  samples, or
+- an external compute PID shows `sm >= 5%` or `mem >= 5%` in at least two
+  consecutive monitor samples, or
+- device `utilization.memory` rises by more than 10 percentage points above the
+  pre-run baseline for two consecutive samples, or
 - external memory use changes by more than 1 GiB during the measurement phase,
   or
 - an external process starts or stops during the measurement phase, or
@@ -90,9 +98,14 @@ A run is `contaminated` and invalid when:
 - our own process is not the only compute process and the monitor cannot
   exclude it.
 
-A single isolated sample at or above 5% is flagged `interference_suspect`; the
-run is retained and rerun. The threshold is a design choice, not a hardware
-fact; it is frozen before the formal matrix and reported with the evidence.
+The `mem` and device memory-utilization conditions are required because a
+memory-bound tenant can perturb Memory, MLP-decode, and Attention-decode with
+low SM activity. Because per-process DRAM bytes are not available, the rule is
+deliberately conservative: sustained external `mem` activity rejects the run
+even when SM activity is low. A single isolated sample at or above a threshold
+is flagged `interference_suspect`; the run is retained and rerun. Thresholds are
+design choices, not hardware facts; they are frozen before the formal matrix
+and reported with the evidence.
 
 ### 3.4 Rerun policy
 
@@ -129,13 +142,13 @@ aggregation.
 | V3 | Metadata identity | schema v2, config hash, unique run_id, operator fields, library/API/algorithm, dtype/layout/shape | reject |
 | V4 | Phase duration | measurement 10.0-21.0 ms for PM cells; target 10-20 ms | reject or documented exception |
 | V5 | Repetitions | explicit fixed reps >0; reps identical across modes for the cell | reject |
-| V6 | Activity drops | 0 dropped records | reject |
-| V7 | Streams | measurement kernels on stream 0 only | reject |
+| V6 | Activity integrity | 0 dropped records and 0 callback/decode errors | reject |
+| V7 | Streams | exactly one stable CUPTI stream ID in the measurement from an explicitly created non-default stream; application handle-to-CUPTI-ID mapping recorded; the ID need not be `0` | reject |
 | V8 | Composition | expected stages present; count per repetition stable; no unexpected memcpy/memset in measurement | reject or flag |
 | V9 | Activation (MLP) | custom SiLU kernel present in every block | reject |
 | V10 | Softmax (Attention) | custom softmax kernel present in every block | reject |
 | V11 | PM pass | `config_passes == 1`, `overflow == false`, `pm.status == ok` | reject |
-| V12 | Metric identity | metric-list SHA256 matches frozen set; all core metrics present | reject |
+| V12 | Metric identity | metric-file SHA256 and canonical metric-list SHA256 match the frozen values | reject |
 | V13 | Valid windows | >=100 valid samples and valid/populated >=0.80 | reject |
 | V14 | Boundary/anomaly | exactly one startup anomaly if observed; boundary/outside labeled; none used | reject if mislabeled |
 | V15 | Zero audit | no unexpected all-zero core metric; excluded metrics reported raw only | investigate/reject |
@@ -144,6 +157,8 @@ aggregation.
 | V18 | Interference | no external compute activity per section 3.3 | reject |
 | V19 | Algorithm | GEMM selected `algo_id` equals pinned ID | reject |
 | V20 | Safety | no driver/clock/power/permission change recorded | stop and report |
+| V21 | Metric completeness | 100% finite coverage of required metrics among valid samples; no NaN/Inf; zero-elapsed <=5%; per-metric counts reported | reject |
+| V22 | Wall-time identity | `total_wall_ns` labeled runner-measured (not end-to-end); driver process wall recorded separately | reject profile field if mislabeled |
 
 The composition gates use the recorded kernel multiset, not hardcoded names.
 "Stable" means the same stage names and per-block counts in at least 95% of
@@ -174,6 +189,14 @@ Rules:
 M0 baselines for context: PM wall 1.84-2.10x, Activity wall 1.06-1.07x except
 tiny; tiny Activity phase 1.46x. These are not pass thresholds for new
 operators, but a large deviation requires explanation.
+
+Timeline derivation is unit-tested with synthetic intervals before it is used:
+disjoint kernels, touching kernels, fully overlapping kernels, partially
+overlapping kernels, and a phase with host gaps. For interval union `U`, total
+kernel duration `S`, and phase span `P`, the tests must satisfy
+`overlap_ns = max(0, S - U)` and `gap_ns = max(0, P - U)`, with no negative
+values. The serial baseline is expected to have near-zero overlap, but the
+formula is tested for both serial and concurrent inputs.
 
 ## 6. Statistical Analysis
 
@@ -246,7 +269,7 @@ The checkpoint must declare, before execution:
 | A3 | Correctness tests pass for all operator implementations | Test logs |
 | A4 | Formal matrix complete: >=10 valid runs in every primary cell | Validator summary |
 | A5 | PM validity: one pass, zero overflow, >=100 valid windows, >=80% ratio | Per-run validation |
-| A6 | Activity validity: zero drops, stable composition, stream 0, no measurement memcpy | Per-run validation |
+| A6 | Activity validity: zero drops, zero decode errors, stable composition, one stable CUPTI stream, no measurement memcpy | Per-run validation |
 | A7 | Raw data preserved; unique run IDs; rejected runs retained | Manifest and directory audit |
 | A8 | Profiles schema-valid and Phase 2 consumable | Schema test |
 | A9 | Overhead reported per class and per mode | Summary tables |

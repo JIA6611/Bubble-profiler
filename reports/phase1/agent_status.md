@@ -56,7 +56,10 @@ independent Codex Heartbeat Reviewer and the user.
 - No P1-M1 verdict will be declared without independent review.
 
 ## In Progress
-- Commit and push the P1-M1 design milestone, then wait for review.
+- Wait for the next independent Codex heartbeat and user approval. No
+  experiment is running. Heartbeat #1 opened CR-M1-001..008 (no P0); all eight
+  were addressed in the design text and are recorded in
+  `review_checkpoint.md`.
 
 ## Current Blockers
 None for the design milestone. For future execution:
@@ -67,13 +70,12 @@ None for the design milestone. For future execution:
 - Co-tenant GPU activity requires per-run monitoring and rejection rules.
 
 ## Latest Milestone Commit
-M0.5 at `36ad8b4`; the P1-M1 design commit is created at the end of this
-milestone and recorded in `review_checkpoint.md` and
-`command_history.log`.
+P1-M1 design at `00036d1` (`phase1(design): define operator resource
+characterization`), pushed and verified.
 
 ## Latest Push Status
-`origin/phase1/operator-microbench` = `36ad8b4` before the P1-M1 design push.
-The push is performed and verified at the end of the milestone.
+`origin/phase1/operator-microbench` = `00036d1`; verified with
+`git ls-remote`. A status follow-up commit may follow this file.
 
 ## Next Actions
 1. Independent Codex review of the four design documents.

@@ -70,6 +70,13 @@ Verified from the code:
    double early phase times, so M1 needs a recorded interference check.
 7. There is no analysis stage that validates kernel composition or builds an
    operator profile from raw run data.
+8. `ActivityRecorderStats` has no callback/decode-error count. A truncated
+   Activity trace can still report `status=OK`.
+9. `total_wall_ns` stops before the final phases/metadata/summary serialization,
+   so it is not end-to-end process wall.
+10. The single-stream gate must use one stable CUPTI stream ID, not literal `0`;
+    M0 traces use stream ID `13`. The application handle-to-CUPTI-ID mapping
+    must be recorded.
 
 These gaps are design inputs. No implementation is performed in this milestone.
 
@@ -462,7 +469,9 @@ No DRAM feature exists.
 ### 9.1 Measured facts carried from M0
 
 - PM Sampling is device-level and ~100 us; sample 0 is a startup anomaly.
-- PM lifecycle costs about 19-24 ms and roughly doubles process wall.
+- PM lifecycle costs about 19-24 ms and roughly doubles the runner-measured
+  wall (which excludes final serialization; M0 did not measure full process
+  exit-to-exit wall).
 - Activity adds 1.06-1.07x wall for compute/memory and 1.46x phase for tiny.
 - Most 100 us windows span multiple kernels; `inside_kernel` is rare.
 - l1tex hit rate is workload-dependent; gpc metric stays zero.
