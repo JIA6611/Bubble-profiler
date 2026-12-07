@@ -4,81 +4,91 @@ Snapshot for the Live Independent Review Protocol (AGENTS.md section 11.1).
 
 ## 1. Current Milestone and Task
 
-- Milestone: **P1-M0.1 — Phase 1 Planning and Infrastructure Design**
-- Task: architecture, JSON config schema, unified data schema, metric policy,
-  execution protocol, Phase 1 review infrastructure.
+- Milestone: **P1-M0.2 — Multi-stream Activity Validation**
+- Task: reusable Phase 1 Activity recorder, four-scenario CUDA validation,
+  trace validator, and validation report.
+- M0.1 is committed and pushed at `86602d2`.
 
 ## 2. Last Completed Step
 
-Phase 0 final state verified (`phase0/gb10-feasibility` at `bfd3499`, pushed,
-only untracked handoff artifacts). Branch `phase1/operator-microbench` created
-at `bfd3499` and pushed. Design documents written; implementation not started.
+Implemented `ActivityRecorder`, built the `multistream_validation` executable
+and all Phase 0 targets, ran scenarios A–D, and validated all traces. All four
+scenarios pass with zero dropped records. The M0.2 commit is pending.
 
 ## 3. Files Created or Modified This Checkpoint
 
 Created:
 
-- `docs/phase1/infrastructure_architecture.md`
-- `docs/phase1/benchmark_schema.md`
-- `docs/phase1/metric_policy.md`
-- `docs/phase1/execution_protocol.md`
-- `scripts/phase1/update_review_manifest.py`
-- `reports/phase1/agent_status.md`, `review_checkpoint.md`,
-  `findings.md`, `command_history.log`
+- `src/phase1/infrastructure/instrumentation/activity_recorder.h`
+- `src/phase1/infrastructure/instrumentation/activity_recorder.cu`
+- `src/phase1/infrastructure/instrumentation/CMakeLists.txt`
+- `src/phase1/multistream/multistream_validation.cu`
+- `src/phase1/multistream/CMakeLists.txt`
+- `tests/phase1/validate_multistream.py`
+- `scripts/phase1/run_multistream_validation.sh`
+- `reports/phase1/multistream_activity_validation.md`
+- `data/phase1/multistream/20261207T075858Z/` (A–D traces, summaries,
+  validation report)
 
 Modified:
 
-- `docs/development_roadmap.md` (P1-M0 milestones and exit criteria)
-- `AGENTS.md` (Phase 1 directories, branch, commit prefixes, review path)
+- `CMakeLists.txt` (Phase 1 instrumentation and multistream targets)
+- `.gitignore` (Phase 1 tracked review log exceptions)
+- `reports/phase1/agent_status.md`, `review_checkpoint.md`, `findings.md`,
+  `command_history.log`
 
 ## 4. Commands Run Since the Previous Checkpoint
 
-- `git status`, `git branch`, `git log`, `git remote -v` → Phase 0 clean apart
-  from handoff-only untracked files
-- `git ls-remote --heads origin` → no Phase 1 branch existed
-- `git checkout -b phase1/operator-microbench` → OK
-- `git push -u origin phase1/operator-microbench` → OK (`bfd3499`)
-- `nvidia-smi`, `nvcc --version`, `nsys --version`, `ncu --version` → environment unchanged
-- `sudo -n true` → FAIL (password required)
-- `docker info`, `docker images` → Docker 29.2.1 available; privileged image cached
+- `cmake -S . -B build` → configured Phase 1 targets against CUPTI
+- `cmake --build build --target multistream_validation` → first attempt failed
+  with a member/global callback name collision and a missing include dir;
+  fixed; build passes without warnings
+- `cmake --build build -j 8` → all Phase 0 and Phase 1 targets build
+- `scripts/phase1/run_multistream_validation.sh` → scenarios A–D executed
+- `python3 tests/phase1/validate_multistream.py --root ...` → overall PASS
 
 ## 5. Build and Test Status
 
-- No Phase 1 code exists yet; no build or test has been run for Phase 1.
-- Phase 0 targets are untouched and remain buildable.
-- Design documents only; no experimental claims.
+- Build: PASS (all targets, exit 0)
+- Multi-stream validation: PASS (A, B, C, D)
+- Kernel records: 2, 2, 2, 6; streams: 2 per scenario; dropped: 0 everywhere
+- Scenario B overlap: 13.634 ms (85.7% of shorter kernel)
+- Scenario C event ordering: 2.88 µs gap, no overlap
+- Scenario D per-stream order: stage 1→2→3 holds on both streams
+- Phase 0 collectors remain unmodified and buildable
 
 ## 6. Experiments in Progress
 
-None.
+None. M0.2 experiment is complete and its raw data is saved.
 
 ## 7. Known Blockers
 
 - Non-root hardware counter access remains blocked (`RmProfilingAdminOnly: 1`).
-- Host `sudo -n` is unavailable; counter runs must use the authorized Docker
-  privileged route validated in Phase 0.
-- Nsight Compute remains unusable in this environment; not required for P1-M0.
+- PM Sampling will use the authorized Docker privileged route in M0.4.
+- Nsight Compute remains unusable; not required for P1-M0.
 
 ## 8. Review These First
 
-1. `docs/phase1/infrastructure_architecture.md` — component boundaries and
-   Phase 0 reuse policy.
-2. `docs/phase1/benchmark_schema.md` — config and output schemas.
-3. `docs/phase1/metric_policy.md` — metric set, excluded zero metrics,
-   device-level attribution rules.
-4. `docs/phase1/execution_protocol.md` — warm-up, phase, privilege, and
-   overhead protocol.
+1. `src/phase1/infrastructure/instrumentation/activity_recorder.cu` — CUPTI
+   lifecycle, record decoding, dropped-record accounting.
+2. `src/phase1/multistream/multistream_validation.cu` — scenario semantics and
+   host launch timestamps.
+3. `tests/phase1/validate_multistream.py` — checks and overlap math.
+4. `reports/phase1/multistream_activity_validation.md` — results and
+   host-delay-versus-GPU-idle analysis.
 
 ## 9. Incomplete or Unverified
 
-- No runner, workloads, multi-stream test, or Phase 1 data yet.
-- CMake Phase 1 targets not added.
-- No Phase 1 experiment has been executed.
+- M0.2 commit and push are pending.
+- One run per scenario only; no distribution or repeated-run stability claim.
+- The benchmark harness, synthetic workloads, PM integration, and overhead
+  matrix are not implemented (M0.3–M0.5).
+- PM Sample boundary labeling is still to be implemented.
 
 ## 10. Snapshot Metadata
 
 - Timestamp: 2026-12-07 (Asia/Shanghai)
 - Branch: `phase1/operator-microbench`
-- Base HEAD: `bfd3499` (Phase 0 final); M0.1 commit pending
-- Working tree: design and review files uncommitted
+- Base HEAD: `86602d2` (M0.1); M0.2 commit pending
+- Working tree: M0.2 sources, data, and reports uncommitted
 - Manifest: `reports/phase1/review_manifest.json`

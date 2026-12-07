@@ -1,0 +1,32 @@
+{
+  "schema": "bubblescope.multistream_validation.v1",
+  "run_id": "multistream_C_20261207T075859Z",
+  "scenario": "C",
+  "scenario_name": "event_dependency",
+  "scenario_description": "Stream 2 waits on a CUDA event recorded after stream 1's kernel. Kernel 2 must start at or after kernel 1 ends.",
+  "device": {"name": "NVIDIA GB10", "sm_count": 48, "compute_capability": "12.1"},
+  "phase_id": 0,
+  "grid": [1, 1, 1],
+  "block": [64, 1, 1],
+  "wait_event": true,
+  "wall_ns": 12039101,
+  "launches": [
+    {"kernel": "validate_spin_kernel", "stream_index": 0, "cycles": 15000000, "host_start_ns": 327623512264804, "host_launch_done_ns": 327623513876998},
+    {"kernel": "validate_spin_kernel", "stream_index": 1, "cycles": 15000000, "host_start_ns": 327623513881654, "host_launch_done_ns": 327623513887846}
+  ],
+  "activity": {
+    "csv": "activity_trace.csv",
+    "flush_ns": 676945,
+    "close_ns": 45952,
+    "buffers_completed": 1,
+    "kernel_records": 2,
+    "memcpy_records": 0,
+    "memset_records": 0,
+    "csv_rows": 2,
+    "dropped_records": 0,
+    "kernel_busy_ns": 11932742,
+    "min_start_ns": 1796630339725857842,
+    "max_end_ns": 1796630339737793464,
+    "stream_ids": [13, 14]
+  }
+}

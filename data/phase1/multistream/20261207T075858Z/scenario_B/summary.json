@@ -1,0 +1,32 @@
+{
+  "schema": "bubblescope.multistream_validation.v1",
+  "run_id": "multistream_B_20261207T075859Z",
+  "scenario": "B",
+  "scenario_name": "real_overlap",
+  "scenario_description": "Two long single-block kernels on independent streams. The intervals must overlap by at least half of the shorter kernel.",
+  "device": {"name": "NVIDIA GB10", "sm_count": 48, "compute_capability": "12.1"},
+  "phase_id": 0,
+  "grid": [1, 1, 1],
+  "block": [64, 1, 1],
+  "wait_event": false,
+  "wall_ns": 18297029,
+  "launches": [
+    {"kernel": "validate_spin_kernel", "stream_index": 0, "cycles": 40000000, "host_start_ns": 327623207727026, "host_launch_done_ns": 327623209521780},
+    {"kernel": "validate_spin_kernel", "stream_index": 1, "cycles": 40000000, "host_start_ns": 327623209523524, "host_launch_done_ns": 327623209534596}
+  ],
+  "activity": {
+    "csv": "activity_trace.csv",
+    "flush_ns": 942689,
+    "close_ns": 55520,
+    "buffers_completed": 1,
+    "kernel_records": 2,
+    "memcpy_records": 0,
+    "memset_records": 0,
+    "csv_rows": 2,
+    "dropped_records": 0,
+    "kernel_busy_ns": 31818315,
+    "min_start_ns": 1796630339421329704,
+    "max_end_ns": 1796630339439513806,
+    "stream_ids": [13, 14]
+  }
+}

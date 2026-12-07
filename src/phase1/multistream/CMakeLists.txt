@@ -1,0 +1,3 @@
+add_executable(multistream_validation multistream_validation.cu)
+target_link_libraries(multistream_validation
+  PRIVATE bubblescope_phase1_instrumentation CUDA::cudart CUDA::cuda_driver)

@@ -2,8 +2,8 @@
   "branch": "phase1/operator-microbench",
   "files": {
     ".gitignore": {
-      "sha256": "848edec40d3fce03b146daa4a8b90618e3d97164a60fc12f0dc5053ef4176594",
-      "size_bytes": 865,
+      "sha256": "e7b280eb07feb42e6d7d2c79503151222dfedf73f0cb8240c6e08c330a9899d1",
+      "size_bytes": 999,
       "status": "complete"
     },
     "AGENTS.md": {
@@ -12,13 +12,63 @@
       "status": "complete"
     },
     "CMakeLists.txt": {
-      "sha256": "f011f0712fd32148883483e629a368ac11e99390abf0d081bbcc59682cdd5b27",
-      "size_bytes": 1637,
+      "sha256": "e467b40e46546e373ed70e42f9e0dbae0b19a56929ffab364e5aa55023014b4b",
+      "size_bytes": 1815,
       "status": "complete"
     },
     "README.md": {
       "sha256": "bbc0a9b6150d8e0bff15101fbdb469cbdb64da67a66d587a1f87118db4c567fd",
       "size_bytes": 7328,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/scenario_A/activity_trace.csv": {
+      "sha256": "47d9196428d741c853ad971dcf024d1b445bc87d92f1da752189ea02c19ba010",
+      "size_bytes": 544,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/scenario_A/summary.json": {
+      "sha256": "5a62ba38c7d85a53196ecf3517fd626098a91e6a014400d8a1dabec1efc14616",
+      "size_bytes": 1187,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/scenario_B/activity_trace.csv": {
+      "sha256": "a7baa2e3ab3594f66dcd3675bda31c7cb4ff2e6a9429e319500446b47bf41bcb",
+      "size_bytes": 546,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/scenario_B/summary.json": {
+      "sha256": "32909979103dbb26f85fa3871d2550c7d2454dc82800072f625a6841ace479e5",
+      "size_bytes": 1210,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/scenario_C/activity_trace.csv": {
+      "sha256": "affc0d5c8e1d5d8fef0ab6927742e134f95682c7f999f6b5df1a95d34dc6158a",
+      "size_bytes": 544,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/scenario_C/summary.json": {
+      "sha256": "8890291953da49dd52212ae2a4ad721713ad1ed7d97127fc16ce405190a56093",
+      "size_bytes": 1204,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/scenario_D/activity_trace.csv": {
+      "sha256": "b6176b7ac9dfb5d46f229163551050f6127f0956af16eb3199d91f970b67d3ea",
+      "size_bytes": 1144,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/scenario_D/summary.json": {
+      "sha256": "f7b930c8e3c022a8e1d85327f214fc099345fb2c19c76303c5bda874149942ff",
+      "size_bytes": 1817,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/validation_summary.json": {
+      "sha256": "5841eb03a2540e29fc8c9cf455436e9e0e0ab4e934d35bd03f8277e9e8bee5a0",
+      "size_bytes": 10240,
+      "status": "complete"
+    },
+    "data/phase1/multistream/20261207T075858Z/validation_summary.md": {
+      "sha256": "81d68a21a3a07c4842da413adf6e411c36ae0a8a7d8a4ebd372077ea56ebe752",
+      "size_bytes": 4211,
       "status": "complete"
     },
     "docs/phase1/benchmark_schema.md": {
@@ -42,35 +92,80 @@
       "status": "complete"
     },
     "reports/phase1/agent_status.md": {
-      "sha256": "cad3472250e526d38ad042334dda147c94a679ae80e399a3b04ece2927c5d862",
-      "size_bytes": 2577,
+      "sha256": "4014de398d344e84676bdebdf8911d6f93d45a788f851e6ec2f5d436f9f4e0cb",
+      "size_bytes": 3626,
       "status": "complete"
     },
     "reports/phase1/command_history.log": {
-      "sha256": "19f2425d9c95a2e391adf3c74acd9da5a9641e319b8cf93fb2f29999d4264adb",
-      "size_bytes": 1798,
+      "sha256": "2067cc2a33dbec0e5dd4725a84a49d6ed1f49c51dbf3dac43cef200448089890",
+      "size_bytes": 2668,
       "status": "complete"
     },
     "reports/phase1/findings.md": {
-      "sha256": "1adcb07c1026a9318a7d5ae39647d6643db158df7830c52b5fd8e9d3cfa58a11",
-      "size_bytes": 2325,
+      "sha256": "cbf39d480e215e15f2b05a0f416868b1cbad53396956dddc323688bcf826a58e",
+      "size_bytes": 3733,
+      "status": "complete"
+    },
+    "reports/phase1/logs/multistream_validation.log": {
+      "sha256": "5891db7f00a1637f17fd33e0d276f4c293b7ce572490ade2cd9be38b6143bf76",
+      "size_bytes": 725,
+      "status": "complete"
+    },
+    "reports/phase1/multistream_activity_validation.md": {
+      "sha256": "787aa439fc3ce9443155e38acbc982b1d9cf3947337335906d1fe524db696cd3",
+      "size_bytes": 6929,
       "status": "complete"
     },
     "reports/phase1/review_checkpoint.md": {
-      "sha256": "b16c3b12337f6b71a4ee4b169141ba9af2b0140de94a097a1ce9f364aab731ff",
-      "size_bytes": 3088,
+      "sha256": "d26262afce0478a36f582de7ccd962e9b428982b88796f021f367c4f38d6dc9c",
+      "size_bytes": 3774,
+      "status": "complete"
+    },
+    "scripts/phase1/run_multistream_validation.sh": {
+      "sha256": "a78d196d5ebdb6ec98d334217a21a88519dba95480b1cd0e524b789e65e42e9b",
+      "size_bytes": 1442,
       "status": "complete"
     },
     "scripts/phase1/update_review_manifest.py": {
       "sha256": "cc04ff91b8714f67d51637e9942a58b383be5048c6a2d38f1bed903b838a9c5d",
       "size_bytes": 4689,
       "status": "complete"
+    },
+    "src/phase1/infrastructure/instrumentation/CMakeLists.txt": {
+      "sha256": "68edc1fc6633e3fcf88e10e202fd2266a4531ae76c58d2b94209f28781c8db50",
+      "size_bytes": 312,
+      "status": "complete"
+    },
+    "src/phase1/infrastructure/instrumentation/activity_recorder.cu": {
+      "sha256": "ada29001f3461cc9e9378598f7e401c1d8be3bee6a770d37e25598ccbc040f77",
+      "size_bytes": 11538,
+      "status": "complete"
+    },
+    "src/phase1/infrastructure/instrumentation/activity_recorder.h": {
+      "sha256": "533158ebccdd1d8ed563780f94b0a01f08814b0c1c9819a89f78d9e466f7b683",
+      "size_bytes": 2691,
+      "status": "complete"
+    },
+    "src/phase1/multistream/CMakeLists.txt": {
+      "sha256": "922b5009bdc98840d1283057c624cfbc05c9c6b6da91fbe2222d5b5026ef09a1",
+      "size_bytes": 187,
+      "status": "complete"
+    },
+    "src/phase1/multistream/multistream_validation.cu": {
+      "sha256": "0b2fe5a11422b043d279d8cc69ae7791eafb4e7216978c298ca36c828278ebda",
+      "size_bytes": 15221,
+      "status": "complete"
+    },
+    "tests/phase1/validate_multistream.py": {
+      "sha256": "e651778075719c8c242383ae6834dee666b57783ca0b0bca6d4009760c73b1b7",
+      "size_bytes": 12472,
+      "status": "complete"
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-07T15:56:01+08:00",
-  "head_commit": "bfd349991e9e0c0b0f1fb85225f6d0d5559d340c",
-  "head_subject": "phase0(report): record M7 push status",
+  "generated_at": "2026-12-07T15:59:53+08:00",
+  "head_commit": "86602d28b1271960799b630b4a203ab565d7b53f",
+  "head_subject": "phase1(report): add Phase 1 command history",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

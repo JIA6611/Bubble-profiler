@@ -1,0 +1,18 @@
+# multi-stream Activity validation
+timestamp_utc=2026-12-07T07:58:58Z
+out_root=/home/zyx/projects/Bubble-profiler/data/phase1/multistream/20261207T075858Z
+NVIDIA GB10, 580.178.04
+== scenario A ==
+scenario A: kernels=2 streams=2 dropped=0 wall=5.566 ms
+== scenario B ==
+scenario B: kernels=2 streams=2 dropped=0 wall=18.297 ms
+== scenario C ==
+scenario C: kernels=2 streams=2 dropped=0 wall=12.039 ms
+== scenario D ==
+scenario D: kernels=6 streams=2 dropped=0 wall=8.705 ms
+scenario A: PASS (2 kernels)
+scenario B: PASS (2 kernels)
+scenario C: PASS (2 kernels)
+scenario D: PASS (6 kernels)
+overall: PASS
+validation artifacts: /home/zyx/projects/Bubble-profiler/data/phase1/multistream/20261207T075858Z/validation_summary.json

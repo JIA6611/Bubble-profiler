@@ -1,0 +1,341 @@
+{
+  "schema": "bubblescope.multistream_validation_report.v1",
+  "root": "/home/zyx/projects/Bubble-profiler/data/phase1/multistream/20261207T075858Z",
+  "scenarios": [
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/multistream/20261207T075858Z/scenario_A",
+      "scenario": "A",
+      "scenario_name": "independent_streams",
+      "run_id": "multistream_A_20261207T075858Z",
+      "kernel_records": 2,
+      "stream_ids": [
+        13,
+        14
+      ],
+      "dropped_records": 0,
+      "metrics": {
+        "gpu_span_ns": 5455458,
+        "union_busy_ns": 5455458,
+        "gpu_idle_ns": 0,
+        "host_launch_span_ns": 1628034,
+        "wall_ns": 5565942,
+        "actual_overlap_ns": 910593,
+        "overlap_fraction_of_shorter": 0.28608209041972643,
+        "overlap_observed": true
+      },
+      "checks": [
+        {
+          "name": "kernel_count",
+          "passed": true,
+          "detail": "records=2 expected=2"
+        },
+        {
+          "name": "kernel_names",
+          "passed": true,
+          "detail": "records=['validate_spin_kernel', 'validate_spin_kernel'] expected=['validate_spin_kernel', 'validate_spin_kernel']"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "dropped=0"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=2 records=2"
+        },
+        {
+          "name": "timestamps_monotonic_per_record",
+          "passed": true,
+          "detail": "end_ns >= start_ns for every record"
+        },
+        {
+          "name": "duration_matches_timestamps",
+          "passed": true,
+          "detail": "duration_ns equals end_ns - start_ns and is positive"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "grid=(1, 1, 1) block=(64, 1, 1)"
+        },
+        {
+          "name": "phase_id_attribution",
+          "passed": true,
+          "detail": "all phase_id=0"
+        },
+        {
+          "name": "stream_ids_reported",
+          "passed": true,
+          "detail": "csv_streams=2 summary_streams=2"
+        },
+        {
+          "name": "distinct_streams",
+          "passed": true,
+          "detail": "streams=2 expected=2"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/multistream/20261207T075858Z/scenario_B",
+      "scenario": "B",
+      "scenario_name": "real_overlap",
+      "run_id": "multistream_B_20261207T075859Z",
+      "kernel_records": 2,
+      "stream_ids": [
+        13,
+        14
+      ],
+      "dropped_records": 0,
+      "metrics": {
+        "gpu_span_ns": 18184102,
+        "union_busy_ns": 18184102,
+        "gpu_idle_ns": 0,
+        "host_launch_span_ns": 1796498,
+        "wall_ns": 18297029,
+        "actual_overlap_ns": 13634213,
+        "overlap_fraction_of_shorter": 0.8570178507605365
+      },
+      "checks": [
+        {
+          "name": "kernel_count",
+          "passed": true,
+          "detail": "records=2 expected=2"
+        },
+        {
+          "name": "kernel_names",
+          "passed": true,
+          "detail": "records=['validate_spin_kernel', 'validate_spin_kernel'] expected=['validate_spin_kernel', 'validate_spin_kernel']"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "dropped=0"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=2 records=2"
+        },
+        {
+          "name": "timestamps_monotonic_per_record",
+          "passed": true,
+          "detail": "end_ns >= start_ns for every record"
+        },
+        {
+          "name": "duration_matches_timestamps",
+          "passed": true,
+          "detail": "duration_ns equals end_ns - start_ns and is positive"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "grid=(1, 1, 1) block=(64, 1, 1)"
+        },
+        {
+          "name": "phase_id_attribution",
+          "passed": true,
+          "detail": "all phase_id=0"
+        },
+        {
+          "name": "stream_ids_reported",
+          "passed": true,
+          "detail": "csv_streams=2 summary_streams=2"
+        },
+        {
+          "name": "distinct_streams",
+          "passed": true,
+          "detail": "streams=2 expected=2"
+        },
+        {
+          "name": "real_overlap_at_least_half",
+          "passed": true,
+          "detail": "overlap=13634213 shorter=15908902 fraction=0.857"
+        },
+        {
+          "name": "busy_fraction_of_span",
+          "passed": true,
+          "detail": "busy=18184102 span=18184102 fraction=1.000"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/multistream/20261207T075858Z/scenario_C",
+      "scenario": "C",
+      "scenario_name": "event_dependency",
+      "run_id": "multistream_C_20261207T075859Z",
+      "kernel_records": 2,
+      "stream_ids": [
+        13,
+        14
+      ],
+      "dropped_records": 0,
+      "metrics": {
+        "gpu_span_ns": 11935622,
+        "union_busy_ns": 11932742,
+        "gpu_idle_ns": 2880,
+        "host_launch_span_ns": 1616850,
+        "wall_ns": 12039101,
+        "inter_kernel_gap_ns": 2880
+      },
+      "checks": [
+        {
+          "name": "kernel_count",
+          "passed": true,
+          "detail": "records=2 expected=2"
+        },
+        {
+          "name": "kernel_names",
+          "passed": true,
+          "detail": "records=['validate_spin_kernel', 'validate_spin_kernel'] expected=['validate_spin_kernel', 'validate_spin_kernel']"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "dropped=0"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=2 records=2"
+        },
+        {
+          "name": "timestamps_monotonic_per_record",
+          "passed": true,
+          "detail": "end_ns >= start_ns for every record"
+        },
+        {
+          "name": "duration_matches_timestamps",
+          "passed": true,
+          "detail": "duration_ns equals end_ns - start_ns and is positive"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "grid=(1, 1, 1) block=(64, 1, 1)"
+        },
+        {
+          "name": "phase_id_attribution",
+          "passed": true,
+          "detail": "all phase_id=0"
+        },
+        {
+          "name": "stream_ids_reported",
+          "passed": true,
+          "detail": "csv_streams=2 summary_streams=2"
+        },
+        {
+          "name": "distinct_streams",
+          "passed": true,
+          "detail": "streams=2 expected=2"
+        },
+        {
+          "name": "event_dependency_no_overlap",
+          "passed": true,
+          "detail": "kernel intervals do not overlap"
+        },
+        {
+          "name": "event_dependency_ordering",
+          "passed": true,
+          "detail": "kernel2.start - kernel1.end = 2880 ns"
+        },
+        {
+          "name": "event_dependency_serialized",
+          "passed": true,
+          "detail": "sum_durations=11932742 gpu_span=11935622"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "/home/zyx/projects/Bubble-profiler/data/phase1/multistream/20261207T075858Z/scenario_D",
+      "scenario": "D",
+      "scenario_name": "multiple_kernels_per_stream",
+      "run_id": "multistream_D_20261207T075859Z",
+      "kernel_records": 6,
+      "stream_ids": [
+        13,
+        14
+      ],
+      "dropped_records": 0,
+      "metrics": {
+        "gpu_span_ns": 8597866,
+        "union_busy_ns": 8583210,
+        "gpu_idle_ns": 14656,
+        "host_launch_span_ns": 1547921,
+        "wall_ns": 8705385
+      },
+      "checks": [
+        {
+          "name": "kernel_count",
+          "passed": true,
+          "detail": "records=6 expected=6"
+        },
+        {
+          "name": "kernel_names",
+          "passed": true,
+          "detail": "records=['validate_stage1_kernel', 'validate_stage1_kernel', 'validate_stage2_kernel', 'validate_stage2_kernel', 'validate_stage3_kernel', 'validate_stage3_kernel'] expected=['validate_stage1_kernel', 'validate_stage1_kernel', 'validate_stage2_kernel', 'validate_stage2_kernel', 'validate_stage3_kernel', 'validate_stage3_kernel']"
+        },
+        {
+          "name": "dropped_records_zero",
+          "passed": true,
+          "detail": "dropped=0"
+        },
+        {
+          "name": "correlation_ids_unique",
+          "passed": true,
+          "detail": "unique=6 records=6"
+        },
+        {
+          "name": "timestamps_monotonic_per_record",
+          "passed": true,
+          "detail": "end_ns >= start_ns for every record"
+        },
+        {
+          "name": "duration_matches_timestamps",
+          "passed": true,
+          "detail": "duration_ns equals end_ns - start_ns and is positive"
+        },
+        {
+          "name": "grid_block_match",
+          "passed": true,
+          "detail": "grid=(1, 1, 1) block=(64, 1, 1)"
+        },
+        {
+          "name": "phase_id_attribution",
+          "passed": true,
+          "detail": "all phase_id=0"
+        },
+        {
+          "name": "stream_ids_reported",
+          "passed": true,
+          "detail": "csv_streams=2 summary_streams=2"
+        },
+        {
+          "name": "distinct_streams",
+          "passed": true,
+          "detail": "streams=2 expected=2"
+        },
+        {
+          "name": "per_stream_stage_order",
+          "passed": true,
+          "detail": "stream=13 names=['validate_stage1_kernel', 'validate_stage2_kernel', 'validate_stage3_kernel']; stream=14 names=['validate_stage1_kernel', 'validate_stage2_kernel', 'validate_stage3_kernel']"
+        },
+        {
+          "name": "per_stream_sequential",
+          "passed": true,
+          "detail": "each stream's next kernel starts at/after the previous end"
+        },
+        {
+          "name": "three_kernels_per_stream",
+          "passed": true,
+          "detail": "counts=[3, 3]"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

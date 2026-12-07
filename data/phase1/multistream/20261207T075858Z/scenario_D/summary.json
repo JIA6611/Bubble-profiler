@@ -1,0 +1,36 @@
+{
+  "schema": "bubblescope.multistream_validation.v1",
+  "run_id": "multistream_D_20261207T075859Z",
+  "scenario": "D",
+  "scenario_name": "multiple_kernels_per_stream",
+  "scenario_description": "Three sequential kernels per stream on two streams. Per-stream order and non-overlap must hold.",
+  "device": {"name": "NVIDIA GB10", "sm_count": 48, "compute_capability": "12.1"},
+  "phase_id": 0,
+  "grid": [1, 1, 1],
+  "block": [64, 1, 1],
+  "wait_event": false,
+  "wall_ns": 8705385,
+  "launches": [
+    {"kernel": "validate_stage1_kernel", "stream_index": 0, "cycles": 6000000, "host_start_ns": 327623813110034, "host_launch_done_ns": 327623814623539},
+    {"kernel": "validate_stage1_kernel", "stream_index": 1, "cycles": 6000000, "host_start_ns": 327623814624659, "host_launch_done_ns": 327623814631811},
+    {"kernel": "validate_stage2_kernel", "stream_index": 0, "cycles": 6000000, "host_start_ns": 327623814632051, "host_launch_done_ns": 327623814646963},
+    {"kernel": "validate_stage2_kernel", "stream_index": 1, "cycles": 6000000, "host_start_ns": 327623814647203, "host_launch_done_ns": 327623814649891},
+    {"kernel": "validate_stage3_kernel", "stream_index": 0, "cycles": 6000000, "host_start_ns": 327623814649987, "host_launch_done_ns": 327623814657731},
+    {"kernel": "validate_stage3_kernel", "stream_index": 1, "cycles": 6000000, "host_start_ns": 327623814657955, "host_launch_done_ns": 327623814662435}
+  ],
+  "activity": {
+    "csv": "activity_trace.csv",
+    "flush_ns": 839505,
+    "close_ns": 48624,
+    "buffers_completed": 1,
+    "kernel_records": 6,
+    "memcpy_records": 0,
+    "memset_records": 0,
+    "csv_rows": 6,
+    "dropped_records": 0,
+    "kernel_busy_ns": 14323152,
+    "min_start_ns": 1796630340026707296,
+    "max_end_ns": 1796630340035305162,
+    "stream_ids": [13, 14]
+  }
+}

@@ -56,6 +56,10 @@ logs/
 !reports/phase0/command_history.log
 !reports/phase0/logs/
 !reports/phase0/logs/**
+# Phase 1 review evidence is intentionally tracked.
+!reports/phase1/command_history.log
+!reports/phase1/logs/
+!reports/phase1/logs/**
 
 # Temporary files
 *.tmp

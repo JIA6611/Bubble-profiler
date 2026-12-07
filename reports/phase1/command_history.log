@@ -14,3 +14,8 @@
 2026-12-07 | /home/zyx/projects/Bubble-profiler | write docs/phase1/{infrastructure_architecture,benchmark_schema,metric_policy,execution_protocol}.md | OK
 2026-12-07 | /home/zyx/projects/Bubble-profiler | update docs/development_roadmap.md and AGENTS.md for Phase 1 | OK
 2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/update_review_manifest.py | OK: Phase 1 review manifest generated
+2026-12-07 | /home/zyx/projects/Bubble-profiler | cmake -S . -B build | OK: Phase 1 targets configured; CUPTI headers/libs found
+2026-12-07 | /home/zyx/projects/Bubble-profiler | cmake --build build --target multistream_validation -j 8 | FAIL then OK: member/global callback name collision and missing include dir fixed; build passes
+2026-12-07 | /home/zyx/projects/Bubble-profiler | cmake --build build -j 8 | OK: all Phase 0 and Phase 1 targets build, exit 0
+2026-12-07 | /home/zyx/projects/Bubble-profiler | scripts/phase1/run_multistream_validation.sh | OK: scenarios A-D executed; dropped=0; data/phase1/multistream/20261207T075858Z
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 tests/phase1/validate_multistream.py --root data/phase1/multistream/20261207T075858Z | OK: A/B/C/D PASS; B overlap 13.634 ms (85.7%); C gap 2.88 us; D per-stream order holds

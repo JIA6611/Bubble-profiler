@@ -54,3 +54,31 @@ Carried Phase 0 constraints remain in force for Phase 1:
 
 Evidence: `reports/phase0/final_feasibility_report.md`,
 `docs/phase1/metric_policy.md`.
+
+## F1-0006 | 2026-12-07 | VERIFIED
+
+M0.2 multi-stream Activity validation passes in all four scenarios in
+`data/phase1/multistream/20261207T075858Z/`: two independent streams (A),
+real overlap of 13.634 ms or 85.7% of the shorter kernel (B), event-ordered
+non-overlap with a 2.88 µs gap (C), and stage 1→2→3 ordering per stream (D).
+Kernel names, timestamps, durations, stream IDs, correlation IDs, grid/block,
+phase attribution, and zero dropped records all validate.
+
+Evidence: `data/phase1/multistream/20261207T075858Z/validation_summary.json`,
+`reports/phase1/multistream_activity_validation.md`.
+
+## F1-0007 | 2026-12-07 | VERIFIED
+
+The first kernel launch after enabling Activity costs 1.51–1.79 ms of host
+time, while subsequent launches cost 2.7–14.9 µs. Forced Activity flush costs
+0.61–0.94 ms and CSV close about 0.05 ms. GPU idle in the same runs is 0 ns
+(A, B), 2.88 µs (C), and 14.66 µs (D), so the reduced overlap in A is a host
+launch-path effect, not GPU serialization.
+
+Implication: the harness must enable instrumentation before a labelled
+post-enable warm-up phase (excluded by `phase_id`), keep the measured enqueue
+loop free of first-activation cost, and report teardown separately from
+kernel phase duration and workload wall time.
+
+Evidence: per-launch host timestamps in each scenario's `summary.json`;
+`reports/phase1/multistream_activity_validation.md` section 4.3.
