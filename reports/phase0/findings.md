@@ -274,3 +274,92 @@ Each entry records what was run and what it proves.
   counter-signature or stall-attribution work until a user-approved counter access
   route exists. Use the frozen 10-metric single-pass set for the first PM run and a
   separate warp-metric run.
+
+## 2026-12-07 — Privileged Completion (M7)
+
+### F-0030 Authorized privileged route
+- **VERIFIED:** the project owner authorized rooted execution. Collectors run as
+  root in `docker run --rm --privileged --gpus all` with the host root mounted
+  read-only; outputs are chowned back to the invoking user.
+- **VERIFIED:** no host driver, CUDA, Nsight, clock, power-limit, or
+  `RmProfilingAdminOnly` change was made. Non-root counter access remains denied.
+- Evidence: `reports/phase0/pm_sampling_validation.md` §0;
+  `scripts/phase0/run_privileged_overhead_experiment.sh`.
+
+### F-0031 PM Sampling success under privilege
+- **VERIFIED:** PM Sampling runs end to end: 450 samples in the probe
+  (450 CSV rows, `trigger=GPU_TIME_INTERVAL`, 100 µs interval, 0 overflow) and
+  704–737 samples/run across 10 PM-only matrix runs.
+- **VERIFIED:** the dual collector runs Activity and PM in one process:
+  20 Activity kernels and 715–736 PM samples per run, 0 dropped Activity records,
+  0 PM overflow, across 10 runs.
+- Evidence: `data/phase0/processed/privileged_m7/{pm_probe,dual_probe}/`,
+  `data/phase0/processed/overhead_m7/{pm,both}/run_1..10/`,
+  `reports/phase0/logs/m7_privileged_{pm,dual}_probe.log`.
+
+### F-0032 PM↔Activity fusion
+- **VERIFIED:** PM samples use the same `CLOCK_REALTIME` ns timeline as Activity;
+  sample cadence median 100,008 ns, run-level p95 100,041 ns. 7,241 valid samples
+  over 10 dual runs; one startup anomaly per run excluded but retained raw.
+- **VERIFIED:** 50.8% of sample midpoints fall inside a kernel interval, matching
+  the workload duty cycle; and the signal separates phases:
+  `sm__cycles_active.avg` mean 224,896 (compute), 241,086 (memory), 450 (gap);
+  `lts__t_sectors.sum` 763,717 (memory) vs 4,405 (compute);
+  `lts__average_t_sector_hit_rate_realtime.pct` 0.0 (memory) vs 72.4 (compute).
+- **LIMITATION:** PM Sampling is device-level; the fused CSV does not attribute
+  samples to single kernels. `l1tex__t_sector_hit_rate.pct` and
+  `gpc__cgas_active_realtime.avg` are zero in all 7,241 samples and are excluded
+  from semantic claims.
+- Evidence: `data/phase0/processed/alignment_m7/`,
+  `reports/phase0/timestamp_alignment.md` §0.
+
+### F-0033 Four-configuration overhead matrix
+- **VERIFIED:** 10 runs per configuration, 5 workload repetitions per run.
+  Wall time: none 71.205 ms, Activity 72.238 ms (+1.45%), PM 73.317 ms (+2.97%),
+  Activity+PM 83.695 ms (+17.54%). Phase deltas are ≤1.48% each.
+- **VERIFIED:** wall windows include PM stop / PM CSV materialization / forced
+  Activity flush, so deltas are upper bounds. The both-configuration cost is
+  non-additive, indicating teardown-path work.
+- **LIMITATION:** not a general overhead rate; the workload is dominated by a 5 ms
+  sleep and the run is short.
+- Evidence: `data/phase0/processed/overhead_m7/overhead_summary.json`,
+  `reports/phase0/overhead_evaluation.md`.
+
+### F-0034 PC Sampling success and the zero-sample bug
+- **VERIFIED:** PC Sampling runs under privilege: the in-repo probe collected
+  23,777 samples over 8 PCs (36 stall reasons, 0 dropped); the dedicated collector
+  collected 219, 220, and 1,324 samples over 26–27 PCs in three runs.
+- **VERIFIED root cause of the earlier zero-sample results:** the configured
+  sampling buffer must be a distinct `CUpti_PCSamplingData` object from the one
+  passed to `cuptiPCSamplingGetData`. Sharing one object configures and starts
+  successfully but yields zero samples on GB10. Both in-repo implementations were
+  corrected to use distinct objects, matching the upstream sample.
+- **LIMITATION:** the official sample's 36-stall-reason enumeration and short
+  controlled kernel do not establish attribution quality under heavy concurrency.
+- Evidence: `data/phase0/processed/privileged_m7/deep_profiling/pc_sampling_probe.json`,
+  `data/phase0/processed/privileged_m7/pc_collector/run_1..3.json`,
+  `reports/phase0/logs/m7_pc_probe_fixed.log`, `m7_pc_collector.log`.
+
+### F-0035 Range Profiling success under privilege
+- **VERIFIED:** the in-repo probe's counter-availability fill succeeds (9,184
+  bytes). The installed CUDA 13.0 `range_profiling` sample collects 3 ranges at
+  1 pass with `sm__ctas_launched.sum` = 196 and passes result verification.
+- **VERIFIED:** Nsight Compute still fails in this environment: host non-root
+  gives `ERR_NVGPUCTRPERM`; the privileged container gives "Failed to initialize
+  the performance metric collection layer". CUPTI counter feasibility does not
+  depend on Nsight Compute.
+- Evidence: `data/phase0/processed/privileged_m7/deep_profiling/range_profiling_probe.json`,
+  `reports/phase0/logs/m7_range_probe_root.log`, `m7_range_sample.log`,
+  `m7_ncu_root.log`.
+
+### F-0036 Final Phase 0 verdict after privileged completion
+- **VERIFIED:** all Phase 0 milestones M0–M6 are complete with real code, logs,
+  and data; PM, dual, fusion, four-configuration overhead, PC Sampling, and Range
+  Profiling were exercised on GB10 under the authorized privileged route.
+- **VERDICT: PASS**, with the explicit precondition that counter collection uses
+  the privileged route. Non-root counter access remains blocked by
+  `RmProfilingAdminOnly: 1`; no host policy was changed.
+- **LIMITATION:** PM remains device-level; two metrics are always zero; Nsight
+  Compute counters are unusable here; Range was surveyed with one single-pass
+  metric; no bubble root-cause claim is made.
+- Evidence: `reports/phase0/final_feasibility_report.md`.

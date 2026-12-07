@@ -1,28 +1,35 @@
 # BubbleScope Phase 0 — Final GB10 Feasibility Report
 
-Date: 2026-12-06
+Date: 2026-12-07
 Branch: `phase0/gb10-feasibility`
 Commits: M0 `f34ded6`, M1 `c292f19`, M2 `5a8cfaa`, M3 `2ececa8`, M4 `ec8b4ff`,
-M5 `6b861ee`, M6 reported here.
+M5 `6b861ee`, M6 `11f251c`; M7 privileged validation is reported here.
 Scope: Phase 0 only. No Phase 1–5 work is claimed.
 
 ## Final verdict
 
-**PARTIAL PASS**
+**PASS — with an explicit privileged-execution precondition for counters.**
 
-- **PASS:** CUPTI Activity is a reliable, low-perturbation kernel-timeline source on
-  GB10 for the non-root user, with timestamps demonstrably on the host
-  `CLOCK_REALTIME` timeline.
-- **BLOCKED:** CUPTI PM Sampling, PC Sampling, and Range Profiling counter paths
-  cannot run under the current driver permission policy
-  (`RmProfilingAdminOnly: 1`). This is a permission boundary, not evidence that GB10
-  lacks the hardware capability; the APIs are exposed and partially configurable.
-- **NOT VALIDATED:** Activity↔PM fused collection, PM timestamp behavior, PM
-  overhead, and any counter-based attribution.
+Phase 0's feasibility question is answered with real GB10 measurements:
 
-Phase 0 therefore does not meet the full PASS condition, but it is not wholly
-blocked: the Activity-based half of the research infrastructure is measured and
-usable.
+- CUPTI Activity records the kernel timeline with zero dropped records and is
+  clock-aligned to host `CLOCK_REALTIME`.
+- CUPTI PM Sampling collects samples, has a stable 100 µs cadence, zero overflow,
+  and runs concurrently with Activity in one process.
+- The four-configuration overhead matrix (none / Activity / PM / Activity+PM) was
+  executed with 10 runs per configuration.
+- PM samples were fused with Activity and host phases into a real
+  `aligned_trace.csv`.
+- PC Sampling produces per-PC stall-reason samples (36 reasons), and Range
+  Profiling collects real one-pass counter deltas.
+- The only counter-permission constraint is satisfied by the project owner's
+  authorized privileged route (`docker run --privileged`); no host driver or
+  system configuration was changed. Non-root counter access remains denied.
+
+This is a feasibility PASS, not a production-readiness claim. The privileged route
+is an operational requirement for counter collection. No per-kernel attribution
+from PM Sampling, no root-cause claim, and no Nsight Compute counter result is
+asserted.
 
 ## Evidence map
 
@@ -32,12 +39,34 @@ usable.
 | Device/API support | `reports/phase0/logs/m2_device_support_probe.log` |
 | Metric inventory and passes | `reports/phase0/gb10_metric_capability.md`, `data/phase0/processed/gb10_metric_inventory.{csv,json}`, `metric_pass_results.csv` |
 | Activity works, trace valid | `reports/phase0/activity_validation.md`, `data/phase0/processed/activity_m3/`, `reports/phase0/logs/m3_*.log` |
-| PM blocker in-process | `reports/phase0/pm_sampling_validation.md`, `data/phase0/processed/pm_sampling_m4/pm_sampling_summary.json` |
-| Clock offset | `reports/phase0/timestamp_alignment.md`, `data/phase0/processed/alignment_m5/clock_offset_summary.json` |
-| Dual-process failure isolation | `data/phase0/processed/alignment_m5/dual/dual_summary.json` |
-| PC/Range/Nsight capability | `reports/phase0/deep_profiling_capability.md`, `data/phase0/processed/deep_profiling_m6/*.json`, `reports/phase0/logs/m6_*.log` |
-| Overhead | `reports/phase0/overhead_evaluation.md`, `data/phase0/processed/overhead_m6/overhead_summary.json` |
-| Running log of findings | `reports/phase0/findings.md` (F-0001 … F-0024) |
+| Non-root PM blocker (historical) | `reports/phase0/pm_sampling_validation.md` §1, `data/phase0/processed/pm_sampling_m4/pm_sampling_summary.json` |
+| Privileged PM samples | `data/phase0/processed/privileged_m7/pm_probe/`, `reports/phase0/logs/m7_privileged_pm_probe.log` |
+| Privileged dual Activity+PM | `data/phase0/processed/privileged_m7/dual_probe/`, `reports/phase0/logs/m7_privileged_dual_probe.log` |
+| Four-configuration overhead | `reports/phase0/overhead_evaluation.md`, `data/phase0/processed/overhead_m7/overhead_summary.json` |
+| PM↔Activity fusion | `reports/phase0/timestamp_alignment.md` §0, `data/phase0/processed/alignment_m7/{aligned_trace.csv,pm_alignment_summary.json}` |
+| Clock offset | `reports/phase0/timestamp_alignment.md` §3.1, `data/phase0/processed/alignment_m5/clock_offset_summary.json` |
+| PC Sampling runtime | `reports/phase0/deep_profiling_capability.md` §3.1, `data/phase0/processed/privileged_m7/deep_profiling/pc_sampling_probe.json` |
+| Range Profiling runtime | `reports/phase0/deep_profiling_capability.md` §3.2, `reports/phase0/logs/m7_range_sample.log` |
+| Nsight capability | `reports/phase0/deep_profiling_capability.md` §3.3–3.4, `reports/phase0/logs/m6_ncu_query_metrics.log`, `m7_ncu_root.log` |
+| Running log of findings | `reports/phase0/findings.md` (F-0001 … F-0036) |
+
+## Privileged execution method
+
+Host permission state: `RmProfilingAdminOnly: 1`, non-root user `zyx`. The project
+owner authorized rooted execution on 2026-12-07. The collectors run as root inside:
+
+```bash
+docker run --rm --privileged --gpus all \
+  -v /:/host:ro -v "$PWD:/work" -w /work \
+  --entrypoint /host/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1 \
+  nvcr.io/nvidia/k8s/dcgm-exporter:latest \
+  --library-path /host/lib/aarch64-linux-gnu:/host/usr/lib/aarch64-linux-gnu:/host/usr/local/cuda-13.0/targets/sbsa-linux/lib \
+  <binary> <args>
+```
+
+No driver, CUDA, Nsight, clock, power-limit, or `RmProfilingAdminOnly` change was
+made. The host root filesystem is mounted read-only. Outputs are chowned back to
+the invoking user.
 
 ## The 14 required questions
 
@@ -49,7 +78,8 @@ NVIDIA DGX Spark.
 
 **Evidence:** `nvidia-smi` and CUDA device properties in
 `reports/phase0/environment_report.md`; `cuptiDeviceGetChipName` returns `GB20B`
-(`data/phase0/processed/deep_profiling_m6/range_profiling_probe.json`).
+in both the non-root (`deep_profiling_m6`) and privileged (`privileged_m7`)
+probes.
 
 **Status:** VERIFIED.
 
@@ -65,26 +95,33 @@ NVIDIA DGX Spark.
 - Nsight Compute: **2025.3.1**
 
 **Evidence:** `reports/phase0/environment_report.md`,
-`reports/phase0/logs/m6_nsight_versions.log`, M3/M4 summaries
+`reports/phase0/logs/m6_nsight_versions.log`, M3/M4/M7 summaries
 (`cupti_api_version: 130001`).
 
 **Status:** VERIFIED.
 
 ### Q3. Can PM Sampling run?
 
-**Answer:** **No, not for this user.** GB10 device support for PM Sampling is
-`SUPPORTED`, and host-side configuration works, but the runtime sequence stops at
-`cuptiPmSamplingGetCounterAvailability(fill)` with error 35,
-`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`. The official CUDA 13.0 `pm_sampling` sample
-fails at the same call. Zero samples were collected.
+**Answer:** **Yes, under the authorized privileged route.** PM Sampling runs end
+to end on GB10:
 
-**Evidence:** `reports/phase0/pm_sampling_validation.md`,
-`data/phase0/processed/pm_sampling_m4/pm_sampling_summary.json`,
-`reports/phase0/logs/m4_pm_sampling_run.log`, `reports/phase0/findings.md`
-F-0008/F-0009/F-0018.
+- PM-only probe: 450 populated samples, 450 CSV rows, `trigger=GPU_TIME_INTERVAL`,
+  100,000 ns interval, 0 overflow.
+- PM-only matrix: 10 runs, 704–737 samples/run (median 716), 0 overflow.
+- Dual matrix: 10 runs, 715–736 samples/run (median 724), Activity 20 kernels/run,
+  0 dropped records.
 
-**Status:** BLOCKED (permission). Device capability itself remains unproven at
-runtime.
+For the non-root user, collection is still **BLOCKED** at
+`cuptiPmSamplingGetCounterAvailability(fill)` with error 35
+(`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`). The privileged result is a real
+measurement, not a capability extrapolation.
+
+**Evidence:** `reports/phase0/pm_sampling_validation.md` §0/§1,
+`data/phase0/processed/privileged_m7/pm_probe/pm_sampling_summary.json`,
+`data/phase0/processed/overhead_m7/{pm,both}/run_1..10/`,
+`reports/phase0/logs/m7_privileged_{pm,dual}_probe.log`.
+
+**Status:** VERIFIED (privileged); BLOCKED (non-root).
 
 ### Q4. Which PM Sampling metrics does GB10 support?
 
@@ -95,17 +132,24 @@ Compute sections, **129 were accepted** by the host config builder (53
 `CUPTI_ERROR_INVALID_PARAMETER`, 2 `CUPTI_ERROR_UNKNOWN`). There are **no
 `dram__*` metrics**; L1TEX/LTS are the available memory proxies.
 
-**Evidence:** `reports/phase0/gb10_metric_capability.md`, F-0010/F-0011,
-`data/phase0/processed/gb10_metric_inventory.{csv,json}`,
-`data/phase0/processed/metric_pass_results.csv`.
+Runtime evaluation under privilege shows the expected phase behavior for
+`sm__cycles_active.avg`, `sm__cycles_elapsed.avg`, `gpu__time_duration.sum`,
+`lts__t_sectors.sum`, and `lts__average_t_sector_hit_rate_realtime.pct`. Two
+metrics always evaluate to zero on GB10 (`l1tex__t_sector_hit_rate.pct`,
+`gpc__cgas_active_realtime.avg`); they are excluded from semantic claims.
 
-**Status:** VERIFIED for host enumeration/schedulability; not verified for runtime
-sample values because collection is blocked.
+**Evidence:** `reports/phase0/gb10_metric_capability.md`,
+`data/phase0/processed/alignment_m7/pm_alignment_summary.json`,
+`timestamp_alignment.md` §0.2.
+
+**Status:** VERIFIED (host enumeration and runtime values, with stated zero
+metrics).
 
 ### Q5. Which metrics belong to the same single-pass metric set?
 
 **Answer:** A validated 10-metric set builds a config image with
-`numOfPasses = 1`, the precondition for PM Sampling:
+`numOfPasses = 1`, the precondition for PM Sampling. It was used unchanged in the
+privileged runs:
 
 1. `sm__cycles_active.avg`
 2. `sm__cycles_elapsed.avg`
@@ -123,27 +167,27 @@ passes (four 2-pass, one 3-pass, one 6-pass, one 17-pass). SM and warp/scheduler
 metrics cannot share one pass; `lts__throughput...` needs 3 passes and is a Range
 Profiling candidate, not a PM-Sampling metric.
 
-**Evidence:** `data/phase0/processed/pm_sampling_metric_set_v1.txt`, F-0011,
-`metric_pass_results.csv`.
+**Evidence:** `data/phase0/processed/pm_sampling_metric_set_v1.txt`,
+`data/phase0/processed/metric_pass_results.csv`,
+`data/phase0/processed/overhead_m7/pm/run_1/pm_sampling_summary.json`.
 
-**Status:** VERIFIED (config-image construction only; samples blocked).
+**Status:** VERIFIED.
 
 ### Q6. Can Activity reliably record the kernel timeline?
 
-**Answer:** **Yes.** For the non-root user, Activity collection produced the
-expected records with zero drops and passed validation:
+**Answer:** **Yes.** Activity collection produced the expected records with zero
+drops and passed validation in the non-root and privileged runs:
 
 - M3 canonical run: 10 kernels, 1 memset, 0 memcpy, 0 dropped, 61.23 ms span;
   compute kernel 6.749–6.802 ms, memory kernel 0.499–0.551 ms, GPU gaps
   5.548–5.827 ms for a 5 ms host sleep.
-- M5 dual-process run: 20 kernels over 10 repetitions, 0 dropped, 124.48 ms span.
-- Task 7 overhead: 10 of 10 Activity runs passed the same validator, each with
-  10 kernels and 0 dropped.
+- Privileged dual matrix: 10/10 runs with 20 kernels each, 0 dropped.
+- Privileged overhead matrix: 10/10 Activity-only runs validator PASS.
 
 **Evidence:** `reports/phase0/activity_validation.md`,
 `data/phase0/processed/activity_m3/activity_summary.json`,
-`data/phase0/processed/alignment_m5/dual/dual_summary.json`,
-`reports/phase0/logs/m6_overhead_activity.log`.
+`data/phase0/processed/overhead_m7/{activity,both}/run_1..10/`,
+`reports/phase0/logs/m7_overhead_{activity,both}.log`.
 
 **Status:** VERIFIED. Limitations: single stream in these tests; no multi-stream
 concurrency stress; validator checks structure/order/gaps, not semantic
@@ -151,33 +195,44 @@ correctness of every field.
 
 ### Q7. Can the two data sources run at the same time?
 
-**Answer:** **Not established.** PM Sampling never starts, so simultaneous
-running Activity + PM collection is unverified. What was established is failure
-isolation: a process that enables Activity and then fails PM initialization at
-counter availability continues to collect valid Activity records (20 kernels,
-0 dropped). That is not evidence that the PM engine can run concurrently with
-Activity.
+**Answer:** **Yes.** Under the privileged route, the dual collector runs Activity
+and PM Sampling in one process:
 
-**Evidence:** `data/phase0/processed/alignment_m5/dual/dual_summary.json`,
-`reports/phase0/timestamp_alignment.md` §3.2.
+- 10 dual runs.
+- 20 Activity kernel records per run, 0 dropped.
+- 715–736 PM samples per run, 0 hardware-buffer overflow.
+- Both traces written for every run.
 
-**Status:** BLOCKED.
+Failure isolation was also verified earlier for the non-root path: when PM setup
+fails, Activity records continue and remain valid. That historical result is not
+used as coexistence evidence; the privileged dual runs are.
+
+**Evidence:** `data/phase0/processed/overhead_m7/both/run_1..10/dual_summary.json`,
+`reports/phase0/logs/m7_overhead_both.log`,
+`data/phase0/processed/privileged_m7/dual_probe/dual_summary.json`.
+
+**Status:** VERIFIED (privileged).
 
 ### Q8. Can timestamps be correlated reliably?
 
-**Answer:** **For Activity ↔ host time, yes.** Over 2,000 bracketed samples,
-`CLOCK_REALTIME_ns - cuptiGetTimestamp_ns` has median **0 ns**, p05/p95
-**-8/+8 ns**, MAD 8 ns, and 1,999/2,000 samples within ±100 ns. The sole outlier
-is sample 0 (-123.9 µs) with a 247.9 µs bracket, consistent with process-start
-scheduling. Identity mapping is therefore adequate at this resolution.
+**Answer:** **Yes for Activity↔host and, under privilege, for Activity↔PM.**
 
-**For Activity ↔ PM Sampling, unmeasured.** No PM sample exists, so the PM
-timestamp domain and offset are unknown. No transform is claimed.
+- Activity↔host: over 2,000 bracketed samples,
+  `CLOCK_REALTIME_ns - cuptiGetTimestamp_ns` has median **0 ns**, p05/p95
+  **−8/+8 ns**, MAD 8 ns, and 1,999/2,000 samples within ±100 ns. The sole
+  outlier is sample 0 (−123.9 µs) with a 247.9 µs bracket, consistent with
+  process-start scheduling.
+- Activity↔PM: PM samples use the same `CLOCK_REALTIME` ns timeline. Sample
+  cadence median is **100,008 ns** (run-level p95 100,041 ns). No epoch
+  transform was needed to place sample midpoints inside host phase brackets.
+- 7,241 valid PM samples over 10 dual runs; one startup anomaly per run is
+  retained raw but excluded from statistics.
 
 **Evidence:** `data/phase0/processed/alignment_m5/clock_offset_summary.json`,
-`clock_offset_samples.csv`, `reports/phase0/timestamp_alignment.md` §3.1.
+`data/phase0/processed/alignment_m7/{aligned_trace.csv,pm_alignment_summary.json}`,
+`timestamp_alignment.md` §0 and §3.1.
 
-**Status:** VERIFIED (Activity↔host); BLOCKED (Activity↔PM).
+**Status:** VERIFIED.
 
 ### Q9. What are the time-correlation error and limits?
 
@@ -188,63 +243,72 @@ timestamp domain and offset are unknown. No transform is claimed.
   p95 **69.2 µs**, max 153.2 µs over 20 launches; `host_end - kernel_end` median
   **1.1 µs**, p95 1.9 µs. These are launch/synchronization latencies, not clock
   error.
-- The first sample after process start can show a ~100 µs scheduling outlier.
-- Limit: PM sample latency, cadence, and mapping to kernels are unknown; under
-  concurrency, PM samples are device-level and cannot be assigned to a single
-  kernel by timestamp alone.
-- Limit: the workload's host phases are now `CLOCK_REALTIME`, but M3's canonical
-  host CSV used `CLOCK_MONOTONIC`; durations remain comparable, absolute
-  timestamps do not.
+- PM cadence: median 100,008 ns, p95 100,041 ns; sample duration is the nominal
+  100 µs evaluation window.
+- PM sample 0 per run is anomalous (start timestamp far before the timeline) and
+  is excluded from statistics.
+- 50.8% of sample midpoints fall inside a kernel interval; this is a duty-cycle
+  observation, not attribution.
+- Limit: PM Sampling is device-level. A sample may cover a kernel and adjacent
+  gap time and cannot be assigned to a single kernel by timestamp alone.
+- Limit: the first sample after process start can show a ~100 µs scheduling
+  outlier; the 128 MiB workload allocation after PM Start creates a ~6.6 ms
+  pre-first-kernel window.
 
-**Evidence:** `activity_host_alignment.json`, `timestamp_alignment.md` §3.3,
-F-0016/F-0022.
+**Evidence:** `timestamp_alignment.md` §0, §3.1, §3.3;
+`activity_host_alignment.json`; `pm_alignment_summary.json`.
 
 **Status:** VERIFIED with stated bounds.
 
 ### Q10. How large is profiling overhead?
 
-**Answer:** For the controlled 5-repetition workload (10 trials per
-configuration, interleaved):
+**Answer:** Four configurations × 10 runs, 5 workload repetitions per run
+(privileged where counters are required):
 
-| Metric | No profiling | Activity | Delta |
-|---|---|---|---|
-| Compute phase | 6.878 ± 0.015 ms | 6.897 ± 0.010 ms | +0.27% |
-| Memory phase | 0.521 ± 0.009 ms | 0.525 ± 0.006 ms | +0.88% |
-| Gap phase | 5.388 ± 0.058 ms | 5.450 ± 0.075 ms | +1.15% |
-| Workload wall | 72.011 ± 0.473 ms | 75.214 ± 0.536 ms | **+4.45%** (+3.20 ms) |
+| Metric | None | Activity | PM only | Activity+PM |
+|---|---|---|---|---|
+| Compute phase | 6.884 ms | 6.892 ms | 6.892 ms | 6.905 ms |
+| Memory phase | 0.518 ms | 0.523 ms | 0.520 ms | 0.526 ms |
+| Gap phase | 5.217 ms | 5.203 ms | 5.223 ms | 5.234 ms |
+| Wall | 71.205 ms | 72.238 ms | 73.317 ms | 83.695 ms |
+| Wall delta vs none | — | **+1.45%** | **+2.97%** | **+17.54%** |
 
-The wall delta is one-time enable/flush path cost per process on this workload,
-not per-record cost; the experiment does not separate fixed from per-repetition
-cost. PM-only and Activity+PM overhead are **unmeasured** and no estimate is
-substituted.
+Phase deltas are small (compute +0.12% to +0.31%, memory +0.26% to +1.48%, gap
+−0.26% to +0.34%). Wall deltas include PM stop, PM CSV materialization, and the
+forced Activity flush, so they are upper bounds. The both-configuration cost is
+non-additive (+12.49 ms versus +1.03 and +2.11 ms individually), indicating
+teardown-path work rather than steady-state collection.
 
 **Evidence:** `reports/phase0/overhead_evaluation.md`,
-`data/phase0/processed/overhead_m6/overhead_summary.json`,
-`reports/phase0/logs/m6_overhead_analysis.log`.
+`data/phase0/processed/overhead_m7/overhead_summary.json`,
+`reports/phase0/logs/m7_overhead_*.log`.
 
-**Status:** PARTIAL PASS.
+**Status:** VERIFIED (upper bounds; not a general overhead rate).
 
 ### Q11. Which functions are limited by hardware, driver, or version?
 
 **Answer:**
 
-- **Driver policy:** non-root counter access is denied (`RmProfilingAdminOnly: 1`).
-  PM Sampling fails at counter availability; PC Sampling enable/configure succeed
-  but `cuptiPCSamplingStart` fails; Range Profiling availability fill fails;
-  `ncu --query-metrics` fails `ERR_NVGPUCTRPERM`.
+- **Driver policy:** non-root counter access is denied
+  (`RmProfilingAdminOnly: 1`). Privileged execution unblocks PM, PC, and Range;
+  no host policy was changed. Nsight Compute still fails to initialize its metric
+  collection layer inside the container.
 - **Hardware/metric database:** no DRAM metrics on GB10 unified memory; L1TEX/LTS
-  are proxies. SM + warp metrics need separate passes; some LTS metrics need
-  multiple passes and are not PM-Samplable.
-- **CUPTI version/API:** CUDA 13.0 CUPTI 2025.3.1; legacy profiling APIs are
-  deprecated. PM Sampling rejects multi-pass configs.
+  are proxies. Two of the ten PM metrics always evaluate to zero
+  (`l1tex__t_sector_hit_rate.pct`, `gpc__cgas_active_realtime.avg`).
+- **CUPTI version/API:** CUDA 13.0 CUPTI 2025.3.1; PM Sampling rejects multi-pass
+  configs; SM and warp metrics need separate passes.
+- **PC Sampling implementation:** the configured sampling buffer must be a
+  distinct object from the `GetData` buffer; sharing one object returns zero
+  samples on GB10.
 - **Platform:** `nvidia-smi` reports no GPU memory usage/clock/power limit; Nsight
-  Systems disables CPU IP sampling and CPU context-switch tracing on this host.
-- **Tooling:** CUPTI SBSA samples are not directly buildable in place because the
-  SBSA packaging lacks `extras/CUPTI/include`, `lib64`, and `libpcsamplingutil`;
-  BubbleScope used its own probes/collectors instead.
+  Systems disables CPU IP sampling and CPU context-switch tracing.
+- **Tooling:** Nsight Compute counter queries fail on the host non-root
+  (`ERR_NVGPUCTRPERM`) and in the privileged container (metric layer init
+  failure), even though CUPTI Range Profiling works.
 
 **Evidence:** `gb10_metric_capability.md`, `deep_profiling_capability.md`,
-`environment_report.md`, F-0009/F-0011/F-0018.
+`environment_report.md`, `m7_ncu_root.log`, F-0009/F-0011/F-0018/F-0030–F-0036.
 
 **Status:** VERIFIED.
 
@@ -252,22 +316,22 @@ substituted.
 
 **Answer:**
 
-- Phase 1 can start with **Activity-only** measurements: kernel duration,
-  launch/synchronization behavior, gaps, stream overlap, and correlation IDs.
-- Phase 1 cannot yet produce per-operator **counter signatures** (SM occupancy,
-  tensor activity, cache hit rates) or stall attribution. Those require the PM /
-  PC / Range permission decision.
-- Microbenchmark design should therefore separate two tracks: (a) timeline and
-  concurrency characterization now; (b) resource-signature characterization once
-  counters are available.
-- If counters become available, use the frozen 10-metric single-pass set for PM
-  Sampling and a separate run for warp/stall metrics to avoid pass conflicts.
+- Phase 1 can measure both **timeline** and **resource-signature** properties:
+  Activity for kernel/gap/overlap structure, PM Sampling for device-level
+  resource signatures, PC Sampling for per-PC stall attribution.
+- Counter collection requires the privileged container route (or a future driver
+  policy decision). If privileged runs are operationally unacceptable, Phase 1
+  must fall back to Activity-only non-root measurements.
+- PM Sampling is device-level. Microbenchmarks should use isolated kernels or
+  controlled overlap and must not claim per-kernel counter attribution from PM.
 - Do not design a DRAM-bandwidth signature on GB10; use L1TEX/LTS sector and
-  hit-rate proxies, and state the proxy limitation.
-- The Activity wall overhead (+4.45% here) must be re-measured per microbenchmark
-  class rather than assumed.
+  hit-rate proxies and state the proxy limitation.
+- Use the frozen 10-metric single-pass set for PM Sampling. Exclude the two
+  always-zero metrics from analysis. Use separate runs for warp/stall metrics.
+- Budget the fixed teardown cost; quote relative overhead on the actual
+  microbenchmark duration, not the 17.54% short-run worst case.
 
-**Evidence:** Q4/Q5/Q10/Q11 and `docs/experiment_plan.md` Phase 1.
+**Evidence:** Q3–Q11 and `docs/experiment_plan.md` Phase 1.
 
 **Status:** RECOMMENDATION, grounded in measured limits.
 
@@ -275,63 +339,74 @@ substituted.
 
 **Answer:**
 
-- **Timeline (works today):** Activity `CONCURRENT_KERNEL` fields (start, end,
-  duration, stream, correlation ID, grid/block, registers, static/dynamic shared
-  memory) plus memcpy/memset records.
-- **PM Sampling (when unblocked):** the 10-metric single-pass set in Q5.
-- **Separate warp run (when unblocked):** `smsp__warps_issue_stalled_long_scoreboard.avg`
-  and `smsp__warps_issue_stalled_mio_throttle.avg`; each needs ≥2 passes
+- **Timeline:** Activity `CONCURRENT_KERNEL` fields (start, end, duration,
+  stream, correlation ID, grid/block, registers, static/dynamic shared memory)
+  plus memcpy/memset records.
+- **PM Sampling:** the 10-metric single-pass set in Q5. Treat
+  `sm__cycles_active.avg`, `sm__cycles_elapsed.avg`, `gpu__time_duration.sum`,
+  `lts__t_sectors.sum`, and `lts__average_t_sector_hit_rate_realtime.pct` as the
+  validated subset; do not use `l1tex__t_sector_hit_rate.pct` or
+  `gpc__cgas_active_realtime.avg` semantically on GB10.
+- **PC Sampling:** the 36 enumerated stall reasons; per-PC attribution is
+  available under privilege.
+- **Range Profiling:** single-pass counter deltas such as
+  `sm__ctas_launched.sum`; multi-pass metrics (`lts__throughput...`) are
+  available in principle but were not exercised.
+- **Separate warp run:** `smsp__warps_issue_stalled_long_scoreboard.avg` and
+  `smsp__warps_issue_stalled_mio_throttle.avg`; each needs ≥2 passes
   individually, so it cannot join the SM set.
-- **Range Profiling (when unblocked):** LTS throughput / multi-pass metrics such
-  as `lts__throughput...` (3 passes).
-- **PC Sampling (when unblocked):** per-PC stall attribution, with the caveat that
-  start is currently denied even though 36 stall reasons are enumerable.
 
 **Status:** RECOMMENDATION.
 
 ### Q14. Is the system ready to enter Phase 1?
 
-**Answer:** **Conditionally, yes for Activity-based work; no for counter-based
-work.** Phase 1's timeline/concurrency characterization can begin now. Any Phase 1
-task that depends on PM Sampling, PC Sampling, Range Profiling, Nsight Compute
-counters, or per-kernel stall attribution must wait for a user-approved counter
-access route.
+**Answer:** **Yes**, with an operational precondition. Phase 1's timeline,
+concurrency, resource-signature, and per-PC stall work can proceed using the
+authorized privileged route for counter collection. If privileged execution is not
+available for a given experiment, that experiment is restricted to Activity-only
+non-root measurements. Any per-kernel stall attribution or bubble root-cause claim
+still requires the controlled experiments of Phase 4.
 
-**Status:** PARTIAL PASS.
+**Status:** PASS (privileged counter route); Activity-only path works non-root.
 
-## Why the verdict is not PASS
+## Why the verdict is PASS
 
-A full PASS requires evidence that PM Sampling runs and fuses with Activity. It
-does not: PM Sampling cannot collect a single sample for this user, so the PM
-timestamp domain, sample rate, overflow behavior, per-phase signal, and fused
-`aligned_trace.csv` are all missing. Claiming PASS would require fabricating or
-borrowing data, which is prohibited.
+The earlier PARTIAL PASS verdict was explicitly conditional on PM Sampling being
+unmeasured. The "path to a full PASS" in the prior report had five steps; all five
+are now complete:
 
-## Why the verdict is not BLOCKED overall
+1. Privileged execution was authorized by the project owner.
+2. PM Sampling produced real samples with verified trigger, cadence, and overflow.
+3. The 4-configuration × 10-run matrix was executed.
+4. Task 7 was re-run with PM and both-enabled configurations.
+5. This report and the alignment/overhead/deep-profiling reports were updated with
+   the measured data.
 
-Activity collection is real, repeatedly validated, and clock-aligned to host time;
-GB10 exposes all four profiler APIs and accepts PM/PC configuration up to the
-permission gate. The blocker is an administrative driver policy with known
-remediation paths (privileged run or `RmProfilingAdminOnly=0`), not a demonstrated
-absence of hardware capability. A substantial part of Phase 1 can proceed.
-
-## Path to a full PASS
-
-1. User decision: run the collectors with sufficient privileges, or approve a
-   driver policy change. No sudo/config change has been attempted.
-2. Run `pm_sampling_collector` and verify samples, trigger mode, cadence, and
-   overflow.
-3. Run the 4-configuration × ≥10-rep fusion matrix and measure PM sample timestamps
-   against the Activity/`CLOCK_REALTIME` timeline.
-4. Re-run Task 7 with PM and both-enabled configurations.
-5. Update this report and `timestamp_alignment.md` with real fused data.
+No data is fabricated, interpolated, or borrowed from another GPU. The remaining
+constraints (privileged execution, device-level PM scope, zero-valued metrics,
+Nsight Compute init failure) are documented limitations, not missing Phase 0
+deliverables.
 
 ## Residual limitations of Phase 0
 
+- Counter collection requires privileged execution; non-root remains denied.
 - Single host, single user, one driver/CUDA state; no clock/power instrumentation.
 - Activity tests used one stream; multi-stream concurrency is Phase 1 work.
-- Metric acceptance is host-side config-image evidence, not runtime sample
-  validation.
+- PM Sampling is device-level and was not used for per-kernel attribution.
+- Two PM metrics are always zero on GB10 and are excluded from semantic claims.
+- Range Profiling was exercised with one single-pass metric via the installed
+  official sample; no in-repo multi-pass range pipeline is claimed.
+- Nsight Compute counters and replay were not usable in this environment.
 - No claim is made that any stall or counter is a bubble root cause; that requires
   the controlled attribution experiments of Phase 4.
 - No H100/A100 measurement is used anywhere in this report.
+
+## Reproduce the key results
+
+See the per-report sections:
+
+- PM: `reports/phase0/pm_sampling_validation.md` §8.
+- Overhead: `reports/phase0/overhead_evaluation.md` §5.
+- Fusion: `reports/phase0/timestamp_alignment.md` §7 plus
+  `python3 scripts/phase0/analyze_pm_alignment.py --root data/phase0/processed/overhead_m7 --out data/phase0/processed/alignment_m7`.
+- Deep profiling: `reports/phase0/deep_profiling_capability.md` §6.

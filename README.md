@@ -114,17 +114,29 @@ Phase 0 is a hardware feasibility spike, not a bubble-detection implementation:
 6. Measure profiling overhead across four configurations.
 7. Publish a feasibility verdict: PASS / PARTIAL PASS / BLOCKED.
 
-### Phase 0 Result: PARTIAL PASS
+### Phase 0 Result: PASS (privileged counter route)
 
 - **Verified:** CUPTI Activity timeline collection works for a non-root user on GB10;
-  10-repetition traces pass validation with zero dropped records; Activity timestamps
-  map to host `CLOCK_REALTIME` (median offset 0 ns, p05/p95 ±8 ns).
-- **Blocked:** PM Sampling, PC Sampling, and Range Profiling counter paths fail with
-  `CUPTI_ERROR_INSUFFICIENT_PRIVILEGES` under `RmProfilingAdminOnly: 1`. No PM
-  samples, fused trace, or counter-based attribution are claimed.
-- **Measured:** Activity wall overhead was +4.45% (72.0 → 75.2 ms) on the controlled
-  workload; PM and both-enabled overhead are blocked.
+  10/10 Activity and 10/10 dual runs pass validation with zero dropped records;
+  Activity timestamps map to host `CLOCK_REALTIME` (median offset 0 ns, p05/p95 ±8 ns).
+- **Verified (privileged):** with the project owner's authorization, counter
+  collection runs as root in a privileged Docker container. PM Sampling produced
+  450 samples in the probe and 704–737 samples/run in the matrix (100 µs cadence,
+  0 overflow); Activity and PM run together in one process.
+- **Verified (fusion):** `aligned_trace.csv` joins 7,241 valid PM samples to the
+  Activity/host timeline; sample midpoints fall inside kernels at the workload duty
+  cycle (50.8%) and the signal separates compute/memory/gap phases.
+- **Verified (deep profiling):** PC Sampling collected 23,777 samples over 36 stall
+  reasons; Range Profiling collected a 1-pass counter delta and passed verification.
+- **Measured overhead:** wall time vs no profiling: Activity +1.45%, PM +2.97%,
+  Activity+PM +17.54% (short run; includes teardown, so an upper bound). Phase
+  durations changed by ≤1.48%.
+- **Operational precondition:** non-root counter access remains blocked by
+  `RmProfilingAdminOnly: 1`; no host policy was changed. PM samples are
+  device-level, not per-kernel.
 - Detail: [final feasibility report](reports/phase0/final_feasibility_report.md),
+  [PM validation](reports/phase0/pm_sampling_validation.md),
+  [timestamp alignment](reports/phase0/timestamp_alignment.md),
   [deep profiling survey](reports/phase0/deep_profiling_capability.md),
   [overhead evaluation](reports/phase0/overhead_evaluation.md).
 

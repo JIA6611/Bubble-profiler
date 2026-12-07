@@ -1,6 +1,7 @@
 # Development Roadmap
 
-Status: living document. Last revised 2026-12-06 (Phase 0 complete, PARTIAL PASS).
+Status: living document. Last revised 2026-12-07 (Phase 0 complete, PASS with
+privileged counter route).
 
 Legend: `[ ]` not started, `[~]` in progress, `[x]` done, `[!]` blocked.
 
@@ -14,24 +15,24 @@ alignment between Activity and PM Sampling.
 |---|---|---|
 | M0 Project Bootstrap | Repo, README, AGENTS.md, .gitignore, docs, branch | [x] |
 | M1 Environment Inspection | `reports/phase0/environment_report.md`, env script | [x] |
-| M2 Hardware Metric Inventory | capability md + inventory csv/json | [x] (PARTIAL: PM Sampling runtime blocked by counter privileges) |
+| M2 Hardware Metric Inventory | capability md + inventory csv/json | [x] |
 | M3 Activity Collector | source, build, `activity_trace.csv`, validation | [x] |
-| M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [!] implemented; runtime blocked by counter privileges |
-| M5 Dual Collector + Alignment | dual collector, clock-offset probe, alignment report | [!] partial: Activity↔host verified (offset 0 ±8 ns); PM fusion blocked by counter privileges |
-| M6 Phase 0 Completion | deep-profiling survey, overhead, final report, Phase 1 recommendation | [x] PARTIAL PASS (counter paths blocked) |
+| M4 PM Sampling Collector | source, metric set, `pm_sampling_trace.csv`, validation | [x] non-root blocker evidenced; privileged run PASS |
+| M5 Dual Collector + Alignment | dual collector, clock-offset probe, alignment report | [x] privileged: 10 dual runs, fused `aligned_trace.csv`, 7,241 valid samples |
+| M6 Phase 0 Completion | deep-profiling survey, overhead, final report, Phase 1 recommendation | [x] PASS with privileged counter route |
+| M7 Privileged Completion | PM/PC/Range runtime, four-config overhead, fusion, report update | [x] |
 
 Exit criteria:
 
 - [x] Environment and metric capability documented with evidence.
 - [x] Activity collector runs; kernel timeline validated.
-- [x] PM Sampling collector runs, or blocker evidenced (blocker evidenced; no samples).
-- [!] Dual collection works in one process (or conflict evidenced) — PM initialization
-  failure is isolated from Activity (verified); running coexistence blocked.
+- [x] PM Sampling collector runs (privileged route): samples, cadence, overflow validated.
+- [x] Dual collection works in one process: 10 runs, 20 kernels + ~720 PM samples each,
+  0 dropped Activity records.
 - [x] Timestamp relation measured: CUPTI → CLOCK_REALTIME offset median 0 ns, p05/p95
-  ±8 ns; Activity↔host launch pairing median 22.6 µs.
-- [!] Overhead measured (>= 10 runs/config) for none and Activity (10 each); PM and
-  both-enabled blocked.
-- [x] Final verdict published: **PARTIAL PASS**. See
+  ±8 ns; Activity↔host launch pairing median 22.6 µs; PM cadence median 100,008 ns.
+- [x] Overhead measured (>= 10 runs/config) for all four configurations.
+- [x] Final verdict published: **PASS (privileged counter route)**. See
   `reports/phase0/final_feasibility_report.md`.
 
 Known platform constraints to carry forward:
@@ -39,15 +40,20 @@ Known platform constraints to carry forward:
 - GB10 unified memory; `nvidia-smi` lacks GPU memory usage/clocks/power limit (VERIFIED).
 - CUDA 13.0 deprecates parts of the legacy CUPTI profiling API; use documented 2025.3 interfaces.
 - Device-level PM samples cannot be attributed to a single kernel under concurrency.
-- `RmProfilingAdminOnly: 1` blocks non-root PM Sampling and Nsight Compute counter queries
-  (VERIFIED in M2); M4/M5 need a user-approved access route.
+- `RmProfilingAdminOnly: 1` blocks non-root PM/PC/Range counter access. Counter work
+  requires the user-authorized privileged container route; no host policy was changed
+  (VERIFIED in M7).
 - No `dram__*` PM Sampling metrics on GB10; L1TEX/LTS counters are the memory proxies (VERIFIED).
 - SM and warp/scheduler metrics cannot share a single-pass PM Sampling config (VERIFIED).
-- CUPTI Activity works for the non-root user; PM Sampling does not (VERIFIED in M2/M3).
+- CUPTI Activity works for the non-root user (VERIFIED in M3/M7).
 - Activity timestamps are CLOCK_REALTIME ns on this host: median offset 0 ns, p05/p95
-  ±8 ns (VERIFIED in M5). PM Sampling timestamp domain remains unmeasured while blocked.
-- PC Sampling enable/configure succeed (36 stall reasons) but Start fails with the same
-  permission error; Range Profiling fails at counter availability (VERIFIED in M6).
+  ±8 ns; PM samples use the same domain with a 100,008 ns median cadence (VERIFIED in M5/M7).
+- PC Sampling works under privilege (36 stall reasons, per-PC samples); the configured
+  sampling buffer must be distinct from the `GetData` buffer (VERIFIED in M7).
+- Range Profiling works under privilege; the official sample collected a 1-pass range
+  metric and passed verification. Nsight Compute counters remain unusable here (M7).
+- Two of the ten PM metrics are always zero on GB10 (`l1tex__t_sector_hit_rate.pct`,
+  `gpc__cgas_active_realtime.avg`); exclude them from semantic analysis (VERIFIED in M7).
 
 ## Phase 1 — Operator Microbenchmark and Resource Characterization
 
