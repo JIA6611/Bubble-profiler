@@ -5267,13 +5267,13 @@
       "status": "complete"
     },
     "reports/phase1/agent_status.md": {
-      "sha256": "93575cf201409caeeb864084742a91b28b2cbc78be97f1d16bb9fb8ebc3f8ee6",
-      "size_bytes": 5120,
+      "sha256": "6c9f8f607dcccdf6e558c57fa67d212abd29a617fe52bdd5de4e25ce8cfa4dc7",
+      "size_bytes": 5141,
       "status": "complete"
     },
     "reports/phase1/command_history.log": {
-      "sha256": "8e239447912689cd7765b01f6c8c999fea27b50aa90e7326f53fb8ae323c1536",
-      "size_bytes": 9956,
+      "sha256": "18c987516a214e98cc8a709536333b2baedd59b27db6464d3fb4bdc23e72a1cd",
+      "size_bytes": 10246,
       "status": "complete"
     },
     "reports/phase1/final_p1_m0_report.md": {
@@ -5327,8 +5327,8 @@
       "status": "complete"
     },
     "reports/phase1/review_checkpoint.md": {
-      "sha256": "b139fcb25992903cea629d9a3337ae6a24f37a556375d8f9e59c1614e6426c8e",
-      "size_bytes": 12397,
+      "sha256": "bce5563684725a667793f8bea0eacd21442128f9102d6e7c2f7974ad17c57165",
+      "size_bytes": 12452,
       "status": "complete"
     },
     "scripts/phase1/analyze_matrix.py": {
@@ -5453,9 +5453,9 @@
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-07T17:24:06+08:00",
-  "head_commit": "c08e03e03397623aa376e4f9197e938ac4551fcb",
-  "head_subject": "phase1(status): finalize P1-M1 design checkpoint",
+  "generated_at": "2026-12-07T17:24:35+08:00",
+  "head_commit": "15ce776206a21a240aa29c925217cc947ac50e2d",
+  "head_subject": "phase1(design): resolve attention identity and correctness review",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

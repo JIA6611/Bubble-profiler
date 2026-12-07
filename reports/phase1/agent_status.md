@@ -85,12 +85,13 @@ None for the design milestone. For future execution:
 
 ## Latest Milestone Commit
 P1-M1 design at `00036d1`; review corrections at `01f422f`; status closure at
-`c08e03e`. The CR-M1-009..011 correction commit is pending; it changes design
-and control text only.
+`c08e03e`; CR-M1-009..011 corrections at `15ce776`
+(`phase1(design): resolve attention identity and correctness review`). The
+latest commit changes design and control text only.
 
 ## Latest Push Status
-`origin/phase1/operator-microbench` = `c08e03e`; verified with
-`git ls-remote`. The correction commit will be pushed after this update.
+`origin/phase1/operator-microbench` = `15ce776`; verified with
+`git ls-remote`.
 
 ## Next Actions
 1. Independent Codex re-review of the corrected design, especially CR-M1-009

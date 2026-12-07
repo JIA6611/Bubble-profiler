@@ -63,8 +63,8 @@ The design milestone is not final until D8. Claude's status is provisional.
 - Review corrections committed at `01f422f` and pushed; remote head verified.
 - Codex Heartbeat #2 opened CR-M1-009 (P1, attention normalization),
   CR-M1-010 (P1, correctness tolerance), and CR-M1-011 (P2, stale interference
-  open question). All three were accepted and corrected in design text; no
-  experiment was running, so none was paused.
+  open question). All three were accepted, corrected in design text, committed
+  at `15ce776`, and pushed; no experiment was running, so none was paused.
 
 ## 5. Files Created or Modified This Checkpoint
 
@@ -191,9 +191,9 @@ heartbeat.
 - The workload matrix planning durations are unverified hypotheses.
 - Open questions 1-7 in `P1-M1-design.md` section 12 remain for Codex/user;
   question 8 is resolved.
-- Design commit `00036d1`, review-correction commit `01f422f`, and status
-  closure `c08e03e` are pushed and verified. CR-M1-009..011 corrections are in
-  this commit and change design text only; no experiment ran.
+- Design commit `00036d1`, review-correction commit `01f422f`, status closure
+  `c08e03e`, and CR-M1-009..011 correction `15ce776` are pushed and verified.
+  The latest correction changes design text only; no experiment ran.
 - Re-review of the corrected design is pending; no design verdict is claimed.
 
 ## 13. Snapshot Metadata
@@ -201,7 +201,7 @@ heartbeat.
 - Timestamp: 2026-12-07 (Asia/Shanghai)
 - Branch: `phase1/operator-microbench`
 - Base HEAD: `36ad8b4`
-- HEAD: `c08e03e` plus this CR-M1-009..011 correction commit (pending push)
+- HEAD: `15ce776` (`phase1(design): resolve attention identity and correctness review`)
 - Working tree: this status-closure commit only; Phase 0 handoff files remain
   intentionally untracked
 - Manifest: `reports/phase1/review_manifest.json`
