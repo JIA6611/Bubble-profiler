@@ -64,3 +64,5 @@
 2026-12-07 | /home/zyx/projects/Bubble-profiler | bash scripts/phase1/run_operator_matrix.sh --stage pilot | BLOCKED: exit 3; external VLLM::EngineCore pid 3181766 sm=95; evidence record written
 2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/validate_operator_matrix.py --stage pilot --root /tmp/bs_val_smoke --allow-partial | OK smoke test: no crash; rejected gates reported
 2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/build_operator_profiles.py --stage pilot --root /tmp/bs_val_smoke --out-dir /tmp/bs_val_profiles | OK smoke test: 2 profiles written
+2026-12-07 | /home/zyx/projects/Bubble-profiler | bash scripts/phase1/run_operator_matrix.sh --stage pilot | ABORTED after 11 completed runs; VLLM pid 3181766 resumed at 70-95% SM; driver stopped, raw runs retained
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 scripts/phase1/validate_operator_matrix.py --stage pilot --root data/phase1/operator_matrix/pilot/20261207T094122Z --allow-partial | exit 2: 11 observed, 1 valid, 10 rejected by V18.interference

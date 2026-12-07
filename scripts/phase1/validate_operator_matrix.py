@@ -420,8 +420,10 @@ def validate_interference(run_dir: Path, gates: list) -> dict:
             pid = to_int(row.get("pid"))
             if pid is None:
                 continue
-            if row.get("process_name", "").startswith("benchmark_run"):
-                # pmon truncates to 15 chars ("benchmark_runne").
+            # pmon truncates to 15 chars: "benchmark_runne" for direct runs,
+            # "ld-linux-aarch6" for the authorized privileged Docker route.
+            if row.get("process_name", "").startswith(
+                    ("benchmark_run", "ld-linux-aarch6")):
                 continue
             by_pid[pid].append(row)
         elif row.get("row_type") == "device":
@@ -656,6 +658,13 @@ def main() -> int:
         raise SystemExit(f"missing evidence root: {root}")
     manifest = load_manifest(config_dir, repo)
     runs = load_runs(root)
+    for run in runs:
+        path = Path(run["path"])
+        if not path.is_absolute():
+            candidate = root / path
+            if not candidate.exists():
+                candidate = repo / path
+            run["path"] = str(candidate.resolve())
     if not runs:
         raise SystemExit(f"no runs in {root}/matrix_run_log.csv")
     expected_runs = 10 * 4 * (2 if args.stage == "pilot" else 12)

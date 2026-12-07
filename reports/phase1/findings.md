@@ -386,3 +386,43 @@ accounting.
 
 Evidence: `src/phase1/workload/operator_workloads.cu`; Activity smoke run
 `/tmp/op_attn` (implementation-only, not matrix evidence).
+
+## F1-0029 - External tenant resumed during the pilot; pilot aborted
+
+The preflight at 2026-12-07T09:41:22Z passed because `VLLM::EngineCore`
+(pid 3181766, user `liz`) sampled 0% SM for five consecutive checks. The pilot
+then started. Within two minutes the tenant resumed at 70-95% SM. The driver
+was stopped after 11 completed runs plus one interrupted run; no further runs
+were launched. Validation with `--allow-partial` retained all raw runs and
+rejected 10 of 11 for `V18.interference`:
+
+`external pid=3181766 name=VLLM::EngineCor sm=25.0 ... for two consecutive samples`
+
+Only the first run, completed while the tenant was idle, is valid. This partial
+matrix is **not** a pilot and must not be used to freeze formal repetitions.
+It is retained as contamination evidence.
+
+Evidence: `data/phase1/operator_matrix/pilot/20261207T094122Z/`;
+`matrix_validation_summary.json` reports 11 observed, 1 valid, 10 rejected.
+
+## F1-0030 - Root-Docker runs appear as the loader process in pmon
+
+Under the authorized privileged Docker route, `nvidia-smi pmon` reports the
+project's own run as `ld-linux-aarch6` (the loader), not `benchmark_runne`.
+The monitor and validator now exclude both own-run names; before this fix the
+project's own pm/both run would have been classified as an external tenant.
+The external VLLM tenant is still detected and rejected. The preflight remains
+strict (it runs before our process exists).
+
+Evidence: `scripts/phase1/monitor_interference.py`,
+`scripts/phase1/validate_operator_matrix.py`; monitor row for pid 3331256 in
+the aborted pilot.
+
+## F1-0031 - Validator resolved repo-relative run paths twice
+
+The driver stores `run_dir` as a repo-relative path. The validator joined it to
+the evidence root again, producing `<root>/data/phase1/...`. It now resolves an
+absolute path directly, else tries the evidence root, else the repository
+root. The aborted-pilot validation exercised this on real driver output.
+
+Evidence: `scripts/phase1/validate_operator_matrix.py`.

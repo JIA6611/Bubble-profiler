@@ -1,0 +1,10 @@
+BubbleScope Phase 1 runner
+run_id=gemm_2048_bf16_pm_r00_20261207T094128347038420 benchmark=gemm workload=gemm mode=serial streams=1 instrumentation=pm
+stream[0]: cupti_stream_id=13
+allocation: 25165824 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=3000
+measurement: reps=120 duration_ns=52311830
+pm: status=ok samples=540 valid=522 boundary=2 outside=15 startup=1 overflow=false
+status=OK total_wall_ns=3171132229

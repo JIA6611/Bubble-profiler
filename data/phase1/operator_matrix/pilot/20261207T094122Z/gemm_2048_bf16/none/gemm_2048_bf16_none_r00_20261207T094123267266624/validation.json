@@ -1,0 +1,115 @@
+{
+  "schema": "bubblescope.run_validation.v1",
+  "run_id": "gemm_2048_bf16_none_r00_20261207T094123267266624",
+  "cell": "gemm_2048_bf16",
+  "mode": "none",
+  "stage": "pilot",
+  "status": "valid",
+  "gates": [
+    {
+      "gate": "V3.config_sha",
+      "passed": true,
+      "detail": "expected=9e9407d6a37e051ad4c384406c830a5e3f8f4ea0ad3e12a3e020f2268d252f57 actual=9e9407d6a37e051ad4c384406c830a5e3f8f4ea0ad3e12a3e020f2268d252f57"
+    },
+    {
+      "gate": "V3.run_id",
+      "passed": true,
+      "detail": "metadata=gemm_2048_bf16_none_r00_20261207T094123267266624 log=gemm_2048_bf16_none_r00_20261207T094123267266624"
+    },
+    {
+      "gate": "V3.schema",
+      "passed": true,
+      "detail": "bubblescope.run_metadata.v2"
+    },
+    {
+      "gate": "V1.status",
+      "passed": true,
+      "detail": "status=OK exit=0"
+    },
+    {
+      "gate": "V3.operator_metadata",
+      "passed": true,
+      "detail": "operator_metadata.json matches run_metadata.operator"
+    },
+    {
+      "gate": "V19.gemm_algo",
+      "passed": true,
+      "detail": "pilot unpinned selected=0x15"
+    },
+    {
+      "gate": "V4.duration",
+      "passed": true,
+      "detail": "duration_ns=30118067 reps=120 block_ns=250984 stage=pilot"
+    },
+    {
+      "gate": "V5.repetitions",
+      "passed": true,
+      "detail": "reps=120"
+    },
+    {
+      "gate": "V18.interference",
+      "passed": true,
+      "detail": "no sustained external activity"
+    },
+    {
+      "gate": "V2.environment_snapshot",
+      "passed": true,
+      "detail": "pre=True post=True"
+    }
+  ],
+  "timing": {
+    "repetitions": 120,
+    "duration_ns": 30118067,
+    "block_ns": 250983.89166666666,
+    "in_band": false
+  },
+  "activity": {
+    "enabled": false
+  },
+  "pm": {
+    "enabled": false
+  },
+  "aligned_trace": {
+    "written": false
+  },
+  "interference": {
+    "available": true,
+    "contaminated": false,
+    "reasons": [],
+    "external_pids": [
+      3181766
+    ],
+    "baseline_memory_util": 0.0,
+    "device_samples": 5
+  },
+  "environment": {
+    "pre": true,
+    "post": true
+  },
+  "operator": {
+    "class": "gemm",
+    "variant": "short",
+    "implementation": "cublasLt",
+    "library_version": "13.1.1",
+    "api": "cublasLtMatmul",
+    "data_type": "bf16",
+    "compute_type": "fp32",
+    "layout": "row_major",
+    "shape": {
+      "m": 2048,
+      "n": 2048,
+      "k": 2048
+    },
+    "algorithm": {
+      "selection": "heuristic",
+      "algo_id": "0x15",
+      "heuristic_candidates": 7,
+      "workspace_bytes": 0
+    },
+    "analytical_flops": 17179900000.0,
+    "allocation_bytes": 25165824,
+    "expected_kernel_stages": [
+      "gemm"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+timestamp_utc=2026-12-07T09:41:24Z
+## nvidia-smi query
+NVIDIA GB10, 580.178.04, 12.1, 2528 MHz, [N/A], 62, 64.30 W, 96 %, 0 %, [N/A]
+## compute apps
+3181766, VLLM::EngineCore, 65493 MiB
+## pmon
+# gpu         pid   type     sm    mem    enc    dec    jpg    ofa    command 
+# Idx           #    C/G      %      %      %      %      %      %    name 
+    0    3181766     C      4      0      -      -      -      -    VLLM::EngineCor
+## mps
+## docker

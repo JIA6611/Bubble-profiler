@@ -310,3 +310,21 @@ claim.
 - Working tree after this status closure: only the four intentionally
   untracked Phase 0 handoff files remain.
 - Verdict: **IMPLEMENTATION PRESENT; EXPERIMENTS BLOCKED** - not PASS.
+
+## 16. Pilot Attempt Aborted by External Tenant (2026-12-07T09:41-09:42Z)
+
+- Preflight at 09:41:22Z: VLLM::EngineCore pid 3181766 sampled 0% SM five
+  times; pilot allowed to start under the frozen rule.
+- During the pilot the tenant resumed at 70-95% SM. The driver was stopped
+  after 11 completed runs plus one interrupted run.
+- Evidence root: `data/phase1/operator_matrix/pilot/20261207T094122Z/`.
+- `--allow-partial` validation: **11 observed, 1 valid, 10 rejected**, all 10
+  by `V18.interference` with the external pid/name recorded.
+- This is **not a pilot**: 1/80 runs is valid, and no repetition calibration
+  or formal decision may use it. Raw runs are retained.
+- The session cannot stop another user's process. Only the owner (`liz`) or an
+  administrator can free the GPU.
+- Corrections made while inspecting the real run output:
+  - root-Docker own-run process appears as `ld-linux-aarch6` in pmon and is now
+    excluded from the external-tenant rule (F1-0030);
+  - repo-relative run paths are resolved correctly by the validator (F1-0031).

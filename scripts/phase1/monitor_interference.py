@@ -23,10 +23,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 STOP = False
-# nvidia-smi pmon truncates process names (15 chars), so the runner appears as
-# "benchmark_runne". Own-run processes are excluded here; the external-tenant
-# rule only applies to other processes.
-EXCLUDED_NAME_PREFIXES = ("benchmark_run",)
+# nvidia-smi pmon truncates process names (15 chars). Own-run processes appear
+# as "benchmark_runne" when launched directly, and as "ld-linux-aarch6" when
+# launched through the authorized privileged Docker loader (the loader is the
+# visible process). Both are excluded; the external-tenant rule only applies to
+# other processes. The loader prefix is specific to this project's documented
+# Docker route.
+EXCLUDED_NAME_PREFIXES = ("benchmark_run", "ld-linux-aarch6")
 
 
 def on_signal(signum, frame):  # noqa: ARG001

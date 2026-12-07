@@ -1,0 +1,9 @@
+BubbleScope Phase 1 runner
+run_id=gemm_4096_bf16_activity_r00_20261207T094141911525188 benchmark=gemm workload=gemm mode=serial streams=1 instrumentation=activity
+stream[0]: cupti_stream_id=13
+allocation: 100663296 bytes
+repetitions: explicit 20
+post-enable warmup flush: 842238 ns
+warmup complete: iterations=500
+measurement: reps=20 duration_ns=74108323
+status=OK total_wall_ns=2867716165

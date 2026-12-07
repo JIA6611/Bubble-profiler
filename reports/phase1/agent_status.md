@@ -10,7 +10,7 @@ JIA6611/Bubble-profiler
 phase1/operator-microbench
 
 ## Current Milestone
-P1-M1 - **IMPLEMENTATION COMPLETE; PILOT BLOCKED BY EXTERNAL GPU TENANT**
+P1-M1 - **PILOT ABORTED; EXTERNAL VLLM TENANT STILL ACTIVE**
 
 ## Status
 The design gate received Codex `APPROVE` at 2026-12-07T17:25:05+0800
@@ -22,14 +22,18 @@ implemented. The correctness executable exits 0 and `reports/phase1/
 correctness.json` records `overall=PASS, exit_code=0`. All 18 negative/positive
 config cases and all 40 generated pilot configs pass `--check-config`.
 
-No pilot or formal performance run has launched: an external `VLLM::
-EngineCore` process (pid 3181766, user `liz`, 95% SM) is active. The driver
-preflight applied the frozen contamination rule and exited 3 BLOCKED at
-2026-12-07T09:35:50Z; evidence is
-`data/phase1/operator_matrix/pilot/20261207T093550Z/preflight_interference.txt`.
-No GPU experiment has produced performance data, and Phase 2 has not been
-entered. The milestone is not declared PASS by Claude; it waits for
-independent review.
+The external `VLLM::EngineCore` process (pid 3181766, user `liz`) is still
+active. A first preflight at 2026-12-07T09:35:50Z exited 3 BLOCKED at 95% SM.
+A later check saw 0% for five samples, so the pilot started at 09:41:22Z; the
+tenant resumed at 70-95% within two minutes and the driver was stopped after
+11 completed runs plus one interrupted run. `--allow-partial` validation
+reports 11 observed, 1 valid, 10 rejected by `V18.interference`. The partial
+matrix is retained only as contamination evidence and is **not** a pilot.
+
+The tenant cannot be stopped by this session: it belongs to another user, and
+killing or reprioritizing it is prohibited. No valid pilot/formal performance
+matrix exists, and Phase 2 has not been entered. The milestone is not declared
+PASS by Claude.
 
 ## Environment Check (2026-12-07)
 - GPU: NVIDIA GB10, compute capability 12.1, 48 SMs (VERIFIED)
@@ -93,15 +97,18 @@ independent review.
 - [x] Dry run confirms 80-run pilot plan; validator/profile builder smoke-tested
 
 ## In Progress
-- Await the external tenant's exit, then run the 80-run pilot, validate,
-  freeze formal repetitions and algorithms, and report the pilot checkpoint.
-- No pilot or formal run will start while the preflight returns BLOCKED.
+- Wait until the external tenant exits or is stopped by its owner. Do not
+  start another pilot while it is active; the 09:41:22Z partial matrix is not
+  usable as a pilot.
+- After a clean preflight, run the full 80-run pilot, validate, freeze formal
+  repetitions and algorithms, and report the pilot checkpoint.
 
 ## Current Blockers
-- **BLOCKED (pilot/formal)**: external `VLLM::EngineCore` pid 3181766 uses
-  95% SM. Per the frozen rule (`sm>=5%` or `mem>=5%` for two samples), no
-  performance run may start while it is active. The process is not ours and
-  was not touched.
+- **BLOCKED (pilot/formal)**: external `VLLM::EngineCore` pid 3181766 (user
+  `liz`, ~65 GB reserved, 134% CPU) fluctuates between 0% and 95% SM. It
+  resumed during the pilot and invalidated 10 of 11 runs. This session has no
+  authority to stop or deprioritize another user's process, and the rules
+  prohibit doing so.
 - PM counters require the authorized privileged Docker route.
 - No fused attention library is installed; M1 uses the labeled unfused
   cuBLAS + custom softmax implementation.
@@ -119,12 +126,14 @@ preflight record. No performance run occurred.
 re-verified with `git ls-remote`.
 
 ## Next Actions
-1. Record the implementation commit and push it.
-2. Wait for the external tenant to exit; re-run the driver preflight.
-3. Run the 80-run pilot only after preflight passes; validate all 80 runs.
+1. Commit and push the monitor/validator corrections and the aborted-pilot
+   evidence record.
+2. Wait for `VLLM::EngineCore` pid 3181766 to exit; the owner must stop it.
+3. Re-run the preflight and then the full 80-run pilot; validate all 80 runs.
 4. Freeze formal repetitions and any pinned algorithms; update the checkpoint.
 5. Run the 480-run formal matrix, validate, and build profiles. Do not enter
    Phase 2.
 
 ## Last Updated
-2026-12-07 (local) - implementation complete; pilot blocked by external tenant
+2026-12-07 (local) - pilot aborted when external tenant resumed; corrections
+committed; no valid pilot exists

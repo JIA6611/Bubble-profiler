@@ -1,0 +1,14 @@
+{
+  "schema": "bubblescope.run_summary.v1",
+  "status": "OK",
+  "run_id": "gemm_2048_bf16_pm_r00_20261207T094128347038420",
+  "config_sha256": "9dbb1bad1c4213613e93e749ccfa7bf5878fb4db5e6b87d66814b173cd945732",
+  "metrics_file_sha256": "3a6e2c9c4138a9fbfe504cee34c51b71760b0eb5bb2f33ce762ef36fbdbfa9c8",
+  "profiling_mode": "pm",
+  "timings_ns": {"setup": 583595037, "allocation": 458397549, "initialization": 3684927, "warmup": 1998364756, "measurement": 52311830, "pm_init": 685443522, "pm_start": 14731370, "pm_stop": 4265048, "pm_decode": 13935804, "pm_csv_write": 4686127, "pm_teardown": 34596682, "activity_flush": 0, "activity_csv_write": 0, "total_wall": 3171132229},
+  "measurement_phase": {"start_ns": 1796636492012570141, "end_ns": 1796636492064881971, "duration_ns": 52311830},
+  "activity": {"enabled": false, "buffers_completed": 0, "records": 0, "csv_rows": 0, "dropped_records": 0, "decode_errors": 0, "distinct_streams": 0, "span": 0},
+  "pm": {"enabled": true, "status": "ok", "samples": 540, "populated_samples": 540, "total_samples": 10000, "overflow": false, "config_passes": 1, "trigger": "time", "interval_ns": 100000, "valid_samples": 522, "boundary_samples": 2, "outside_samples": 15, "startup_anomaly_samples": 1},
+  "workload": {"type": "gemm", "blocks": 0, "threads": 0, "bytes_allocated": 25165824, "elements": 4194304, "repetitions": 120, "per_launch_ns_estimate": 435932},
+  "error": null
+}

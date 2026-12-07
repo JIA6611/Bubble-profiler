@@ -1,0 +1,5 @@
+timestamp_utc=2026-12-07T09:42:10Z
+## nvidia-smi query
+NVIDIA GB10, 580.178.04, 12.1, 2502 MHz, [N/A], 68, 27.69 W, 0 %, 0 %, [N/A]
+## compute apps
+3181766, VLLM::EngineCore, 65493 MiB

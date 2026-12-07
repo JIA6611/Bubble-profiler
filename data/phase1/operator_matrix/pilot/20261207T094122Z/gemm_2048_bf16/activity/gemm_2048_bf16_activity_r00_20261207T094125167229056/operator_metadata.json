@@ -1,0 +1,21 @@
+{
+  "schema": "bubblescope.operator_metadata.v1",
+  "run_id": "gemm_2048_bf16_activity_r00_20261207T094125167229056",
+  "config_sha256": "21f4a8d3f6c950c49e4c9ff7ec01fb356c46de692b9557e71498738a96440f34",
+  "workload_type": "gemm",
+  "operator": {
+  "class": "gemm",
+  "variant": "short",
+  "implementation": "cublasLt",
+  "library_version": "13.1.1",
+  "api": "cublasLtMatmul",
+  "data_type": "bf16",
+  "compute_type": "fp32",
+  "layout": "row_major",
+  "shape": {"m": 2048, "n": 2048, "k": 2048},
+  "algorithm": {"selection": "heuristic", "algo_id": "0x15", "heuristic_candidates": 7, "workspace_bytes": 0},
+  "analytical_flops": 1.71799e+10,
+  "allocation_bytes": 25165824,
+  "expected_kernel_stages": ["gemm"]
+}
+}

@@ -1,0 +1,11 @@
+timestamp_utc,monotonic_ns,row_type,pid,process_name,sm_pct,mem_pct,gpu_util_pct,gpu_mem_util_pct,sm_clock_mhz,mem_clock_mhz,temperature_c,power_w,memory_used_mib
+2026-12-07T09:41:23Z,333767171436078,device,,,,,0,0,2405,[N/A],55,12.28,[N/A]
+2026-12-07T09:41:23Z,333767171436078,process,3181766,VLLM::EngineCor,0,0,,,,,,,65493
+2026-12-07T09:41:23Z,333767532507459,device,,,,,5,0,2418,[N/A],56,13.32,[N/A]
+2026-12-07T09:41:23Z,333767532507459,process,3181766,VLLM::EngineCor,0,0,,,,,,,65493
+2026-12-07T09:41:24Z,333767865905613,device,,,,,96,0,2424,[N/A],70,37.88,[N/A]
+2026-12-07T09:41:24Z,333767865905613,process,3181766,VLLM::EngineCor,0,0,,,,,,,65493
+2026-12-07T09:41:24Z,333768206558829,device,,,,,96,0,2366,[N/A],70,63.13,[N/A]
+2026-12-07T09:41:24Z,333768206558829,process,3181766,VLLM::EngineCor,0,0,,,,,,,65493
+2026-12-07T09:41:24Z,333768546250668,device,,,,,96,0,2489,[N/A],62,74.88,[N/A]
+2026-12-07T09:41:24Z,333768546250668,process,3181766,VLLM::EngineCor,2,0,,,,,,,65493
