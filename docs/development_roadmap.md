@@ -58,10 +58,31 @@ Known platform constraints to carry forward:
 ## Phase 1 — Operator Microbenchmark and Resource Characterization
 
 Branch: `phase1/operator-microbench`
-Tasks:
+Status: P1-M0 in progress (infrastructure only). No operator profiles yet.
 
-- [ ] Benchmark harness (CUDA C++), operator catalog.
-- [ ] Compute/memory/tensor/reduction/attention-like operators.
+### P1-M0 — Microbenchmark Infrastructure
+
+| Milestone | Deliverable | Status |
+|---|---|---|
+| M0.1 | Phase 1 planning, architecture, config/data schema, metric policy | [~] |
+| M0.2 | Multi-stream Activity validation (independent, overlapping, event-dependent) | [ ] |
+| M0.3 | Config-driven benchmark runner + compute/memory/tiny synthetic workloads | [ ] |
+| M0.4 | Activity + PM Sampling integration, phase markers, privileged route | [ ] |
+| M0.5 | Four-configuration overhead evaluation, validation, final report | [ ] |
+
+P1-M0 exit criteria:
+
+- [ ] Runner reproduces a run from a JSON config and writes the unified schema.
+- [ ] Multi-stream timelines validated with zero dropped Activity records.
+- [ ] Activity-only, PM-only, and dual modes run under the authorized route.
+- [ ] Four configurations measured for each synthetic workload, >=10 runs each,
+      with kernel/phase/total wall and teardown/serialization costs separated.
+- [ ] Raw data committed or checksummed; aligned trace reproducible.
+- [ ] Final report states PASS / PARTIAL PASS / BLOCKED.
+
+### Later Phase 1 work (after P1-M0 acceptance)
+
+- [ ] Operator catalog: GEMM, Attention, MLP, reduction, memory kernels.
 - [ ] Per-operator resource profiles via PM Sampling.
 - [ ] Variance and stability analysis.
 - [ ] Operator profile schema + dataset.

@@ -82,6 +82,12 @@ data/phase0/raw/                   Raw artifacts (large files may stay local)
 data/phase0/processed/             Processed CSV outputs
 reports/phase0/                    Reports and status
 tests/phase0/                      Validation tests
+src/phase1/                        Benchmark harness, synthetic workloads, instrumentation
+scripts/phase1/                    Phase 1 drivers and analysis
+data/phase1/                       Phase 1 raw and summarized runs
+reports/phase1/                    Phase 1 reports and review artifacts
+tests/phase1/                      Phase 1 validators
+docs/phase1/                       Phase 1 architecture, schema, metric, execution docs
 docs/                              Research and design documents
 ```
 
@@ -104,7 +110,8 @@ Do not restructure core directories without updating this file and the user's ap
 ## 7. Git Rules
 
 - `main` holds stable, accepted milestones. Never commit directly to `main` during a phase.
-- Work happens on `phase0/gb10-feasibility` (and later `phaseN/...` branches).
+- Work happens on `phase0/gb10-feasibility`; Phase 1 work happens on
+  `phase1/operator-microbench` (and later `phaseN/...` branches).
 - Never merge a working branch into `main` without explicit user approval.
 - Never `git push --force`, never rewrite history, never use an orphan branch to overwrite an
   existing repository.
@@ -123,7 +130,7 @@ Do not restructure core directories without updating this file and the user's ap
   artifacts or unchecked raw traces.
 - If a push fails, keep the local commit, record its hash and the error, and report truthfully.
   Never claim GitHub was updated when it was not.
-- Update `reports/phase0/agent_status.md` after each milestone with the commit hash and push status.
+- Update `reports/<phase>/agent_status.md` after each milestone with the commit hash and push status.
 
 ## 8. Reproducibility Rules
 
@@ -181,7 +188,8 @@ Otherwise the phase is PARTIAL PASS (with an alternative route) or BLOCKED (with
 The reviewer must always be able to inspect a consistent, current snapshot of the working tree,
 including work that is not yet committed.
 
-Required artifacts (all under `reports/phase0/` unless noted):
+Required artifacts (under `reports/<phase>/`; Phase 0 uses `reports/phase0/`,
+Phase 1 uses `reports/phase1/`):
 
 | Artifact | Purpose |
 |---|---|

@@ -1,0 +1,80 @@
+{
+  "branch": "phase1/operator-microbench",
+  "files": {
+    ".gitignore": {
+      "sha256": "848edec40d3fce03b146daa4a8b90618e3d97164a60fc12f0dc5053ef4176594",
+      "size_bytes": 865,
+      "status": "complete"
+    },
+    "AGENTS.md": {
+      "sha256": "8b5690a5c575b7e06d6f60cfdb4280733bfdaff946b3afbc038fb03294bfce03",
+      "size_bytes": 12938,
+      "status": "complete"
+    },
+    "CMakeLists.txt": {
+      "sha256": "f011f0712fd32148883483e629a368ac11e99390abf0d081bbcc59682cdd5b27",
+      "size_bytes": 1637,
+      "status": "complete"
+    },
+    "README.md": {
+      "sha256": "bbc0a9b6150d8e0bff15101fbdb469cbdb64da67a66d587a1f87118db4c567fd",
+      "size_bytes": 7328,
+      "status": "complete"
+    },
+    "docs/phase1/benchmark_schema.md": {
+      "sha256": "32bcc8fdacf3f8ef82c4b5be9b0bd5e498f6907c9b38a527e68ae22cad8865fd",
+      "size_bytes": 9550,
+      "status": "complete"
+    },
+    "docs/phase1/execution_protocol.md": {
+      "sha256": "ae5acdfb1e8eb090d1c0819aacbc9139b8d91431cd3b25af175c669ee566618a",
+      "size_bytes": 6884,
+      "status": "complete"
+    },
+    "docs/phase1/infrastructure_architecture.md": {
+      "sha256": "3020c1251439332ae704601662324e2392df97412c83d8035d1a2d29332520d1",
+      "size_bytes": 9524,
+      "status": "complete"
+    },
+    "docs/phase1/metric_policy.md": {
+      "sha256": "9523873bff77d369889dc49d9be33581e73958cfa7186704f751106612fd8622",
+      "size_bytes": 4895,
+      "status": "complete"
+    },
+    "reports/phase1/agent_status.md": {
+      "sha256": "cad3472250e526d38ad042334dda147c94a679ae80e399a3b04ece2927c5d862",
+      "size_bytes": 2577,
+      "status": "complete"
+    },
+    "reports/phase1/command_history.log": {
+      "sha256": "19f2425d9c95a2e391adf3c74acd9da5a9641e319b8cf93fb2f29999d4264adb",
+      "size_bytes": 1798,
+      "status": "complete"
+    },
+    "reports/phase1/findings.md": {
+      "sha256": "1adcb07c1026a9318a7d5ae39647d6643db158df7830c52b5fd8e9d3cfa58a11",
+      "size_bytes": 2325,
+      "status": "complete"
+    },
+    "reports/phase1/review_checkpoint.md": {
+      "sha256": "b16c3b12337f6b71a4ee4b169141ba9af2b0140de94a097a1ce9f364aab731ff",
+      "size_bytes": 3088,
+      "status": "complete"
+    },
+    "scripts/phase1/update_review_manifest.py": {
+      "sha256": "cc04ff91b8714f67d51637e9942a58b383be5048c6a2d38f1bed903b838a9c5d",
+      "size_bytes": 4689,
+      "status": "complete"
+    }
+  },
+  "files_in_progress": [],
+  "generated_at": "2026-12-07T15:56:01+08:00",
+  "head_commit": "bfd349991e9e0c0b0f1fb85225f6d0d5559d340c",
+  "head_subject": "phase0(report): record M7 push status",
+  "host": "spark-76b8",
+  "incomplete_logs": [],
+  "oversized_files_skipped": [],
+  "phase": "phase1",
+  "schema": "bubblescope.review_manifest.v1",
+  "worktree_dirty": true
+}
