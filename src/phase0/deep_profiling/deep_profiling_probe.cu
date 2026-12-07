@@ -82,6 +82,11 @@ std::string json_outcome(const Outcome& o) {
 
 // Enough arithmetic to generate PC samples, and a data-dependent store so the
 // compiler cannot remove the loop.
+__global__ void pc_vector_add(const int* a, const int* b, int* c, int n) {
+  const int i = blockDim.x * blockIdx.x + threadIdx.x;
+  if (i < n) c[i] = a[i] + b[i];
+}
+
 __global__ void pc_probe_kernel(float* out, int iters) {
   float x = static_cast<float>(threadIdx.x) * 1.0e-7f + 0.125f;
   float y = x + 0.25f;
@@ -105,6 +110,8 @@ struct PcRuntimeResult {
   size_t remaining_pcs = 0;
   bool hardware_buffer_full = false;
   size_t stall_reason_count = 0;
+  std::string runtime_error;
+  std::string config_status;
   std::string first_function;
   uint32_t first_function_samples = 0;
 };
@@ -115,6 +122,17 @@ int main(int argc, char** argv) {
   std::string out_path;
   bool run_pc = true;
   bool run_range = true;
+  size_t pc_capacity = 16384;
+  size_t pc_hw_mb = 8;
+  size_t pc_scratch_mb = 8;
+  int pc_launches = 1;
+  int pc_iters = 20000;
+  int pc_blocks = 64;
+  bool pc_serialized = false;
+  bool pc_no_config = false;
+  bool pc_minimal_config = false;
+  bool pc_vector_workload = false;
+  uint32_t pc_period = 0;
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "--json") == 0 && i + 1 < argc) {
       out_path = argv[++i];
@@ -122,12 +140,52 @@ int main(int argc, char** argv) {
       run_pc = false;
     } else if (std::strcmp(argv[i], "--skip-range") == 0) {
       run_range = false;
+    } else if (std::strcmp(argv[i], "--pc-capacity") == 0 && i + 1 < argc) {
+      pc_capacity = std::strtoull(argv[++i], nullptr, 10);
+    } else if (std::strcmp(argv[i], "--pc-hw-mb") == 0 && i + 1 < argc) {
+      pc_hw_mb = std::strtoull(argv[++i], nullptr, 10);
+    } else if (std::strcmp(argv[i], "--pc-scratch-mb") == 0 && i + 1 < argc) {
+      pc_scratch_mb = std::strtoull(argv[++i], nullptr, 10);
+    } else if (std::strcmp(argv[i], "--pc-launches") == 0 && i + 1 < argc) {
+      pc_launches = std::atoi(argv[++i]);
+    } else if (std::strcmp(argv[i], "--pc-iters") == 0 && i + 1 < argc) {
+      pc_iters = std::atoi(argv[++i]);
+    } else if (std::strcmp(argv[i], "--pc-blocks") == 0 && i + 1 < argc) {
+      pc_blocks = std::atoi(argv[++i]);
+    } else if (std::strcmp(argv[i], "--pc-no-config") == 0) {
+      pc_no_config = true;
+    } else if (std::strcmp(argv[i], "--pc-minimal-config") == 0) {
+      pc_minimal_config = true;
+    } else if (std::strcmp(argv[i], "--pc-vector") == 0) {
+      pc_vector_workload = true;
+    } else if (std::strcmp(argv[i], "--pc-period") == 0 && i + 1 < argc) {
+      pc_period = std::strtoul(argv[++i], nullptr, 10);
+    } else if (std::strcmp(argv[i], "--pc-mode") == 0 && i + 1 < argc) {
+      const std::string mode = argv[++i];
+      if (mode == "serialized") {
+        pc_serialized = true;
+      } else if (mode != "continuous") {
+        std::fprintf(stderr, "invalid --pc-mode %s\n", mode.c_str());
+        return 2;
+      }
     } else {
       std::fprintf(stderr,
-                   "usage: %s [--json PATH] [--skip-pc] [--skip-range]\n",
+                   "usage: %s [--json PATH] [--skip-pc] [--skip-range]\n"
+                   "       [--pc-capacity N] [--pc-hw-mb N] "
+                   "[--pc-scratch-mb N]\n"
+                   "       [--pc-launches N] [--pc-iters N] [--pc-blocks N]\n"
+                   "       [--pc-mode continuous|serialized] [--pc-no-config]\n"
+                   "       [--pc-minimal-config] [--pc-vector]\n",
                    argv[0]);
       return 2;
     }
+  }
+
+  if (pc_capacity == 0 || pc_hw_mb == 0 || pc_scratch_mb == 0 ||
+      pc_launches < 1 || pc_iters < 1 || pc_blocks < 1 ||
+      (pc_period != 0 && (pc_period < 5 || pc_period > 31))) {
+    std::fprintf(stderr, "invalid PC sampling probe configuration\n");
+    return 2;
   }
 
   try {
@@ -136,22 +194,68 @@ int main(int argc, char** argv) {
       throw std::runtime_error("cuInit failed: " +
                                std::to_string(cuda_result));
     }
-    // Use the runtime's primary context so CUPTI and kernel launches agree.
-    cudaError_t runtime_result = cudaFree(nullptr);
-    if (runtime_result != cudaSuccess) {
-      throw std::runtime_error(std::string("cudaFree(0) failed: ") +
-                               cudaGetErrorString(runtime_result));
+    Outcome profiler_init;
+    Outcome pc_device_supported;
+    int pc_is_supported = -1;
+    if (run_pc) {
+      // The upstream sample initializes the profiler and checks device
+      // support before creating the profiling context.
+      int init_device = 0;
+      cudaGetDevice(&init_device);
+      CUpti_Profiler_Initialize_Params init = {
+          CUpti_Profiler_Initialize_Params_STRUCT_SIZE};
+      profiler_init = outcome(cuptiProfilerInitialize(&init));
+      if (profiler_init.code == CUPTI_SUCCESS) {
+        CUpti_Profiler_DeviceSupported_Params support = {
+            CUpti_Profiler_DeviceSupported_Params_STRUCT_SIZE};
+        support.cuDevice = init_device;
+        support.api = CUPTI_PROFILER_PC_SAMPLING;
+        pc_device_supported = outcome(cuptiProfilerDeviceSupported(&support));
+        pc_is_supported = static_cast<int>(support.isSupported);
+      }
     }
     CUcontext context = nullptr;
-    cuda_result = cuCtxGetCurrent(&context);
-    if (cuda_result != CUDA_SUCCESS || context == nullptr) {
-      throw std::runtime_error("cuCtxGetCurrent failed");
+    CUcontext created_context = nullptr;
+    if (run_pc) {
+      // Mirror the upstream start/stop PC sampling sample: initialize the
+      // runtime device selection, then create an explicit context and launch
+      // the PC-sampled kernels on it. Primary-context PC sampling on GB10
+      // starts successfully but returns zero samples.
+      int device = 0;
+      cudaError_t device_result = cudaGetDevice(&device);
+      if (device_result != cudaSuccess) {
+        throw std::runtime_error(std::string("cudaGetDevice failed: ") +
+                                 cudaGetErrorString(device_result));
+      }
+      CUcontext current_context = nullptr;
+      cuCtxGetCurrent(&current_context);
+      CUdevice cu_device = 0;
+      cuda_result = cuDeviceGet(&cu_device, device);
+      if (cuda_result != CUDA_SUCCESS) {
+        throw std::runtime_error("cuDeviceGet failed");
+      }
+      cuda_result = cuCtxCreate(&created_context, nullptr, 0, cu_device);
+      if (cuda_result != CUDA_SUCCESS || created_context == nullptr) {
+        throw std::runtime_error("cuCtxCreate failed");
+      }
+      context = created_context;
+    } else {
+      cudaError_t runtime_result = cudaFree(nullptr);
+      if (runtime_result != cudaSuccess) {
+        throw std::runtime_error(std::string("cudaFree(0) failed: ") +
+                                 cudaGetErrorString(runtime_result));
+      }
+      cuda_result = cuCtxGetCurrent(&context);
+      if (cuda_result != CUDA_SUCCESS || context == nullptr) {
+        throw std::runtime_error("cuCtxGetCurrent failed");
+      }
     }
 
     Outcome pc_enable;
     Outcome pc_disable;
     PcRuntimeResult pc_runtime;
     if (run_pc) {
+      float* pc_out = nullptr;
       CUpti_PCSamplingEnableParams enable{};
       enable.size = CUpti_PCSamplingEnableParamsSize;
       enable.ctx = context;
@@ -170,6 +274,7 @@ int main(int argc, char** argv) {
           std::vector<char*> names(num_stall_reasons, nullptr);
           std::vector<uint32_t> indices(num_stall_reasons, 0);
           for (size_t i = 0; i < num_stall_reasons; ++i) {
+            indices[i] = static_cast<uint32_t>(i);
             names[i] = new char[CUPTI_STALL_REASON_STRING_SIZE]();
           }
           CUpti_PCSamplingGetStallReasonsParams reasons{};
@@ -180,31 +285,46 @@ int main(int argc, char** argv) {
           reasons.stallReasons = names.data();
           const CUptiResult reasons_res = cuptiPCSamplingGetStallReasons(&reasons);
           if (reasons_res == CUPTI_SUCCESS) {
-            const size_t n_pcs = 4096;
+            const size_t n_pcs = pc_capacity;
             std::vector<CUpti_PCSamplingPCData> pcs(n_pcs);
             std::vector<std::vector<CUpti_PCSamplingStallReason>> stalls(
                 n_pcs, std::vector<CUpti_PCSamplingStallReason>(
                            num_stall_reasons));
             for (size_t i = 0; i < n_pcs; ++i) {
-              pcs[i].size = sizeof(CUpti_PCSamplingPCData);
               pcs[i].stallReason = stalls[i].data();
-              pcs[i].stallReasonCount = num_stall_reasons;
             }
-            CUpti_PCSamplingData data{};
+            CUpti_PCSamplingData data;
             data.size = sizeof(CUpti_PCSamplingData);
             data.collectNumPcs = n_pcs;
             data.pPcData = pcs.data();
+
+            // The configured sampling buffer and the GetData output must be
+            // distinct objects (upstream sample behavior). Sharing one object
+            // yields zero samples on GB10.
+            std::vector<CUpti_PCSamplingPCData> config_pcs(n_pcs);
+            std::vector<std::vector<CUpti_PCSamplingStallReason>> config_stalls(
+                n_pcs, std::vector<CUpti_PCSamplingStallReason>(
+                           num_stall_reasons));
+            for (size_t i = 0; i < n_pcs; ++i) {
+              config_pcs[i].stallReason = config_stalls[i].data();
+            }
+            CUpti_PCSamplingData config_data;
+            config_data.size = sizeof(CUpti_PCSamplingData);
+            config_data.collectNumPcs = n_pcs;
+            config_data.pPcData = config_pcs.data();
 
             CUpti_PCSamplingConfigurationInfo sampling_buffer{};
             sampling_buffer.attributeType =
                 CUPTI_PC_SAMPLING_CONFIGURATION_ATTR_TYPE_SAMPLING_DATA_BUFFER;
             sampling_buffer.attributeData.samplingDataBufferData
-                .samplingDataBuffer = &data;
+                .samplingDataBuffer = &config_data;
             CUpti_PCSamplingConfigurationInfo collection_mode{};
             collection_mode.attributeType =
                 CUPTI_PC_SAMPLING_CONFIGURATION_ATTR_TYPE_COLLECTION_MODE;
             collection_mode.attributeData.collectionModeData.collectionMode =
-                CUPTI_PC_SAMPLING_COLLECTION_MODE_CONTINUOUS;
+                pc_serialized
+                    ? CUPTI_PC_SAMPLING_COLLECTION_MODE_KERNEL_SERIALIZED
+                    : CUPTI_PC_SAMPLING_COLLECTION_MODE_CONTINUOUS;
             CUpti_PCSamplingConfigurationInfo start_stop{};
             start_stop.attributeType =
                 CUPTI_PC_SAMPLING_CONFIGURATION_ATTR_TYPE_ENABLE_START_STOP_CONTROL;
@@ -221,36 +341,90 @@ int main(int argc, char** argv) {
             hardware_buffer.attributeType =
                 CUPTI_PC_SAMPLING_CONFIGURATION_ATTR_TYPE_HARDWARE_BUFFER_SIZE;
             hardware_buffer.attributeData.hardwareBufferSizeData
-                .hardwareBufferSize = 4u * 1024u * 1024u;
+                .hardwareBufferSize = pc_hw_mb * 1024u * 1024u;
             CUpti_PCSamplingConfigurationInfo scratch_buffer{};
             scratch_buffer.attributeType =
                 CUPTI_PC_SAMPLING_CONFIGURATION_ATTR_TYPE_SCRATCH_BUFFER_SIZE;
             scratch_buffer.attributeData.scratchBufferSizeData
-                .scratchBufferSize = 4u * 1024u * 1024u;
+                .scratchBufferSize = pc_scratch_mb * 1024u * 1024u;
 
-            std::vector<CUpti_PCSamplingConfigurationInfo> attributes = {
-                sampling_buffer, collection_mode, start_stop, stall_reason,
-                hardware_buffer, scratch_buffer};
+            CUpti_PCSamplingConfigurationInfo sampling_period{};
+            sampling_period.attributeType =
+                CUPTI_PC_SAMPLING_CONFIGURATION_ATTR_TYPE_SAMPLING_PERIOD;
+            sampling_period.attributeData.samplingPeriodData.samplingPeriod =
+                pc_period;
+            std::vector<CUpti_PCSamplingConfigurationInfo> attributes;
+            if (pc_minimal_config) {
+              attributes = {start_stop, sampling_buffer};
+            } else {
+              attributes = {sampling_buffer, collection_mode, start_stop,
+                            stall_reason, hardware_buffer, scratch_buffer};
+              if (pc_period != 0) attributes.push_back(sampling_period);
+            }
             CUpti_PCSamplingConfigurationInfoParams config{};
             config.size = CUpti_PCSamplingConfigurationInfoParamsSize;
             config.ctx = context;
             config.numAttributes = attributes.size();
             config.pPCSamplingConfigurationInfo = attributes.data();
-            pc_runtime.configured =
-                outcome(cuptiPCSamplingSetConfigurationAttribute(&config));
+            if (pc_no_config) {
+              pc_runtime.configured = outcome(CUPTI_SUCCESS);
+            } else {
+              pc_runtime.configured =
+                  outcome(cuptiPCSamplingSetConfigurationAttribute(&config));
+              for (const auto& attribute : attributes) {
+                pc_runtime.config_status +=
+                    std::to_string(static_cast<int>(attribute.attributeType)) +
+                    ":" +
+                    std::to_string(static_cast<int>(attribute.attributeStatus)) +
+                    ",";
+              }
+            }
             if (pc_runtime.configured.code == CUPTI_SUCCESS) {
+              // Mirror the upstream sample: one kernel outside the sampling
+              // range, after configuration and immediately before Start.
+              cudaMalloc(&pc_out, 512 * sizeof(float));
+              pc_probe_kernel<<<64, 256>>>(pc_out, 1000);
+              cudaDeviceSynchronize();
               CUpti_PCSamplingStartParams start{};
               start.size = CUpti_PCSamplingStartParamsSize;
               start.ctx = context;
               pc_runtime.started = outcome(cuptiPCSamplingStart(&start));
               if (pc_runtime.started.code == CUPTI_SUCCESS) {
-                float* out = nullptr;
-                cudaMalloc(&out, 512 * sizeof(float));
-                for (int launch = 0; launch < 4; ++launch) {
-                  pc_probe_kernel<<<512, 256>>>(out, 300000);
+                cudaError_t launch_error = cudaGetLastError();
+                if (launch_error != cudaSuccess) {
+                  pc_runtime.runtime_error = cudaGetErrorString(launch_error);
                 }
-                cudaDeviceSynchronize();
-                cudaFree(out);
+                if (pc_vector_workload) {
+                  const int n = 32000;
+                  int* a = nullptr;
+                  int* b = nullptr;
+                  int* c = nullptr;
+                  cudaMalloc(&a, n * sizeof(int));
+                  cudaMalloc(&b, n * sizeof(int));
+                  cudaMalloc(&c, n * sizeof(int));
+                  cudaMemset(a, 0, n * sizeof(int));
+                  cudaMemset(b, 0, n * sizeof(int));
+                  for (int launch = 0; launch < pc_launches; ++launch) {
+                    pc_vector_add<<<125, 256>>>(a, b, c, n);
+                  }
+                  cudaDeviceSynchronize();
+                  cudaFree(a);
+                  cudaFree(b);
+                  cudaFree(c);
+                } else {
+                  for (int launch = 0; launch < pc_launches; ++launch) {
+                    pc_probe_kernel<<<pc_blocks, 256>>>(pc_out, pc_iters);
+                  }
+                  cudaDeviceSynchronize();
+                }
+                cudaError_t work_error = cudaDeviceSynchronize();
+                if (work_error != cudaSuccess) {
+                  pc_runtime.runtime_error = cudaGetErrorString(work_error);
+                }
+                cudaError_t last_error = cudaGetLastError();
+                if (last_error != cudaSuccess) {
+                  pc_runtime.runtime_error = cudaGetErrorString(last_error);
+                }
                 CUpti_PCSamplingStopParams stop{};
                 stop.size = CUpti_PCSamplingStopParamsSize;
                 stop.ctx = context;
@@ -289,9 +463,9 @@ int main(int argc, char** argv) {
         disable.ctx = context;
         pc_disable = outcome(cuptiPCSamplingDisable(&disable));
       }
+      if (pc_out != nullptr) cudaFree(pc_out);
     }
 
-    Outcome profiler_init;
     Outcome chip_name;
     Outcome availability_size;
     Outcome availability_fill;
@@ -299,11 +473,12 @@ int main(int argc, char** argv) {
     size_t availability_bytes = 0;
 
     if (run_range) {
-      CUpti_Profiler_Initialize_Params init = {
-          CUpti_Profiler_Initialize_Params_STRUCT_SIZE};
-      const CUptiResult res = cuptiProfilerInitialize(&init);
-      profiler_init = outcome(res);
-      if (res == CUPTI_SUCCESS) {
+      if (profiler_init.code < 0) {
+        CUpti_Profiler_Initialize_Params init = {
+            CUpti_Profiler_Initialize_Params_STRUCT_SIZE};
+        profiler_init = outcome(cuptiProfilerInitialize(&init));
+      }
+      if (profiler_init.code == CUPTI_SUCCESS) {
         CUpti_Device_GetChipName_Params chip_params = {
             CUpti_Device_GetChipName_Params_STRUCT_SIZE};
         chip_params.deviceIndex = 0;
@@ -331,10 +506,13 @@ int main(int argc, char** argv) {
               outcome(cuptiProfilerGetCounterAvailability(&fill_params));
         }
 
-        CUpti_Profiler_DeInitialize_Params deinit = {
-            CUpti_Profiler_DeInitialize_Params_STRUCT_SIZE};
-        cuptiProfilerDeInitialize(&deinit);
       }
+    }
+
+    if (profiler_init.code == CUPTI_SUCCESS) {
+      CUpti_Profiler_DeInitialize_Params deinit = {
+          CUpti_Profiler_DeInitialize_Params_STRUCT_SIZE};
+      cuptiProfilerDeInitialize(&deinit);
     }
 
     std::ostringstream json;
@@ -343,12 +521,28 @@ int main(int argc, char** argv) {
          << "  \"generated_at\": \"" << iso8601_now() << "\",\n"
          << "  \"host\": \"spark-76b8\",\n"
          << "  \"chip_name\": \"" << chip << "\",\n"
+         << "  \"pc_probe_config\": {\"capacity_pcs\": " << pc_capacity
+         << ", \"hardware_buffer_mb\": " << pc_hw_mb
+         << ", \"scratch_buffer_mb\": " << pc_scratch_mb
+         << ", \"launches\": " << pc_launches << ", \"iters\": " << pc_iters
+         << ", \"blocks\": " << pc_blocks << ", \"mode\": \""
+         << (pc_serialized ? "kernel_serialized" : "continuous")
+         << "\", \"default_config\": " << (pc_no_config ? "true" : "false")
+         << ", \"minimal_config\": " << (pc_minimal_config ? "true" : "false")
+         << ", \"vector_workload\": " << (pc_vector_workload ? "true" : "false")
+         << ", \"sampling_period\": " << pc_period << "},\n"
+         << "  \"pc_profiler_init\": " << json_outcome(profiler_init)
+         << ",\n  \"pc_device_supported\": "
+         << json_outcome(pc_device_supported) << ",\n  \"pc_is_supported\": "
+         << pc_is_supported << ",\n"
          << "  \"pc_sampling\": {\"enable\": " << json_outcome(pc_enable)
          << ", \"configured\": " << json_outcome(pc_runtime.configured)
          << ", \"started\": " << json_outcome(pc_runtime.started)
          << ", \"stopped\": " << json_outcome(pc_runtime.stopped)
          << ", \"get_data\": " << json_outcome(pc_runtime.got_data)
          << ", \"disable\": " << json_outcome(pc_disable)
+         << ", \"runtime_error\": \"" << pc_runtime.runtime_error << "\""
+         << ", \"config_status\": \"" << pc_runtime.config_status << "\""
          << ", \"stall_reason_count\": " << pc_runtime.stall_reason_count
          << ", \"total_samples\": " << pc_runtime.total_samples
          << ", \"dropped_samples\": " << pc_runtime.dropped_samples
@@ -375,6 +569,7 @@ int main(int argc, char** argv) {
       write_atomic(out_path, json.str());
     }
     std::cout << json.str();
+    if (created_context != nullptr) cuCtxDestroy(created_context);
     return 0;
   } catch (const std::exception& ex) {
     std::fprintf(stderr, "deep_profiling_probe: %s\n", ex.what());

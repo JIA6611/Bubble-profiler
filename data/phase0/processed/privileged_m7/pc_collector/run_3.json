@@ -1,0 +1,9 @@
+{
+  "schema": "bubblescope.pc_sampling.v1",
+  "generated_at": "2026-12-07T05:46:40Z",
+  "host": "spark-76b8",
+  "device_name": "NVIDIA GB10",
+  "compute_capability": "12.1",
+  "pc_sampling": {"status": "OK", "stall_reason_count": 36, "capacity_pcs": 100, "launches_per_kernel": 2, "total_samples": 1324, "dropped_samples": 0, "non_user_kernel_samples": 0, "total_pcs": 26, "range_id": 1, "remaining_pcs": 0, "hardware_buffer_full": false, "first_function": "_ZN53_GLOBAL__N__2393ca09_24_pc_sampling_collector_cu_main10vector_subEPKiS1_Pii", "samples_in_pc_entries": 2628},
+  "stall_reasons": {"smsp__pcsamp_warps_issue_stalled_branch_resolving": 3, "smsp__pcsamp_warps_issue_stalled_branch_resolving_not_issued": 3, "smsp__pcsamp_warps_issue_stalled_drain": 15, "smsp__pcsamp_warps_issue_stalled_long_scoreboard_not_issued": 820, "smsp__pcsamp_warps_issue_stalled_long_scoreboard": 821, "smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued": 69, "smsp__pcsamp_warps_issue_stalled_no_instructions": 378, "smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued": 9, "smsp__pcsamp_warps_issue_stalled_wait": 14, "smsp__pcsamp_warps_issue_stalled_mio_throttle": 10, "smsp__pcsamp_warps_issue_stalled_short_scoreboard": 76, "smsp__pcsamp_warps_issue_stalled_no_instructions_not_issued": 378, "smsp__pcsamp_warps_issue_stalled_not_selected": 3, "smsp__pcsamp_warps_issue_stalled_selected": 4, "smsp__pcsamp_warps_issue_stalled_wait_not_issued": 10, "smsp__pcsamp_warps_issue_stalled_drain_not_issued": 15}
+}

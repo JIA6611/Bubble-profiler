@@ -1,0 +1,71 @@
+Device Name: NVIDIA GB10
+Device compute capability: 12.1
+Launching VectorMultiply
+----- PC sampling start -----
+Launching VectorAdd
+Launching VectorSubtract
+----- PC sampling stop -----
+----- PC sampling data for range defined by cuptiPCSamplingStart() and cuptiPCSamplingStop() -----
+, pcOffset : 0x140, stallReasonCount: 3, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_drain_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_drain, samples: 1
+, pcOffset : 0x100, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 1
+, pcOffset : 0xb0, stallReasonCount: 3, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_not_selected, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 1
+, pcOffset : 0xc0, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 3, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 4
+, pcOffset : 0xa0, stallReasonCount: 3, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_not_selected, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 2
+, pcOffset : 0xb0, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 2
+, pcOffset : 0x50, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 10, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 10
+, pcOffset : 0xc0, stallReasonCount: 3, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 4, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 4, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 2
+, pcOffset : 0x110, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard_not_issued, samples: 25, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard, samples: 25
+, pcOffset : 0xf0, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 2
+, pcOffset : 0x130, stallReasonCount: 1, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 1
+, pcOffset : 0x110, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard_not_issued, samples: 31, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard, samples: 31
+, pcOffset : 0x140, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_drain_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_drain, samples: 2
+, pcOffset : 0x0, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_no_instructions_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_no_instructions, samples: 1
+, pcOffset : 0x50, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 1
+, pcOffset : 0x70, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 2
+, pcOffset : 0x80, stallReasonCount: 1, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_not_selected, samples: 1
+, pcOffset : 0x80, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 1
+, pcOffset : 0xa0, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 1
+Number of PCs remaining to be collected: 0, range id: 1, total samples: 98, dropped samples: 0, non user kernels total samples: 0
+--------------------------------------------------------------------------------------------------
+Launching VectorMultiply
+----- PC sampling start -----
+Launching VectorMultiply
+Launching VectorAdd
+Launching VectorSubtract
+----- PC sampling stop -----
+----- PC sampling data for range defined by cuptiPCSamplingStart() and cuptiPCSamplingStop() -----
+, pcOffset : 0x140, stallReasonCount: 4, functionName: _Z14VectorMultiplyPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_drain_not_issued, samples: 5, stallReason: smsp__pcsamp_warps_issue_stalled_drain, samples: 5, stallReason: smsp__pcsamp_warps_issue_stalled_branch_resolving_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_branch_resolving, samples: 1
+, pcOffset : 0x110, stallReasonCount: 2, functionName: _Z14VectorMultiplyPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard_not_issued, samples: 23, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard, samples: 25
+, pcOffset : 0x0, stallReasonCount: 1, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_no_instructions, samples: 1
+, pcOffset : 0x30, stallReasonCount: 1, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 1
+, pcOffset : 0x40, stallReasonCount: 1, functionName: _Z14VectorMultiplyPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 1
+, pcOffset : 0x50, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 1
+, pcOffset : 0x50, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 5
+, pcOffset : 0x90, stallReasonCount: 1, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 1
+, pcOffset : 0x70, stallReasonCount: 1, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 1
+, pcOffset : 0x80, stallReasonCount: 3, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 2
+, pcOffset : 0xa0, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 1
+, pcOffset : 0x100, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 2
+, pcOffset : 0x110, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard_not_issued, samples: 28, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard, samples: 28
+, pcOffset : 0x140, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_drain_not_issued, samples: 3, stallReason: smsp__pcsamp_warps_issue_stalled_drain, samples: 3
+, pcOffset : 0x0, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_no_instructions_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_no_instructions, samples: 1
+, pcOffset : 0x40, stallReasonCount: 1, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 1
+, pcOffset : 0x30, stallReasonCount: 1, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 1
+, pcOffset : 0x70, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 1
+, pcOffset : 0x50, stallReasonCount: 2, functionName: _Z14VectorMultiplyPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 5, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 7
+, pcOffset : 0x80, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 2
+, pcOffset : 0xc0, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 2, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 2
+, pcOffset : 0xa0, stallReasonCount: 4, functionName: _Z14VectorMultiplyPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 1
+, pcOffset : 0xb0, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 1
+, pcOffset : 0xb0, stallReasonCount: 2, functionName: _Z14VectorMultiplyPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_mio_throttle, samples: 1
+, pcOffset : 0xd0, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 1
+, pcOffset : 0xc0, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 1
+, pcOffset : 0xc0, stallReasonCount: 2, functionName: _Z14VectorMultiplyPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 1
+, pcOffset : 0xe0, stallReasonCount: 2, functionName: _Z9VectorAddPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_short_scoreboard, samples: 1
+, pcOffset : 0xd0, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 1
+, pcOffset : 0x100, stallReasonCount: 2, functionName: _Z14VectorMultiplyPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_math_pipe_throttle_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_math_pipe_throttle, samples: 1
+, pcOffset : 0x110, stallReasonCount: 2, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard_not_issued, samples: 24, stallReason: smsp__pcsamp_warps_issue_stalled_long_scoreboard, samples: 25
+, pcOffset : 0x140, stallReasonCount: 7, functionName: _Z14VectorSubtractPKiS0_Pii, correlationID: 0, stallReason: smsp__pcsamp_warps_issue_stalled_wait_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_selected, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_drain_not_issued, samples: 4, stallReason: smsp__pcsamp_warps_issue_stalled_drain, samples: 4, stallReason: smsp__pcsamp_warps_issue_stalled_branch_resolving_not_issued, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_wait, samples: 1, stallReason: smsp__pcsamp_warps_issue_stalled_branch_resolving, samples: 1
+Number of PCs remaining to be collected: 0, range id: 2, total samples: 136, dropped samples: 0, non user kernels total samples: 0
+--------------------------------------------------------------------------------------------------
+Launching VectorMultiply

@@ -1,0 +1,12 @@
+{
+  "schema": "bubblescope.deep_profiling_probe.v1",
+  "generated_at": "2026-12-07T05:47:32Z",
+  "host": "spark-76b8",
+  "chip_name": "",
+  "pc_probe_config": {"capacity_pcs": 16384, "hardware_buffer_mb": 8, "scratch_buffer_mb": 8, "launches": 1, "iters": 20000, "blocks": 64, "mode": "continuous", "default_config": false, "minimal_config": false, "vector_workload": false, "sampling_period": 0},
+  "pc_profiler_init": {"code": 0, "string": "CUPTI_SUCCESS"},
+  "pc_device_supported": {"code": 0, "string": "CUPTI_SUCCESS"},
+  "pc_is_supported": 3,
+  "pc_sampling": {"enable": {"code": 0, "string": "CUPTI_SUCCESS"}, "configured": {"code": 0, "string": "CUPTI_SUCCESS"}, "started": {"code": 0, "string": "CUPTI_SUCCESS"}, "stopped": {"code": 0, "string": "CUPTI_SUCCESS"}, "get_data": {"code": 0, "string": "CUPTI_SUCCESS"}, "disable": {"code": 0, "string": "CUPTI_SUCCESS"}, "runtime_error": "", "config_status": "8:0,5:0,6:0,2:0,4:0,3:0,", "stall_reason_count": 36, "total_samples": 23777, "dropped_samples": 0, "non_user_kernel_samples": 0, "total_pcs": 8, "remaining_pcs": 0, "hardware_buffer_full": false, "first_function": "_ZN52_GLOBAL__N__4d9c066a_23_deep_profiling_probe_cu_main15pc_probe_kernelEPfi", "first_function_samples": 7498},
+  "range_profiling": {"profiler_initialize": {"code": 0, "string": "CUPTI_SUCCESS"}, "chip_name": {"code": -1, "string": "NOT_CALLED"}, "availability_size": {"code": -1, "string": "NOT_CALLED"}, "availability_bytes": 0, "availability_fill": {"code": -1, "string": "NOT_CALLED"}}
+}

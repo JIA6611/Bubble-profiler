@@ -1,17 +1,21 @@
 # Task 6 — Deep Profiling Capability Survey (GB10)
 
-Date: 2026-12-06
-Milestone: M6
-Verdict: **PARTIAL PASS** — APIs are exposed and partially configurable, but every
-counter-sampling start path is blocked for the non-root user.
+Date: 2026-12-07
+Milestone: M7 (completes Task 6 under authorized privileged execution)
+Verdict: **PASS** — PC Sampling and Range Profiling are both exercised at runtime
+on GB10 under the privileged route; the non-root permission boundary is recorded.
 
 ## 1. Scope
 
 Task 6 asks which deep-profiling mechanisms exist on GB10, how they differ from
 PM Sampling and Activity, and which can actually run in this environment. The
 survey covers CUPTI PC Sampling, CUPTI Range Profiling, SASS metrics, and the
-Nsight Compute replay model. It does not implement a full deep-profiling
-pipeline.
+Nsight Compute replay model. It does not mandate a full deep-profiling pipeline.
+
+Execution context: `RmProfilingAdminOnly: 1` still denies non-root counter access.
+The privileged runs use `docker run --rm --privileged --gpus all` with the host root
+mounted read-only, explicitly authorized by the project owner on 2026-12-07. No
+host driver or system configuration was changed.
 
 ## 2. Mechanisms and distinctions
 
@@ -28,118 +32,166 @@ pipeline.
 PC Sampling attributes stall samples to code locations. Range Profiling collects
 counter deltas over a delimited range and may serialize/replay work. Nsight
 Compute's replay changes execution timing and must not be treated as the original
-concurrent execution time (see `AGENTS.md` safety rules).
+concurrent execution time.
 
 ## 3. Runtime results on GB10
 
-Probe: `src/phase0/deep_profiling/deep_profiling_probe.cu`. PC Sampling and
-Range Profiling were run in separate processes because the blocked PC session
-left CUPTI unable to re-initialize the profiler (`CUPTI_ERROR_NOT_INITIALIZED`)
-in the same process. The combined-order attempt is preserved in
-`reports/phase0/logs/m6_combined_pc_then_range_attempt.log`; it is not used for
-either capability result.
-
 ### 3.1 PC Sampling
 
-Artifact: `data/phase0/processed/deep_profiling_m6/pc_sampling_probe.json`.
+Artifacts:
 
-| Stage | Call | Result |
+- `data/phase0/processed/privileged_m7/deep_profiling/pc_sampling_probe.json` —
+  in-repo `deep_profiling_probe` (`--skip-range`).
+- `data/phase0/processed/privileged_m7/pc_collector/run_1..3.json` — dedicated
+  `pc_sampling_collector`.
+- `reports/phase0/logs/m7_pc_probe_fixed.log`,
+  `reports/phase0/logs/m7_pc_collector.log`,
+  `reports/phase0/logs/m7_pc_sample_upstream.log` — run logs.
+- `data/phase0/processed/privileged_m7/pc_sample_bin/` — build location used during
+  debugging; binaries are not committed.
+
+| Stage | Non-root (M6) | Privileged (M7) |
 |---|---|---|
-| Enable | `cuptiPCSamplingEnable` | **SUCCESS (0)** |
-| Stall reasons | `cuptiPCSamplingGetNumStallReasons` | 36 reasons exposed |
-| Configure | `cuptiPCSamplingSetConfigurationAttribute` | **SUCCESS (0)** |
-| Start | `cuptiPCSamplingStart` | **BLOCKED (35, `CUPTI_ERROR_INSUFFICIENT_PRIVILEGES`)** |
-| Stop / GetData | — | not called (start failed) |
-| Disable | `cuptiPCSamplingDisable` | 999 `CUPTI_ERROR_UNKNOWN` after failed start |
-| Samples | — | 0 collected |
+| `cuptiPCSamplingEnable` | SUCCESS | SUCCESS |
+| Stall reasons | 36 enumerated | 36 enumerated |
+| `cuptiPCSamplingSetConfigurationAttribute` | SUCCESS | SUCCESS |
+| `cuptiPCSamplingStart` | **error 35** | **SUCCESS** |
+| `cuptiPCSamplingStop` / `GetData` | not reached | SUCCESS |
+| Samples | 0 | **23,777** (probe, 8 PCs, 0 dropped) |
 
-**VERIFIED:** the GB10 driver exposes 36 PC-sampling stall reasons and accepts a
-continuous-mode configuration from a non-root process.
+The dedicated collector run three times under the same conditions:
 
-**VERIFIED:** the permission gate for PC Sampling is at **start**, not enable or
-configure. This differs from PM Sampling, which fails earlier at counter
-availability.
+| Run | Total samples | Total PCs | Dropped | Stall reasons |
+|---|---|---|---|---|
+| 1 | 219 | 27 | 0 | 36 |
+| 2 | 220 | 26 | 0 | 36 |
+| 3 | 1,324 | 26 | 0 | 36 |
 
-**LIMITATION:** no PC samples, stall attribution, or SASS correlation exist for
-this host/user.
+**VERIFIED:** GB10 PC Sampling works at runtime under privilege, produces per-PC
+stall-reason samples, and its permission gate for a non-root user is at `Start`
+(not at enable/configure).
+
+**Implementation finding (important):** the configured sampling buffer must be a
+**distinct `CUpti_PCSamplingData` object** from the one passed to
+`cuptiPCSamplingGetData`. Passing the same object to both calls configures and
+starts successfully but returns zero samples on GB10. The upstream CUDA 13.0
+`pc_sampling_start_stop` sample uses distinct objects; `pc_sampling_collector.cu`
+and `deep_profiling_probe.cu` were corrected to match. This is the resolution of
+the zero-sample probe result recorded earlier.
+
+**LIMITATION:** continuous and kernel-serialized modes both start, but the
+collected workload here is a short controlled kernel; no claim is made about
+attribution quality under heavy concurrency. PC samples are per-PC, not per-kernel
+timeline events.
 
 ### 3.2 Range Profiling
 
-Artifact: `data/phase0/processed/deep_profiling_m6/range_profiling_probe.json`.
+Artifacts:
 
-| Stage | Call | Result |
-|---|---|---|
-| Initialize | `cuptiProfilerInitialize` | SUCCESS |
-| Chip name | `cuptiDeviceGetChipName` | SUCCESS, `GB20B` |
-| Availability size | `cuptiProfilerGetCounterAvailability` (null image) | SUCCESS, 9,184 bytes |
-| Availability fill | `cuptiProfilerGetCounterAvailability` (fill) | **BLOCKED (35)** |
-| Config/Start | — | not reached |
+- `data/phase0/processed/privileged_m7/deep_profiling/range_profiling_probe.json` —
+  in-repo availability probe under privilege.
+- `reports/phase0/logs/m7_range_probe_root.log` — availability fill success.
+- `reports/phase0/logs/m7_range_sample.log` — upstream CUDA 13.0
+  `range_profiling` sample under privilege.
 
-**VERIFIED:** Range Profiling shares the same counter-availability permission
-boundary as PM Sampling.
+| Stage | Result |
+|---|---|
+| `cuptiProfilerInitialize` | SUCCESS |
+| `cuptiDeviceGetChipName` | SUCCESS, `GB20B` |
+| Availability size | SUCCESS, 9,184 bytes |
+| Availability fill | **SUCCESS** (non-root: error 35) |
+| Upstream range sample | 3 ranges, 1 pass, auto range mode, user replay |
+| Metric collected | `sm__ctas_launched.sum` = 196 per range |
+| Result verification | **passed** |
 
-**LIMITATION:** no range metrics, pass counts at runtime, or replay measurements.
+**VERIFIED:** Range Profiling can collect real counter deltas on GB10 under the
+privileged route. The in-repo probe covers availability; the installed official
+sample covers one complete range-collection cycle. Task 6 requires a capability
+survey, not a bespoke range pipeline, so no in-repo range collector is claimed.
+
+**LIMITATION:** the collected set is a single pass. Multi-pass range metrics exist
+but were not exercised. Range replay can serialize execution; its timings are not
+used as concurrency evidence.
 
 ### 3.3 Nsight Compute
 
 Artifacts: `reports/phase0/logs/m6_ncu_query_metrics.log`,
-`m6_nsight_versions.log`.
+`m6_nsight_versions.log`, `m7_ncu_root.log`.
 
 - Nsight Compute 2025.3.1 is installed.
-- `ncu --query-metrics` reaches the device and then fails with `ERR_NVGPUCTRPERM`,
-  the Nsight Compute equivalent of the CUPTI error 35.
-- `ncu --list-sets` works (static section metadata); the `pmsampling` set is
-  advertised with an estimated 411 metrics. This is a database view, not proof of
-  runtime collection (see F-0012).
+- As the host non-root user, `ncu --query-metrics` fails with `ERR_NVGPUCTRPERM`.
+- Inside the privileged container, `ncu` reports "Failed to initialize the
+  performance metric collection layer"; the container route did not make Nsight
+  Compute usable.
+- `ncu --list-sets` works (static metadata). This is a database view, not runtime
+  collection.
+
+**VERIFIED:** CUPTI Range Profiling and PC Sampling work under privilege even
+though Nsight Compute does not initialize in that container. Counter feasibility
+does not depend on Nsight Compute.
+
+**LIMITATION:** no Nsight Compute replay was collected; replay timings are not
+used anywhere in this work.
 
 ### 3.4 Nsight Systems
 
 Artifacts: `reports/phase0/logs/m6_nsys_probe.log`, `m6_nsight_versions.log`.
 
-- Nsight Systems 2025.3.2 profiled `/bin/true` successfully (exit 0, 112 KiB
-  report written to `/tmp`, not committed).
-- Warnings: CPU IP/backtrace sampling and CPU context-switch tracing are not
-  supported in this environment; those features are disabled by nsys.
+- Nsight Systems 2025.3.2 profiled `/bin/true` successfully (exit 0, report not
+  committed).
+- CPU IP/backtrace sampling and CPU context-switch tracing are unsupported in this
+  environment and are disabled by nsys.
 - **VERIFIED:** timeline tracing (the Activity-class path) works without counter
-  privileges; deep counter collection does not.
+  privileges.
 
 ## 4. Answers
 
 | Question | Answer | Status |
 |---|---|---|
-| Is PC Sampling supported on GB10? | Device support SUPPORTED; enable/configure succeed; start blocked by permission | PARTIAL |
-| Are stall reasons enumerable? | Yes, 36 reasons exposed without privileges | VERIFIED |
-| Is Range Profiling supported? | Device support SUPPORTED; availability fill blocked | PARTIAL |
-| Are SASS metrics available? | Device support SUPPORTED; runtime gated by the same counter permission | BLOCKED |
-| Does Nsight Compute work? | Static queries work; metric queries fail `ERR_NVGPUCTRPERM`; no replay | BLOCKED |
+| Is PC Sampling supported on GB10? | Yes; enable/configure/start/stop/GetData succeed under privilege; Start is the non-root gate | PASS (privileged) |
+| Are stall reasons enumerable? | Yes, 36 reasons | VERIFIED |
+| Does PC Sampling produce samples? | Yes: 23,777 in the probe, 219–1,324 per dedicated run, 0 dropped | VERIFIED |
+| Is Range Profiling supported? | Yes; availability fill succeeds and the official sample collects 1-pass counter deltas | PASS (privileged) |
+| Are SASS metrics available? | Device support SUPPORTED; runtime gated by the same counter permission | PARTIAL |
+| Does Nsight Compute work? | No in this environment: host `ERR_NVGPUCTRPERM`; container init failure | LIMITATION |
 | Does Nsight Systems timeline work? | Yes, with CPU sampling limitations | VERIFIED |
-| Can any deep profiler attribute stalls per kernel today? | No | BLOCKED |
+| Can deep profilers attribute stalls per kernel today? | PC Sampling gives per-PC stalls; PM/Range remain device/range scoped | PARTIAL |
 | Can Nsight Compute replay times be used as concurrency evidence? | No, by rule and by measurement | LIMITATION |
 
 ## 5. Implication for BubbleScope
 
-**RECOMMENDATION:** Phase 1 can proceed with bubble **detection** from Activity
-timelines (gaps, stream overlap, dependency edges) without any privilege change.
-Bubble **attribution** to stalls or counters requires the counter-permission
-decision; PC Sampling is the most direct route to per-warp stall attribution, and
-Range Profiling is the route to pass-based counter deltas. Neither can be claimed
-until a privileged run or policy change is approved.
+**RECOMMENDATION:** Phase 1 can use Activity for bubble detection, PM Sampling for
+device-level resource signatures, and PC Sampling for per-PC stall attribution
+under the privileged route. Range Profiling is available for pass-based counter
+deltas when a range-scoped question is asked.
 
-**LIMITATION:** this survey did not test PC Sampling or Range Profiling under a
-privileged user. Their success paths, overhead, buffer limits, and GB10-specific
-behavior remain unverified.
+**LIMITATION:** privileged execution is an operational requirement, not a
+configuration change made by this project. The non-root path remains denied. All
+counter-derived statements remain device/range/PC scoped until Phase 4's
+controlled attribution experiments establish causality.
 
 ## 6. Reproduce
 
-```
+```bash
 cmake --build build -j8
-./build/src/phase0/deep_profiling/deep_profiling_probe --skip-pc \
-  --json data/phase0/processed/deep_profiling_m6/range_profiling_probe.json
-./build/src/phase0/deep_profiling/deep_profiling_probe --skip-range \
-  --json data/phase0/processed/deep_profiling_m6/pc_sampling_probe.json
-nsys profile --force-overwrite true -o /tmp/bs_nsys_probe /bin/true
-ncu --query-metrics
+
+# Privileged wrapper used throughout (host root mounted read-only).
+run_root() {
+  docker run --rm --privileged --gpus all -v /:/host:ro -v "$PWD:/work" -w /work \
+    --entrypoint /host/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1 \
+    nvcr.io/nvidia/k8s/dcgm-exporter:latest \
+    --library-path /host/lib/aarch64-linux-gnu:/host/usr/lib/aarch64-linux-gnu:/host/usr/local/cuda-13.0/targets/sbsa-linux/lib \
+    "$@"
+}
+
+run_root /work/build/src/phase0/deep_profiling/deep_profiling_probe \
+  --skip-range --json /work/data/phase0/processed/privileged_m7/deep_profiling/pc_sampling_probe.json
+run_root /work/build/src/phase0/deep_profiling/deep_profiling_probe \
+  --skip-pc --json /work/data/phase0/processed/privileged_m7/deep_profiling/range_profiling_probe.json
 ```
 
-Expected on this host: Range availability fill error 35; PC start error 35;
-`ncu --query-metrics` reports `ERR_NVGPUCTRPERM`; nsys succeeds.
+For the upstream range sample, compile
+`/usr/local/cuda-13.0/extras/CUPTI/samples/range_profiling/range_profiling.cu`
+with `-arch=sm_121 -lineinfo` and the CUPTI include/lib paths, then run it through
+`run_root`. Expected: 3 ranges, 1 pass, `sm__ctas_launched.sum` = 196, result
+verification passed.

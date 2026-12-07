@@ -1,0 +1,13 @@
+# ncu under Docker root (user-authorized 2026-12-07)
+# binary: /host/opt/nvidia/nsight-compute/2025.3.1/target/linux-desktop-t210-a64/ncu
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.3.1.0 (build 36398880) (public-release)
+--- query-metrics ---
+==WARNING== Could not deploy stock section files to "/root/Documents/NVIDIA Nsight Compute/2025.3.1/Sections".
+Set the HOME environment variable to a writable directory.
+==WARNING== Using "/host/usr/lib/aarch64-linux-gnu/../../sections" instead.
+==WARNING== See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#faq.
+Device NVIDIA GB10 (GB20B)
+==ERROR== Failed to initialize the performance metric collection layer.
+rc=0
