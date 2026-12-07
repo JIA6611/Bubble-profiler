@@ -1,0 +1,8 @@
+BubbleScope Phase 1 runner
+run_id=compute_serial_activity_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 200
+post-enable warmup flush: 1792371 ns
+warmup complete: iterations=10
+measurement: reps=200 duration_ns=15633313
+status=OK total_wall_ns=525052602

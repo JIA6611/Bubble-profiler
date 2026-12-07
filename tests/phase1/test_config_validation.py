@@ -59,8 +59,19 @@ def main():
         ("serial_two_streams",
          variant(execution={"streams": 2, "mode": "serial"}), 5),
         ("zero_threads", variant(workload={"threads": 0}), 5),
-        ("pm_not_available", variant(instrumentation={"activity": True,
-                                                      "pm_sampling": True}), 5),
+        ("pm_missing_sampling", variant(instrumentation={"activity": True,
+                                                         "pm_sampling": True}), 5),
+        ("pm_missing_metrics_file",
+         variant(instrumentation={"activity": False, "pm_sampling": True},
+                 sampling={"metric_set": "gb10_phase0_single_pass_v1"}), 5),
+        ("pm_bad_trigger",
+         variant(instrumentation={"activity": False, "pm_sampling": True},
+                 sampling={"metrics_file":
+                           "data/phase0/processed/pm_sampling_metric_set_v1.txt",
+                           "trigger": "bogus"}), 5),
+        ("pm_nonexistent_metrics_file",
+         variant(instrumentation={"activity": False, "pm_sampling": True},
+                 sampling={"metrics_file": "/nonexistent/metrics.txt"}), 5),
         ("valid_minimal", variant(), 0),
     ]
 

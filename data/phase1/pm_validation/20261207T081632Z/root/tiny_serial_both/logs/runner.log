@@ -1,0 +1,17 @@
+BubbleScope Phase 1 runner
+run_id=tiny_serial_both_001 benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+calibration: attempt=1 launches=960 elapsed_ns=2703942 per_launch_ns=2816 adjusted=4260
+calibration: attempt=2 launches=4260 elapsed_ns=12855643 per_launch_ns=3017 adjusted=3976
+calibration: probe_launches=20 per_launch_ns=3017 reps=4260
+pm: calibration sampler torn down
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: verification launches=4260 elapsed_ns=12832971 reps=3983
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: reinitialized for measurement
+post-enable warmup flush: 6149101 ns
+warmup complete: iterations=10
+measurement: reps=3983 duration_ns=12426234
+pm: status=ok samples=131 valid=123 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=865289179

@@ -1,0 +1,542 @@
+{
+  "schema": "bubblescope.pm_validation.v1",
+  "root": "data/phase1/pm_validation/20261207T081632Z",
+  "runs": [
+    {
+      "run_dir": "data/phase1/pm_validation/20261207T081632Z/blocked/compute_serial_both",
+      "run_id": "compute_serial_both_001",
+      "expected_status": "blocked",
+      "summary_status": "BLOCKED",
+      "samples": 0,
+      "valid_samples": 0,
+      "checks": [
+        {
+          "name": "pm_enabled",
+          "passed": true,
+          "detail": "True"
+        },
+        {
+          "name": "pm_csv_exists",
+          "passed": true,
+          "detail": "pm_sampling_trace.csv"
+        },
+        {
+          "name": "no_dram_metrics",
+          "passed": true,
+          "detail": "no dram__* names in metric list"
+        },
+        {
+          "name": "metric_list_size",
+          "passed": true,
+          "detail": "10"
+        },
+        {
+          "name": "core_metrics_present",
+          "passed": true,
+          "detail": "core five present"
+        },
+        {
+          "name": "metric_list_sha256",
+          "passed": true,
+          "detail": "c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4 vs c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4"
+        },
+        {
+          "name": "pm_csv_header",
+          "passed": true,
+          "detail": "['run_id', 'sample_id', 'raw_timestamp', 'evaluation_window_start', 'evaluation_window_end', 'actual_interval', 'metric_name', 'metric_value', 'metric_unit', 'metric_set_version', 'privilege_mode', 'valid_status']"
+        },
+        {
+          "name": "no_kernel_attribution_columns",
+          "passed": true,
+          "detail": "forbidden present: []"
+        },
+        {
+          "name": "summary_blocked",
+          "passed": true,
+          "detail": "BLOCKED"
+        },
+        {
+          "name": "pm_status_blocked",
+          "passed": true,
+          "detail": "blocked"
+        },
+        {
+          "name": "no_fabricated_samples",
+          "passed": true,
+          "detail": "0 pm rows"
+        },
+        {
+          "name": "error_recorded",
+          "passed": true,
+          "detail": "{'call': 'cuptiPmSamplingGetCounterAvailability(fill)', 'code': 35, 'string': 'cuptiPmSamplingGetCounterAvailability(fill): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES (35)'}"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "data/phase1/pm_validation/20261207T081632Z/blocked/compute_serial_pm",
+      "run_id": "compute_serial_pm_001",
+      "expected_status": "blocked",
+      "summary_status": "BLOCKED",
+      "samples": 0,
+      "valid_samples": 0,
+      "checks": [
+        {
+          "name": "pm_enabled",
+          "passed": true,
+          "detail": "True"
+        },
+        {
+          "name": "pm_csv_exists",
+          "passed": true,
+          "detail": "pm_sampling_trace.csv"
+        },
+        {
+          "name": "no_dram_metrics",
+          "passed": true,
+          "detail": "no dram__* names in metric list"
+        },
+        {
+          "name": "metric_list_size",
+          "passed": true,
+          "detail": "10"
+        },
+        {
+          "name": "core_metrics_present",
+          "passed": true,
+          "detail": "core five present"
+        },
+        {
+          "name": "metric_list_sha256",
+          "passed": true,
+          "detail": "c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4 vs c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4"
+        },
+        {
+          "name": "pm_csv_header",
+          "passed": true,
+          "detail": "['run_id', 'sample_id', 'raw_timestamp', 'evaluation_window_start', 'evaluation_window_end', 'actual_interval', 'metric_name', 'metric_value', 'metric_unit', 'metric_set_version', 'privilege_mode', 'valid_status']"
+        },
+        {
+          "name": "no_kernel_attribution_columns",
+          "passed": true,
+          "detail": "forbidden present: []"
+        },
+        {
+          "name": "summary_blocked",
+          "passed": true,
+          "detail": "BLOCKED"
+        },
+        {
+          "name": "pm_status_blocked",
+          "passed": true,
+          "detail": "blocked"
+        },
+        {
+          "name": "no_fabricated_samples",
+          "passed": true,
+          "detail": "0 pm rows"
+        },
+        {
+          "name": "error_recorded",
+          "passed": true,
+          "detail": "{'call': 'cuptiPmSamplingGetCounterAvailability(fill)', 'code': 35, 'string': 'cuptiPmSamplingGetCounterAvailability(fill): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES (35)'}"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "data/phase1/pm_validation/20261207T081632Z/root/compute_serial_both",
+      "run_id": "compute_serial_both_001",
+      "expected_status": "ok",
+      "summary_status": "OK",
+      "samples": 130,
+      "valid_samples": 122,
+      "checks": [
+        {
+          "name": "pm_enabled",
+          "passed": true,
+          "detail": "True"
+        },
+        {
+          "name": "pm_csv_exists",
+          "passed": true,
+          "detail": "pm_sampling_trace.csv"
+        },
+        {
+          "name": "no_dram_metrics",
+          "passed": true,
+          "detail": "no dram__* names in metric list"
+        },
+        {
+          "name": "metric_list_size",
+          "passed": true,
+          "detail": "10"
+        },
+        {
+          "name": "core_metrics_present",
+          "passed": true,
+          "detail": "core five present"
+        },
+        {
+          "name": "metric_list_sha256",
+          "passed": true,
+          "detail": "c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4 vs c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4"
+        },
+        {
+          "name": "pm_csv_header",
+          "passed": true,
+          "detail": "['run_id', 'sample_id', 'raw_timestamp', 'evaluation_window_start', 'evaluation_window_end', 'actual_interval', 'metric_name', 'metric_value', 'metric_unit', 'metric_set_version', 'privilege_mode', 'valid_status']"
+        },
+        {
+          "name": "no_kernel_attribution_columns",
+          "passed": true,
+          "detail": "forbidden present: []"
+        },
+        {
+          "name": "summary_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "pm_status_ok",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "not_overflow",
+          "passed": true,
+          "detail": "False"
+        },
+        {
+          "name": "single_pass",
+          "passed": true,
+          "detail": "1"
+        },
+        {
+          "name": "root_privilege",
+          "passed": true,
+          "detail": "root_docker"
+        },
+        {
+          "name": "pm_rows_present",
+          "passed": true,
+          "detail": "1300 rows"
+        },
+        {
+          "name": "row_count_multiple_of_metrics",
+          "passed": true,
+          "detail": "1300 rows / 10 metrics"
+        },
+        {
+          "name": "sample_ids_contiguous",
+          "passed": true,
+          "detail": "130 samples"
+        },
+        {
+          "name": "per_sample_consistency",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "metric_rows_complete",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "metric_units",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "classification_matches_phases",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "sample_interval_near_100us",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "summary_status_counts_match",
+          "passed": true,
+          "detail": "csv={'startup_anomaly': 1, 'boundary': 2, 'valid': 122, 'outside': 5} summary={'valid': 122, 'boundary': 2, 'outside': 5, 'startup_anomaly': 1}"
+        },
+        {
+          "name": "valid_samples_present",
+          "passed": true,
+          "detail": "122"
+        },
+        {
+          "name": "measurement_window_10_20ms",
+          "passed": true,
+          "detail": "12328090 ns"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "data/phase1/pm_validation/20261207T081632Z/root/compute_serial_pm",
+      "run_id": "compute_serial_pm_001",
+      "expected_status": "ok",
+      "summary_status": "OK",
+      "samples": 123,
+      "valid_samples": 115,
+      "checks": [
+        {
+          "name": "pm_enabled",
+          "passed": true,
+          "detail": "True"
+        },
+        {
+          "name": "pm_csv_exists",
+          "passed": true,
+          "detail": "pm_sampling_trace.csv"
+        },
+        {
+          "name": "no_dram_metrics",
+          "passed": true,
+          "detail": "no dram__* names in metric list"
+        },
+        {
+          "name": "metric_list_size",
+          "passed": true,
+          "detail": "10"
+        },
+        {
+          "name": "core_metrics_present",
+          "passed": true,
+          "detail": "core five present"
+        },
+        {
+          "name": "metric_list_sha256",
+          "passed": true,
+          "detail": "c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4 vs c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4"
+        },
+        {
+          "name": "pm_csv_header",
+          "passed": true,
+          "detail": "['run_id', 'sample_id', 'raw_timestamp', 'evaluation_window_start', 'evaluation_window_end', 'actual_interval', 'metric_name', 'metric_value', 'metric_unit', 'metric_set_version', 'privilege_mode', 'valid_status']"
+        },
+        {
+          "name": "no_kernel_attribution_columns",
+          "passed": true,
+          "detail": "forbidden present: []"
+        },
+        {
+          "name": "summary_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "pm_status_ok",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "not_overflow",
+          "passed": true,
+          "detail": "False"
+        },
+        {
+          "name": "single_pass",
+          "passed": true,
+          "detail": "1"
+        },
+        {
+          "name": "root_privilege",
+          "passed": true,
+          "detail": "root_docker"
+        },
+        {
+          "name": "pm_rows_present",
+          "passed": true,
+          "detail": "1230 rows"
+        },
+        {
+          "name": "row_count_multiple_of_metrics",
+          "passed": true,
+          "detail": "1230 rows / 10 metrics"
+        },
+        {
+          "name": "sample_ids_contiguous",
+          "passed": true,
+          "detail": "123 samples"
+        },
+        {
+          "name": "per_sample_consistency",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "metric_rows_complete",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "metric_units",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "classification_matches_phases",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "sample_interval_near_100us",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "summary_status_counts_match",
+          "passed": true,
+          "detail": "csv={'startup_anomaly': 1, 'boundary': 2, 'valid': 115, 'outside': 5} summary={'valid': 115, 'boundary': 2, 'outside': 5, 'startup_anomaly': 1}"
+        },
+        {
+          "name": "valid_samples_present",
+          "passed": true,
+          "detail": "115"
+        },
+        {
+          "name": "measurement_window_10_20ms",
+          "passed": true,
+          "detail": "11620552 ns"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "run_dir": "data/phase1/pm_validation/20261207T081632Z/root/tiny_serial_both",
+      "run_id": "tiny_serial_both_001",
+      "expected_status": "ok",
+      "summary_status": "OK",
+      "samples": 131,
+      "valid_samples": 123,
+      "checks": [
+        {
+          "name": "pm_enabled",
+          "passed": true,
+          "detail": "True"
+        },
+        {
+          "name": "pm_csv_exists",
+          "passed": true,
+          "detail": "pm_sampling_trace.csv"
+        },
+        {
+          "name": "no_dram_metrics",
+          "passed": true,
+          "detail": "no dram__* names in metric list"
+        },
+        {
+          "name": "metric_list_size",
+          "passed": true,
+          "detail": "10"
+        },
+        {
+          "name": "core_metrics_present",
+          "passed": true,
+          "detail": "core five present"
+        },
+        {
+          "name": "metric_list_sha256",
+          "passed": true,
+          "detail": "c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4 vs c1f5af7e25ed553616c87591fe8d8be5d0d9454d9e4b02c65025fcd6809ccaa4"
+        },
+        {
+          "name": "pm_csv_header",
+          "passed": true,
+          "detail": "['run_id', 'sample_id', 'raw_timestamp', 'evaluation_window_start', 'evaluation_window_end', 'actual_interval', 'metric_name', 'metric_value', 'metric_unit', 'metric_set_version', 'privilege_mode', 'valid_status']"
+        },
+        {
+          "name": "no_kernel_attribution_columns",
+          "passed": true,
+          "detail": "forbidden present: []"
+        },
+        {
+          "name": "summary_ok",
+          "passed": true,
+          "detail": "OK"
+        },
+        {
+          "name": "pm_status_ok",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "not_overflow",
+          "passed": true,
+          "detail": "False"
+        },
+        {
+          "name": "single_pass",
+          "passed": true,
+          "detail": "1"
+        },
+        {
+          "name": "root_privilege",
+          "passed": true,
+          "detail": "root_docker"
+        },
+        {
+          "name": "pm_rows_present",
+          "passed": true,
+          "detail": "1310 rows"
+        },
+        {
+          "name": "row_count_multiple_of_metrics",
+          "passed": true,
+          "detail": "1310 rows / 10 metrics"
+        },
+        {
+          "name": "sample_ids_contiguous",
+          "passed": true,
+          "detail": "131 samples"
+        },
+        {
+          "name": "per_sample_consistency",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "metric_rows_complete",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "metric_units",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "classification_matches_phases",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "sample_interval_near_100us",
+          "passed": true,
+          "detail": "ok"
+        },
+        {
+          "name": "summary_status_counts_match",
+          "passed": true,
+          "detail": "csv={'startup_anomaly': 1, 'boundary': 2, 'valid': 123, 'outside': 5} summary={'valid': 123, 'boundary': 2, 'outside': 5, 'startup_anomaly': 1}"
+        },
+        {
+          "name": "valid_samples_present",
+          "passed": true,
+          "detail": "123"
+        },
+        {
+          "name": "measurement_window_10_20ms",
+          "passed": true,
+          "detail": "12426234 ns"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

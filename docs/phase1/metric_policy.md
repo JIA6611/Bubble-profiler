@@ -12,7 +12,9 @@ The controlled metric set is the Phase 0 single-pass set:
 - Validated in Phase 0: config image builds, `numOfPasses == 1`, PM Sampling
   accepts the config, 100 µs cadence, zero overflow under privilege.
 - The runner records the metric list, its SHA256, and the pass count in
-  `run_metadata.json`.
+  `run_metadata.json`. The hash is computed over the names joined by `\n` with
+  a trailing `\n`, so comments and whitespace in the file do not change the
+  identity.
 
 The set is immutable. Any new metric set must use a new version label, be
 re-validated for pass count and runtime sampling, and have its raw file and
@@ -82,7 +84,7 @@ A PM sample is usable for phase statistics only when:
 1. `valid_status == valid` (the full evaluation window is inside the
    measurement phase), and
 2. its metric value is not one of the always-zero excluded metrics, and
-3. the run is `status == OK` with `hardware_buffer_overflow == 0`.
+3. the run is `status == OK` with `pm.status == ok` and `pm.overflow == false`.
 
 The first sample of a run may start far before the epoch-consistent timeline
 (Phase 0 startup anomaly). It is labeled `startup_anomaly`, retained raw, and

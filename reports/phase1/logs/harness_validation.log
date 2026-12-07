@@ -1,71 +1,75 @@
 # harness validation
-timestamp_utc=2026-12-07T08:04:34Z
-out_root=/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T080434Z
+timestamp_utc=2026-12-07T08:14:26Z
+out_root=/home/zyx/projects/Bubble-profiler/data/phase1/harness_runs/20261207T081426Z
 == compute_serial_none ==
 BubbleScope Phase 1 runner
 run_id=compute_serial_none_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
 allocation: 134217728 bytes
 repetitions: explicit 200
 warmup complete: iterations=10
-measurement: reps=200 duration_ns=12789749
-status=OK total_wall_ns=491034765
+measurement: reps=200 duration_ns=12908667
+status=OK total_wall_ns=510299916
 == compute_serial_activity ==
 BubbleScope Phase 1 runner
 run_id=compute_serial_activity_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
 allocation: 134217728 bytes
 repetitions: explicit 200
-post-enable warmup flush: 1494722 ns
+post-enable warmup flush: 1792371 ns
 warmup complete: iterations=10
-measurement: reps=200 duration_ns=15828922
-status=OK total_wall_ns=521443056
+measurement: reps=200 duration_ns=15633313
+status=OK total_wall_ns=525052602
 == compute_concurrent_activity ==
 BubbleScope Phase 1 runner
 run_id=compute_concurrent_activity_001 benchmark=compute workload=compute mode=concurrent streams=2 instrumentation=activity
 allocation: 67108864 bytes
 repetitions: explicit 400
-post-enable warmup flush: 1871875 ns
+post-enable warmup flush: 1832356 ns
 warmup complete: iterations=10
-measurement: reps=400 duration_ns=16148699
-status=OK total_wall_ns=538382732
+measurement: reps=400 duration_ns=14119501
+status=OK total_wall_ns=521398754
 == memory_concurrent_activity ==
 BubbleScope Phase 1 runner
 run_id=memory_concurrent_activity_001 benchmark=memory workload=memory mode=concurrent streams=2 instrumentation=activity
 allocation: 67108864 bytes
 repetitions: explicit 100
-post-enable warmup flush: 764610 ns
+post-enable warmup flush: 904018 ns
 warmup complete: iterations=10
-measurement: reps=100 duration_ns=74041403
-status=OK total_wall_ns=320745972
+measurement: reps=100 duration_ns=144496586
+status=OK total_wall_ns=702400871
 == tiny_serial_activity ==
 BubbleScope Phase 1 runner
 run_id=tiny_serial_activity_001 benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
 allocation: 1024 bytes
 repetitions: explicit 2000
-post-enable warmup flush: 907378 ns
+post-enable warmup flush: 690673 ns
 warmup complete: iterations=10
-measurement: reps=2000 duration_ns=6382586
-status=OK total_wall_ns=214427764
+measurement: reps=2000 duration_ns=7723696
+status=OK total_wall_ns=411969633
 == compute_auto_calibration ==
 BubbleScope Phase 1 runner
 run_id=compute_auto_calibration_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
 allocation: 134217728 bytes
-calibration: probe_launches=10 elapsed_ns=289681 per_launch_ns=28968 reps=518
-post-enable warmup flush: 986273 ns
+calibration: attempt=1 launches=521 elapsed_ns=15560816 per_launch_ns=29867 adjusted=502
+calibration: probe_launches=20 per_launch_ns=29867 reps=521
+post-enable warmup flush: 1283459 ns
 warmup complete: iterations=10
-measurement: reps=518 duration_ns=17697326
-status=OK total_wall_ns=226158503
-compute_auto_calibration_001: PASS (518 reps, 17.697 ms)
-compute_concurrent_activity_001: PASS (400 reps, 16.149 ms)
-compute_serial_activity_001: PASS (200 reps, 15.829 ms)
-compute_serial_none_001: PASS (200 reps, 12.790 ms)
-memory_concurrent_activity_001: PASS (100 reps, 74.041 ms)
-tiny_serial_activity_001: PASS (2000 reps, 6.383 ms)
+measurement: reps=521 duration_ns=17512932
+status=OK total_wall_ns=234106691
+compute_auto_calibration_001: PASS (521 reps, 17.513 ms)
+compute_concurrent_activity_001: PASS (400 reps, 14.120 ms)
+compute_serial_activity_001: PASS (200 reps, 15.633 ms)
+compute_serial_none_001: PASS (200 reps, 12.909 ms)
+memory_concurrent_activity_001: PASS (100 reps, 144.497 ms)
+tiny_serial_activity_001: PASS (2000 reps, 7.724 ms)
 overall: PASS
 malformed_json: PASS exit=5 expected=5
 wrong_schema: PASS exit=5 expected=5
 unknown_workload: PASS exit=5 expected=5
 serial_two_streams: PASS exit=5 expected=5
 zero_threads: PASS exit=5 expected=5
-pm_not_available: PASS exit=5 expected=5
+pm_missing_sampling: PASS exit=5 expected=5
+pm_missing_metrics_file: PASS exit=5 expected=5
+pm_bad_trigger: PASS exit=5 expected=5
+pm_nonexistent_metrics_file: PASS exit=5 expected=5
 valid_minimal: PASS exit=0 expected=0
 nonempty_out_rejected: PASS exit=5

@@ -110,3 +110,63 @@ accounting produced 518 repetitions and 17.7 ms for the 15 ms target.
 
 Evidence: runner logs and `run_summary.json` under
 `data/phase1/harness_runs/20261207T080434Z/compute_auto_calibration/`.
+
+## F1-0010 | 2026-12-07 | VERIFIED
+
+CUPTI rejects a second `cuptiPmSamplingStart` on a sampler object that has
+already been started and stopped (`CUPTI_ERROR_UNKNOWN`, 999), even after
+`cuptiPmSamplingCounterDataImageInitialize` was called again. A sampler must be
+disabled, host-deinitialized, and profiler-deinitialized, then recreated.
+
+Implementation: PM setup is split into a calibration sampler, a fresh
+verification sampler, and a fresh measurement sampler. Each is initialized in
+the warm-up phase; the calibration and verification collections are discarded.
+The measurement sampler starts immediately before the measurement marker.
+
+Evidence: first attempt log `pm: start failed: cuptiPmSamplingStart:
+CUPTI_ERROR_UNKNOWN (999)`; successful three-sampler runs under
+`data/phase1/pm_validation/20261207T081632Z/root/`.
+
+## F1-0011 | 2026-12-07 | VERIFIED
+
+PM Sampling materially changes kernel execution time on GB10 and GPU timing is
+transient-dominated after short probes. A 15 ms target calibrated without PM
+produced a 32.1 ms measurement; short pilot batches also produced 2.5-7.2 ms
+phases because the pilot sampled a different clock/wake-up state than the
+measurement. Sustained calibration batches at the target duration, run with PM
+active, plus a verification batch under a fresh sampler produced measurements
+of 10.6-12.4 ms in the final run set.
+
+PM start costs 1.3-1.4 ms, stop 2.4-2.5 ms, decode 2.7-2.9 ms, and CSV write
+0.9-1.0 ms. Start is placed immediately before the measurement marker and stop
+after its end, so these costs are reported separately and do not inflate the
+measurement phase.
+
+Evidence: `run_summary.json` timings under
+`data/phase1/pm_validation/20261207T081632Z/root/`; calibration and
+verification lines in each run's `logs/runner.log`.
+
+## F1-0012 | 2026-12-07 | VERIFIED
+
+Phase 1 reproduces the Phase 0 PM startup anomaly more strongly: sample 0
+carried an evaluation window of 291,098,302,683,545 ns (about 291,098 seconds)
+ending just before the measurement start, while samples 1..N had ~100,000 ns
+windows. Its evaluated metric values are therefore meaningless. The runner
+retains sample 0 raw, labels it `startup_anomaly`, and excludes it from valid
+statistics. In the final run set each privileged run had exactly one startup
+sample, two boundary samples, and five outside samples.
+
+Evidence: `pm_sampling_trace.csv` sample 0 in
+`data/phase1/pm_validation/20261207T081632Z/root/`.
+
+## F1-0013 | 2026-12-07 | VERIFIED
+
+Without counter privileges, `cuptiPmSamplingGetCounterAvailability` fails with
+`CUPTI_ERROR_INSUFFICIENT_PRIVILEGES` (35). The runner records the call and
+code, writes a header-only `pm_sampling_trace.csv`, retains Activity output in
+`both` mode, reports `status=BLOCKED`, and exits 3. No sample is fabricated.
+The same binaries return `status=OK`, 123-131 populated samples, one pass, zero
+overflow, and trigger `time` under the authorized privileged Docker route.
+
+Evidence: `data/phase1/pm_validation/20261207T081632Z/blocked/` and `root/`;
+`reports/phase1/logs/pm_validation.log`.

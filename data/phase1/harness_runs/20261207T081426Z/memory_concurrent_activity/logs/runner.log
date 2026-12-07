@@ -1,0 +1,8 @@
+BubbleScope Phase 1 runner
+run_id=memory_concurrent_activity_001 benchmark=memory workload=memory mode=concurrent streams=2 instrumentation=activity
+allocation: 67108864 bytes
+repetitions: explicit 100
+post-enable warmup flush: 904018 ns
+warmup complete: iterations=10
+measurement: reps=100 duration_ns=144496586
+status=OK total_wall_ns=702400871

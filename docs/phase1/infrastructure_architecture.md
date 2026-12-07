@@ -73,25 +73,44 @@ Every run follows a fixed order:
 
 1. Parse and validate JSON configuration.
 2. Initialize CUDA context (`cudaFree(nullptr)`).
-3. Create workload and allocate device memory (and any host staging).
-4. Initialize inputs on device (may enqueue work and synchronize).
-5. Warm-up: configurable launches, then synchronize.
-6. Calibrate repetitions if `repetitions == 0` (target phase duration).
-7. Create streams (serial mode uses one stream; concurrent creates N).
-8. Start Activity recorder (if enabled).
-9. Initialize PM sampler and start PM sampling (if enabled).
+3. Create streams (serial mode uses one stream; concurrent creates N) and the
+   workload; allocate device memory and initialize inputs.
+4. Warm-up: configurable launches, then synchronize.
+5. Start Activity recorder (if enabled) and run a short labelled post-enable
+   warm-up to absorb the one-time CUPTI activation cost.
+6. Initialize the PM calibration sampler (if enabled).
+7. Calibrate repetitions if `repetitions == 0`, with PM Sampling **running**, so
+   the repetition count includes sampling overhead. Calibration launches stay
+   in the warm-up phase.
+8. Tear down the calibration sampler; CUPTI does not allow `Start` again on a
+   used object. Reinitialize a fresh verification sampler, run one timed batch,
+   and adjust repetitions; then tear it down and reinitialize the measurement
+   sampler.
+9. Forced Activity flush while the warm-up phase id is current.
 10. Mark measurement phase start.
-11. Enqueue measurement repetitions on the configured streams.
-12. Synchronize all streams once.
-13. Mark measurement phase end.
-14. Stop PM sampling; measure stop cost; decode and evaluate samples.
-15. Stop Activity; measure forced-flush cost.
-16. Write raw CSVs and metadata; serialize run summary.
-17. Free streams, workload buffers, profiler objects.
+11. Start PM Sampling immediately **before** the marker (start costs
+    milliseconds and is recorded separately).
+12. Enqueue measurement repetitions on the configured streams.
+13. Synchronize all streams once.
+14. Mark measurement phase end.
+15. Stop PM Sampling after the end marker; measure stop cost; decode, classify,
+    and evaluate samples into the long CSV.
+16. Stop Activity; measure forced-flush and CSV-write cost.
+17. Write metadata, phases, and summary; free streams, workload buffers, and
+    profiler objects.
 
-Allocation, initialization, and warm-up happen **before** PM Sampling starts.
-No allocation or device synchronization occurs inside the measurement enqueue
-loop. One synchronization is used after the loop.
+Allocation, initialization, and workload warm-up happen **before** PM Sampling
+starts. No allocation or device synchronization occurs inside the measurement
+enqueue loop. One synchronization is used after the loop. PM sampler
+initialization, calibration, and verification are warm-up work and are
+excluded from the measurement window.
+
+The calibration sampler, verification sampler, and measurement sampler are
+separate reinitializations of the same wrapper object. The verification batch
+uses a fresh sampler under the same conditions as the measurement; this was
+required because the first sampler and the measurement sampler showed
+different sampling overhead. PM start, stop, decode, CSV write, and teardown
+times are reported individually in `run_summary.json`.
 
 ## 5. Phase Marker Semantics
 
@@ -102,9 +121,15 @@ loop. One synchronization is used after the loop.
 - `measurement` is the only phase whose interval is used for PM sample
   validity classification. A PM sample is `valid` only when its whole
   evaluation window lies inside `[measurement_start, measurement_end]`.
-- A sample overlapping a phase boundary is `boundary`; a sample before the
-  measurement start is `outside`; the known startup outlier is
-  `startup_anomaly`. No boundary/outside sample is attributed to the workload.
+- A sample overlapping a phase boundary is `boundary`; a sample wholly before
+  or after the measurement interval is `outside`; sample 0 with an anomalous
+  duration (or an invalid window) is `startup_anomaly`. In Phase 1 the startup
+  sample consistently carried a multi-day evaluation window ending near the
+  measurement start; its raw values are retained but never used. No
+  boundary/outside/startup sample is attributed to the workload.
+- PM start and stop are outside the measurement markers. Samples produced
+  during those calls are `outside`. This keeps the measurement interval a
+  kernel-time interval while preserving the raw sample stream.
 - Distinguish host launch delay from GPU idle: host timestamps describe enqueue
   time; kernel start/end timestamps describe execution. A host gap is not
   evidence of GPU idle.
@@ -182,7 +207,17 @@ before the atomic run summary is written. Run directories are named
 
 - Every CUDA/CUPTI call is checked with call name, code, and message.
 - Missing counter privileges produce `status: BLOCKED` with the failing call
-  and code; no samples are fabricated.
+  and code; the PM CSV is header-only and no samples are fabricated. A `both`
+  run still writes its Activity trace.
+- PM start/stop/decode failures produce `status: FAILED` (exit 1) and no
+  fabricated samples; already-collected Activity data is retained.
+- CUPTI rejects a second `Start` on a used sampler object
+  (`CUPTI_ERROR_UNKNOWN`). The runner never reuses a started sampler: it fully
+  tears down and reinitializes between calibration, verification, and
+  measurement (finding F1-0010).
+- Auto-calibration runs sustained batches at the target duration and verifies
+  under a fresh PM sampler. PM-enabled reference configs target 12 ms so the
+  verified measurement stays inside the required 10-20 ms window.
 - Non-zero dropped Activity records fail the run (`exit 2`).
 - PM hardware buffer overflow fails the run (`exit 4`).
 - A build or run failure is recorded in `reports/phase1/findings.md`; it is

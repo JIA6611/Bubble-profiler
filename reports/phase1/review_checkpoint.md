@@ -4,97 +4,117 @@ Snapshot for the Live Independent Review Protocol (AGENTS.md section 11.1).
 
 ## 1. Current Milestone and Task
 
-- Milestone: **P1-M0.3 — Benchmark Harness Implementation**
-- Task: strict config parser, workload lifecycle, synthetic workloads,
-  config-driven runner, phase markers, Activity integration, output schemas,
-  validators.
-- M0.2 is committed and pushed at `6ee9215`.
+- Milestone: **P1-M0.4 — Instrumentation Integration**
+- Task: CUPTI PM Sampling wrapper, `pm`/`both` modes, warm-up-integrated PM
+  lifecycle, long-format PM trace, measurement-window validity classification,
+  metric-list identity, privilege failure contract, validators, and evidence.
+- M0.3 is committed and pushed at `7668114`; M0.4 commit is pending.
 
 ## 2. Last Completed Step
 
-Implemented and validated the runner across six reference configurations and
-seven negative configuration cases. All output, phase-attribution, stream,
-grid/block, and dropped-record checks pass. The M0.3 commit is pending.
+Implemented and validated PM Sampling alongside Activity. The final evidence
+matrix is 5/5 PASS: two non-root BLOCKED runs (exit 3, no samples) and three
+privileged Docker runs (OK, one pass, zero overflow, 123-131 samples, 115-123
+valid, 10.6-12.4 ms measurement). The M0.3 harness suite still passes 6/6.
+
+No formal operator profiling was performed.
 
 ## 3. Files Created or Modified This Checkpoint
 
 Created:
 
-- `src/phase1/infrastructure/config/json_parser.h`
-- `src/phase1/workload/workload.h`
-- `src/phase1/workload/synthetic_workloads.cu`
-- `src/phase1/workload/CMakeLists.txt`
-- `src/phase1/runner/benchmark_runner.cu`
-- `src/phase1/runner/CMakeLists.txt`
-- `configs/phase1/` (six reference configs)
-- `tests/phase1/validate_harness.py`
-- `tests/phase1/test_config_validation.py`
-- `scripts/phase1/run_harness_tests.sh`
-- `reports/phase1/harness_validation.md`
-- `data/phase1/harness_runs/20261207T080434Z/` (six runs + validators)
+- `src/phase1/infrastructure/instrumentation/pm_sampler.h`
+- `src/phase1/infrastructure/instrumentation/pm_sampler.cu`
+- `src/phase1/infrastructure/hash/sha256.h`
+- `configs/phase1/compute_serial_pm.json`
+- `configs/phase1/compute_serial_both.json`
+- `configs/phase1/tiny_serial_both.json`
+- `tests/phase1/validate_pm_sampling.py`
+- `scripts/phase1/run_pm_tests.sh`
+- `reports/phase1/instrumentation_integration.md`
+- `data/phase1/pm_validation/20261207T081632Z/` (5 runs + validation)
+- `data/phase1/harness_runs/20261207T081426Z/` (M0.3 regression run)
 
 Modified:
 
-- `src/phase1/infrastructure/instrumentation/activity_recorder.{h,cu}`
-  (`set_phase_id` for the warm-up/measurement boundary)
-- `CMakeLists.txt` (workload and runner targets)
-- `reports/phase1/agent_status.md`, `review_checkpoint.md`, `findings.md`,
-  `command_history.log`
+- `src/phase1/runner/benchmark_runner.cu` — PM config, calibration with PM,
+  three-sampler lifecycle, PM CSV, classification, metadata/summary, exit codes.
+- `src/phase1/runner/CMakeLists.txt` — hash include path.
+- `src/phase1/infrastructure/instrumentation/CMakeLists.txt` — PM source.
+- `tests/phase1/test_config_validation.py` — PM config cases.
+- `docs/phase1/benchmark_schema.md` — trigger, hash canonicalization, PM
+  lifecycle, CSV, summary fields.
+- `docs/phase1/infrastructure_architecture.md` — lifecycle, PM sampler
+  reinitialization, start/stop placement, error handling.
+- `docs/phase1/metric_policy.md` — hash canonicalization, PM summary status.
+- `reports/phase1/findings.md` — F1-0010 through F1-0013.
+- `reports/phase1/agent_status.md`, `review_checkpoint.md`,
+  `command_history.log`, `reports/phase1/logs/`.
 
 ## 4. Commands Run Since the Previous Checkpoint
 
-- `cmake --build build --target benchmark_runner` → first build passed after
-  fixing forward declaration and measurement timestamps
-- `python3 tests/phase1/test_config_validation.py` → all cases PASS
-- `scripts/phase1/run_harness_tests.sh` → six reference runs PASS
-- Debug iterations: phase attribution bug fixed by boundary flush; calibration
-  fixed by ten probes with instrumentation active
-- `python3 tests/phase1/validate_harness.py --root ...` → overall PASS
+- `cmake --build build --target bubblescope_phase1_instrumentation` → fixed
+  missing `cupti_target.h`; PASS
+- `cmake --build build --target benchmark_runner` → fixed string concatenation;
+  PASS
+- Non-root smoke runs of `compute_serial_pm` → BLOCKED exit 3 as designed
+- Privileged smoke runs via Docker → PM OK; exposed CUPTI start-reuse failure
+  and calibration/clock instability
+- `scripts/phase1/run_pm_tests.sh` → final 5/5 PASS under
+  `data/phase1/pm_validation/20261207T081632Z/`
+- `python3 tests/phase1/validate_pm_sampling.py --root ...` → overall PASS
+- `python3 tests/phase1/test_config_validation.py ...` → 9 negative cases,
+  positive minimal, and non-empty-output rejection PASS
+- `scripts/phase1/run_harness_tests.sh` → 6/6 PASS after calibration changes
 
 ## 5. Build and Test Status
 
-- Build: PASS (runner, workloads, instrumentation, all Phase 0 targets)
-- Reference configs: 6/6 PASS; negative configs: 7/7 PASS
-- Activity phase attribution: warm-up rows phase 3, measurement rows phase 4
-- Dropped records: zero in every Activity run
-- Concurrent runs: configured stream count observed, round-robin distribution
-- `none` mode: no Activity CSV and Activity disabled in summary
-- Phase 0 collectors remain unmodified and buildable
+- Build: PASS (all Phase 0 and Phase 1 targets)
+- PM wrapper: single-pass check, GPU time trigger, zero overflow
+- PM-only privileged: OK, 123 samples, 115 valid, 11.6 ms
+- Activity+PM privileged compute: OK, 130 samples, 122 valid, 12.3 ms
+- Activity+PM privileged tiny: OK, 131 samples, 123 valid, 12.4 ms
+- Non-root PM/both: BLOCKED exit 3; header-only PM CSV; no fabricated samples
+- BLOCKED `both`: Activity retained (691 records)
+- PM CSV: exact long header, 10 metrics per sample, no kernel attribution
+- Metric SHA256 matches Python `hashlib` of the canonical name list
+- Dropped Activity records: zero in every Activity run
+- M0.3 harness regression: 6/6 PASS
 
 ## 6. Experiments in Progress
 
-None. M0.3 validation data is complete under the run root.
+None. M0.4 evidence is complete. Exploratory calibration attempts are recorded
+in findings F1-0011 but are not part of the final evidence root.
 
 ## 7. Known Blockers
 
-- `pm` and `both` modes are intentionally rejected until M0.4.
-- PM Sampling requires the authorized Docker root route
-  (`RmProfilingAdminOnly: 1`, no host sudo).
+- Host `sudo -n` unavailable and `RmProfilingAdminOnly: 1` unchanged; PM
+  counters require the authorized Docker root route.
 - Nsight Compute remains unusable; not required for P1-M0.
+- PM sample 0 carries a corrupted multi-day window on this platform; it is
+  labeled `startup_anomaly` and must be excluded by analysis.
 
 ## 8. Review These First
 
-1. `src/phase1/runner/benchmark_runner.cu` — lifecycle, phase boundary,
-   calibration, measured loop, outputs.
-2. `src/phase1/workload/synthetic_workloads.cu` — workload kernels and
-   allocation/initialization.
-3. `src/phase1/infrastructure/config/json_parser.h` — strict config parsing.
-4. `reports/phase1/harness_validation.md` — evidence and two findings.
+1. `src/phase1/infrastructure/instrumentation/pm_sampler.cu` — PM call order,
+   pass check, trigger fallback, decode/evaluate, cleanup.
+2. `src/phase1/runner/benchmark_runner.cu` — three-sampler lifecycle,
+   calibration-with-PM, measurement marker placement, classification, CSV.
+3. `tests/phase1/validate_pm_sampling.py` — independent contract checks.
+4. `reports/phase1/instrumentation_integration.md` — evidence and verdict.
 
 ## 9. Incomplete or Unverified
 
-- M0.3 commit and push are pending.
-- One run per configuration; no timing distribution or overhead ratio yet.
-- PM Sampling, long-format PM trace, and boundary labeling are M0.4.
-- Cross-domain alignment of CUPTI timestamps and host phase timestamps is
-  deferred to M0.5.
-- Wall time includes context startup and teardown; only measurement phase and
-  kernel busy time are isolated.
+- M0.4 commit and push are pending.
+- Only one privileged run per PM config; overhead distributions are M0.5.
+- `aligned_trace.csv` derivation and cross-domain statistics are M0.5.
+- PM values are device-level; no per-kernel attribution is claimed.
+- Always-zero and exploratory metrics are retained raw but not interpreted.
 
 ## 10. Snapshot Metadata
 
 - Timestamp: 2026-12-07 (Asia/Shanghai)
 - Branch: `phase1/operator-microbench`
-- Base HEAD: `6ee9215` (M0.2); M0.3 commit pending
-- Working tree: M0.3 sources, configs, data, and reports uncommitted
+- Base HEAD: `7668114` (M0.3); M0.4 commit pending
+- Working tree: M0.4 sources, configs, data, docs, and reports uncommitted
 - Manifest: `reports/phase1/review_manifest.json`

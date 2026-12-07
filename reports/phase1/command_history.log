@@ -24,3 +24,13 @@
 2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 tests/phase1/test_config_validation.py build/src/phase1/runner/benchmark_runner | OK: 7 invalid cases exit 5; minimal valid config exit 0; non-empty out rejected
 2026-12-07 | /home/zyx/projects/Bubble-profiler | scripts/phase1/run_harness_tests.sh | OK: 6 reference runs PASS; 0 dropped; phase 3 warm-up and phase 4 measurement separated
 2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 tests/phase1/validate_harness.py --root data/phase1/harness_runs/20261207T080434Z | OK: overall PASS; auto-calibration 518 reps / 17.697 ms for 15 ms target
+2026-12-07 | /home/zyx/projects/Bubble-profiler | cmake --build build --target bubblescope_phase1_instrumentation -j 8 | FAIL then OK: added cupti_target.h; PM wrapper built
+2026-12-07 | /home/zyx/projects/Bubble-profiler | cmake --build build --target benchmark_runner -j 8 | OK after adding hash include dir and fixing PM log string concatenation
+2026-12-07 | /home/zyx/projects/Bubble-profiler | ./build/src/phase1/runner/benchmark_runner --config configs/phase1/compute_serial_pm.json | BLOCKED exit 3 as non-root; header-only PM CSV; error code 35
+2026-12-07 | /home/zyx/projects/Bubble-profiler | docker privileged benchmark_runner compute_serial_pm | OK: GB20B, trigger=time, passes=1, zero overflow
+2026-12-07 | /home/zyx/projects/Bubble-profiler | iterative PM calibration runs | FAIL then OK: 32.1 ms and 2.5-7.2 ms phases fixed by PM-active sustained calibration + fresh verification sampler
+2026-12-07 | /home/zyx/projects/Bubble-profiler | scripts/phase1/run_pm_tests.sh | OK: 2 blocked exit-3 runs and 3 root OK runs; overall validator PASS
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 tests/phase1/validate_pm_sampling.py --root data/phase1/pm_validation/20261207T081632Z | OK: 5/5 runs PASS
+2026-12-07 | /home/zyx/projects/Bubble-profiler | python3 tests/phase1/test_config_validation.py build/src/phase1/runner/benchmark_runner | OK: 9 invalid cases exit 5; minimal valid exit 0; non-empty out rejected
+2026-12-07 | /home/zyx/projects/Bubble-profiler | scripts/phase1/run_harness_tests.sh | OK: 6/6 reference runs PASS; overall PASS
+2026-12-07 | /home/zyx/projects/Bubble-profiler | write docs/phase1 benchmark schema, architecture, metric policy; reports/phase1/instrumentation_integration.md and findings | OK

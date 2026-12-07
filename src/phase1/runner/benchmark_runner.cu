@@ -2,12 +2,14 @@
 //
 // Flow:
 //   parse config -> CUDA init -> allocate -> initialize -> warmup
-//   -> calibrate (if repetitions == 0) -> enable Activity -> post-enable
-//   warmup (phase-labelled) -> measurement enqueue loop -> synchronize
-//   -> flush/disable Activity -> write outputs -> cleanup
+//   -> enable Activity -> post-enable warmup -> calibrate -> initialize PM
+//   -> flush warmup Activity -> measurement (PM start, enqueue loop, sync)
+//   -> PM stop/decode -> flush/disable Activity -> write outputs -> cleanup
 //
 // The measured enqueue loop contains no allocation, synchronization, or I/O.
 // Phase boundaries use CLOCK_REALTIME; Activity timestamps are raw CUPTI.
+// PM samples are device-level and classified against the measurement phase
+// only; they are never attributed to a single kernel.
 
 #include <cuda.h>
 #include <cuda_runtime.h>
@@ -25,6 +27,8 @@
 #include <ctime>
 #include <filesystem>
 #include <fstream>
+#include <iomanip>
+#include <limits>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -32,12 +36,19 @@
 
 #include "activity_recorder.h"
 #include "json_parser.h"
+#include "pm_sampler.h"
+#include "sha256.h"
 #include "workload.h"
 
 namespace {
 
 using bubblescope::phase1::ActivityRecorder;
 using bubblescope::phase1::ActivityRecorderStats;
+using bubblescope::phase1::PmError;
+using bubblescope::phase1::PmSample;
+using bubblescope::phase1::PmSampler;
+using bubblescope::phase1::PmSamplingConfig;
+using bubblescope::phase1::PmStats;
 using bubblescope::phase1::Workload;
 using bubblescope::phase1::WorkloadInfo;
 using bubblescope::phase1::WorkloadParams;
@@ -63,6 +74,8 @@ struct Config {
   uint32_t hardware_buffer_mb = 16;
   std::string metric_set;
   std::string metrics_file;
+  std::string sampling_trigger = "auto";
+  std::vector<std::string> metric_names;
 };
 
 struct PhaseRow {
@@ -78,6 +91,7 @@ struct RunState {
   std::string out_dir;
   std::string log_dir;
   std::string activity_csv_path;
+  std::string pm_csv_path;
   int resolved_repetitions = 0;
   int active_streams = 1;
   std::string profiling_mode;
@@ -85,6 +99,28 @@ struct RunState {
   uint64_t activity_flush_ns = 0;
   uint64_t activity_close_ns = 0;
   ActivityRecorderStats activity_stats;
+  // PM Sampling state. "disabled" when not requested; "ok", "blocked"
+  // (insufficient privileges), or "failed" after an attempt.
+  std::string pm_status = "disabled";
+  std::string pm_error_call;
+  std::string pm_error_message;
+  int pm_error_code = 0;
+  bool pm_attempted = false;
+  bool pm_started = false;
+  bool pm_decoded = false;
+  PmStats pm_stats;
+  std::vector<PmSample> pm_samples;
+  std::vector<std::string> pm_sample_status;
+  uint64_t pm_valid_samples = 0;
+  uint64_t pm_boundary_samples = 0;
+  uint64_t pm_outside_samples = 0;
+  uint64_t pm_startup_samples = 0;
+  uint64_t pm_init_ns = 0;
+  uint64_t pm_start_cost_ns = 0;
+  uint64_t pm_stop_ns = 0;
+  uint64_t pm_decode_ns = 0;
+  uint64_t pm_csv_write_ns = 0;
+  uint64_t pm_teardown_ns = 0;
   uint64_t total_wall_ns = 0;
 };
 
@@ -138,6 +174,33 @@ std::string env_or(const char* name, const std::string& fallback) {
 bool env_bool(const char* name, bool fallback) {
   const std::string value = env_or(name, fallback ? "true" : "false");
   return value == "true" || value == "1";
+}
+
+std::string privilege_mode_value() {
+  if (geteuid() != 0) return "nonroot";
+  return env_or("BUBBLESCOPE_PRIVILEGE_MODE", "root_host");
+}
+
+bool ends_with(const std::string& text, const std::string& suffix) {
+  return text.size() >= suffix.size() &&
+         text.compare(text.size() - suffix.size(), suffix.size(), suffix) == 0;
+}
+
+// Canonical metric-list identity: names joined by '\n' with a trailing '\n'.
+std::string metric_list_digest(const std::vector<std::string>& names) {
+  std::string joined;
+  for (const std::string& name : names) {
+    joined += name;
+    joined += '\n';
+  }
+  return bubblescope::phase1::sha256_hex(joined);
+}
+
+std::string metric_unit(const std::string& name) {
+  const bool percent = ends_with(name, ".pct") ||
+                       name.find(".pct_of_peak_sustained_elapsed") !=
+                           std::string::npos;
+  return percent ? "pct" : "value";
 }
 
 std::string fourcc(int value) {
@@ -371,12 +434,6 @@ bool load_config(const std::string& path, Config* config, std::string* error) {
                          error)) return false;
   if (!get_optional_bool(instrumentation, "pm_sampling", false,
                          &config->pm_sampling, error)) return false;
-  if (config->pm_sampling) {
-    *error =
-        "PM Sampling integration is delivered in P1-M0.4; set "
-        "instrumentation.pm_sampling=false for M0.3 runs";
-    return false;
-  }
 
   if (root.contains("sampling")) {
     if (!root.at("sampling").is_object()) {
@@ -407,6 +464,36 @@ bool load_config(const std::string& path, Config* config, std::string* error) {
       }
       config->metrics_file = sampling.at("metrics_file").as_string();
     }
+    if (sampling.contains("trigger")) {
+      if (!sampling.at("trigger").is_string()) {
+        *error = "sampling.trigger must be a string";
+        return false;
+      }
+      config->sampling_trigger = sampling.at("trigger").as_string();
+      if (config->sampling_trigger != "auto" &&
+          config->sampling_trigger != "time" &&
+          config->sampling_trigger != "sysclk") {
+        *error = "sampling.trigger must be auto, time, or sysclk";
+        return false;
+      }
+    }
+  }
+
+  if (config->pm_sampling) {
+    if (config->metric_set.empty()) {
+      config->metric_set = "gb10_phase0_single_pass_v1";
+    }
+    if (config->metrics_file.empty()) {
+      *error = "sampling.metrics_file is required when pm_sampling is true";
+      return false;
+    }
+    try {
+      config->metric_names =
+          bubblescope::phase1::read_pm_metric_file(config->metrics_file);
+    } catch (const PmError& exception) {
+      *error = std::string("cannot load metric list: ") + exception.what();
+      return false;
+    }
   }
 
   return true;
@@ -425,7 +512,16 @@ class Runner {
     state_.out_dir = out_dir;
     state_.log_dir = log_dir;
     state_.activity_csv_path = out_dir + "/activity_trace.csv";
-    state_.profiling_mode = config.activity ? "activity" : "none";
+    state_.pm_csv_path = out_dir + "/pm_sampling_trace.csv";
+    if (config.activity && config.pm_sampling) {
+      state_.profiling_mode = "both";
+    } else if (config.pm_sampling) {
+      state_.profiling_mode = "pm";
+    } else if (config.activity) {
+      state_.profiling_mode = "activity";
+    } else {
+      state_.profiling_mode = "none";
+    }
     state_.active_streams = config.streams;
   }
 
@@ -436,7 +532,13 @@ class Runner {
   void begin_phase(const std::string& name);
   void end_phase();
   void calibrate();
+  uint64_t timed_batch(int launches);
   void run_measurement();
+  void initialize_pm();
+  void start_pm();
+  void collect_pm();
+  void classify_pm_samples();
+  void write_pm_csv();
   void write_phases_csv();
   void write_metadata();
   void write_summary(const std::string& status);
@@ -448,6 +550,7 @@ class Runner {
   std::ofstream log_;
   cudaStream_t streams_[kMaxStreams] = {};
   std::unique_ptr<Workload> workload_;
+  PmSampler pm_sampler_;
   cudaDeviceProp device_prop_{};
   uint64_t total_start_ns_ = 0;
   int current_phase_ = -1;
@@ -486,6 +589,15 @@ uint64_t Runner::phase_duration(const std::string& name) const {
   return 0;
 }
 
+uint64_t Runner::timed_batch(int launches) {
+  const uint64_t start = monotonic_ns();
+  for (int i = 0; i < launches; ++i) {
+    workload_->enqueue(streams_[i % state_.active_streams]);
+  }
+  check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(timed batch)");
+  return monotonic_ns() - start;
+}
+
 void Runner::calibrate() {
   if (config_.repetitions != 0) {
     state_.resolved_repetitions = config_.repetitions;
@@ -493,30 +605,42 @@ void Runner::calibrate() {
     return;
   }
 
-  // Probe with enough launches to amortize the first-sync wake-up cost and
-  // round-robin enqueue overhead. A single probe systematically underestimates
-  // the repetition count.
-  const int probe_count = std::max(10, state_.active_streams * 2);
+  // Probe sizing is unstable if only short pilot batches are used: GPU clock
+  // ramp and wake-up transients made the observed per-launch time vary by up
+  // to 4x between a pilot and the measurement loop, producing phases far
+  // outside the 10-20 ms target. Calibrate with sustained batches at the
+  // target duration and verify the last batch, so the estimate is taken at
+  // the same sustained clock state as the measurement.
+  const int probe_count = std::max(20, state_.active_streams * 4);
   const uint64_t target_ns =
       static_cast<uint64_t>(config_.phase_target_ms * 1e6);
-  const uint64_t start = monotonic_ns();
-  for (int i = 0; i < probe_count; ++i) {
-    workload_->enqueue(streams_[i % state_.active_streams]);
+
+  const uint64_t pilot_ns = timed_batch(probe_count);
+  double per_launch = pilot_ns > 0
+                          ? static_cast<double>(pilot_ns) / probe_count
+                          : static_cast<double>(target_ns) / 100.0;
+  int reps = static_cast<int>(std::min(
+      1000000.0, std::max(10.0, std::round(target_ns / per_launch))));
+  for (int attempt = 0; attempt < 2 && reps < 1000000; ++attempt) {
+    const uint64_t elapsed = timed_batch(reps);
+    per_launch = elapsed > 0 ? static_cast<double>(elapsed) / reps
+                             : per_launch;
+    const int adjusted = static_cast<int>(std::min(
+        1000000.0, std::max(10.0, std::round(target_ns / per_launch))));
+    log("calibration: attempt=" + std::to_string(attempt + 1) +
+        " launches=" + std::to_string(reps) + " elapsed_ns=" +
+        std::to_string(elapsed) + " per_launch_ns=" +
+        std::to_string(static_cast<uint64_t>(per_launch)) +
+        " adjusted=" + std::to_string(adjusted));
+    if (elapsed >= target_ns * 3 / 4 && elapsed <= target_ns * 5 / 4) {
+      break;
+    }
+    reps = adjusted;
   }
-  check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(calibration)");
-  const uint64_t elapsed = monotonic_ns() - start;
-  if (elapsed == 0) {
-    state_.resolved_repetitions = 10;
-  } else {
-    const double estimate = static_cast<double>(target_ns) *
-                            static_cast<double>(probe_count) /
-                            static_cast<double>(elapsed);
-    state_.resolved_repetitions = static_cast<int>(
-        std::min(1000000.0, std::max(10.0, std::round(estimate))));
-  }
+  state_.resolved_repetitions = reps;
   log("calibration: probe_launches=" + std::to_string(probe_count) +
-      " elapsed_ns=" + std::to_string(elapsed) + " per_launch_ns=" +
-      std::to_string(elapsed / static_cast<uint64_t>(probe_count)) +
+      " per_launch_ns=" +
+      std::to_string(static_cast<uint64_t>(per_launch)) +
       " reps=" + std::to_string(state_.resolved_repetitions));
 }
 
@@ -530,6 +654,226 @@ void Runner::run_measurement() {
   check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(measurement)");
   const uint64_t end = realtime_ns();
   state_.phases[static_cast<size_t>(current_phase_)].end_ns = end;
+}
+
+void Runner::initialize_pm() {
+  state_.pm_attempted = true;
+  PmSamplingConfig pm;
+  pm.metrics_file = config_.metrics_file;
+  pm.metric_set_version = config_.metric_set;
+  pm.interval_ns = config_.sampling_interval_ns;
+  pm.max_samples = config_.max_samples;
+  pm.hardware_buffer_mb = config_.hardware_buffer_mb;
+  pm.trigger = config_.sampling_trigger;
+
+  const uint64_t begin = monotonic_ns();
+  try {
+    pm_sampler_.initialize(pm);
+    state_.pm_init_ns = monotonic_ns() - begin;
+    state_.pm_stats = pm_sampler_.stats();
+    state_.pm_status = "ok";
+    log("pm: initialized chip=" + state_.pm_stats.chip_name +
+        " trigger=" + state_.pm_stats.trigger_used +
+        " passes=" + std::to_string(state_.pm_stats.config_passes) +
+        " interval_ns=" + std::to_string(state_.pm_stats.sampling_interval));
+  } catch (const PmError& exception) {
+    state_.pm_init_ns = monotonic_ns() - begin;
+    state_.pm_error_call = exception.call();
+    state_.pm_error_message = exception.what();
+    state_.pm_error_code = static_cast<int>(exception.code());
+    state_.pm_status =
+        exception.code() == CUPTI_ERROR_INSUFFICIENT_PRIVILEGES ? "blocked"
+                                                                : "failed";
+    try {
+      pm_sampler_.cleanup();
+    } catch (...) {
+    }
+    log("pm: " + state_.pm_status + ": " + exception.what());
+  } catch (const std::exception& exception) {
+    state_.pm_init_ns = monotonic_ns() - begin;
+    state_.pm_error_call = "pm_initialize";
+    state_.pm_error_message = exception.what();
+    state_.pm_error_code = 0;
+    state_.pm_status = "failed";
+    try {
+      pm_sampler_.cleanup();
+    } catch (...) {
+    }
+    log("pm: failed: " + std::string(exception.what()));
+  }
+}
+
+void Runner::start_pm() {
+  if (state_.pm_status != "ok") return;
+  const uint64_t begin = monotonic_ns();
+  try {
+    pm_sampler_.start();
+    state_.pm_started = true;
+  } catch (const PmError& exception) {
+    state_.pm_error_call = exception.call();
+    state_.pm_error_message = exception.what();
+    state_.pm_error_code = static_cast<int>(exception.code());
+    state_.pm_status =
+        exception.code() == CUPTI_ERROR_INSUFFICIENT_PRIVILEGES ? "blocked"
+                                                                : "failed";
+    log("pm: start " + state_.pm_status + ": " + exception.what());
+  }
+  state_.pm_start_cost_ns = monotonic_ns() - begin;
+}
+
+void Runner::classify_pm_samples() {
+  uint64_t measurement_start = 0;
+  uint64_t measurement_end = 0;
+  for (const PhaseRow& phase : state_.phases) {
+    if (phase.name == "measurement") {
+      measurement_start = phase.start_ns;
+      measurement_end = phase.end_ns;
+      break;
+    }
+  }
+  const uint64_t expected_interval =
+      state_.pm_stats.sampling_interval != 0
+          ? state_.pm_stats.sampling_interval
+          : config_.sampling_interval_ns;
+
+  state_.pm_valid_samples = 0;
+  state_.pm_boundary_samples = 0;
+  state_.pm_outside_samples = 0;
+  state_.pm_startup_samples = 0;
+  state_.pm_sample_status.assign(state_.pm_samples.size(), "outside");
+  for (size_t i = 0; i < state_.pm_samples.size(); ++i) {
+    const PmSample& sample = state_.pm_samples[i];
+    const bool invalid_duration = sample.end_ns <= sample.start_ns;
+    const uint64_t duration =
+        invalid_duration ? 0 : sample.end_ns - sample.start_ns;
+    std::string status;
+    if (sample.sample_index == 0 &&
+        (invalid_duration || duration > 2 * expected_interval)) {
+      status = "startup_anomaly";
+      ++state_.pm_startup_samples;
+    } else if (invalid_duration || sample.end_ns <= measurement_start ||
+               sample.start_ns >= measurement_end) {
+      status = "outside";
+      ++state_.pm_outside_samples;
+    } else if (sample.start_ns >= measurement_start &&
+               sample.end_ns <= measurement_end) {
+      status = "valid";
+      ++state_.pm_valid_samples;
+    } else {
+      status = "boundary";
+      ++state_.pm_boundary_samples;
+    }
+    state_.pm_sample_status[i] = status;
+  }
+}
+
+void Runner::write_pm_csv() {
+  std::ofstream out(state_.pm_csv_path, std::ios::out | std::ios::trunc);
+  if (!out) throw std::runtime_error("cannot write pm_sampling_trace.csv");
+  out << "run_id,sample_id,raw_timestamp,evaluation_window_start,"
+         "evaluation_window_end,actual_interval,metric_name,metric_value,"
+         "metric_unit,metric_set_version,privilege_mode,valid_status\n";
+
+  const std::vector<std::string>& names =
+      state_.pm_stats.metrics.empty() ? config_.metric_names
+                                      : state_.pm_stats.metrics;
+  const std::string privilege = privilege_mode_value();
+  for (size_t i = 0; i < state_.pm_samples.size(); ++i) {
+    const PmSample& sample = state_.pm_samples[i];
+    const uint64_t duration = sample.end_ns > sample.start_ns
+                                  ? sample.end_ns - sample.start_ns
+                                  : 0;
+    const std::string status =
+        i < state_.pm_sample_status.size() ? state_.pm_sample_status[i]
+                                           : "outside";
+    for (size_t metric = 0; metric < names.size(); ++metric) {
+      const double value =
+          metric < sample.values.size()
+              ? sample.values[metric]
+              : std::numeric_limits<double>::quiet_NaN();
+      out << jstr(config_.run_id) << ',' << sample.sample_index << ','
+          << sample.start_ns << ',' << sample.start_ns << ',' << sample.end_ns
+          << ',' << duration << ',' << jstr(names[metric]) << ','
+          << std::setprecision(10) << value << ',' << metric_unit(names[metric])
+          << ',' << jstr(config_.metric_set) << ',' << privilege << ','
+          << status << '\n';
+    }
+  }
+  out.flush();
+  if (!out) throw std::runtime_error("failed to flush pm_sampling_trace.csv");
+}
+
+void Runner::collect_pm() {
+  if (config_.pm_sampling && state_.pm_started) {
+    const uint64_t begin = monotonic_ns();
+    try {
+      pm_sampler_.stop();
+    } catch (const PmError& exception) {
+      state_.pm_error_call = exception.call();
+      state_.pm_error_message = exception.what();
+      state_.pm_error_code = static_cast<int>(exception.code());
+      if (state_.pm_status == "ok") {
+        state_.pm_status =
+            exception.code() == CUPTI_ERROR_INSUFFICIENT_PRIVILEGES
+                ? "blocked"
+                : "failed";
+      }
+      log("pm: stop failed: " + std::string(exception.what()));
+    }
+    state_.pm_stop_ns = monotonic_ns() - begin;
+  }
+
+  if (config_.pm_sampling && state_.pm_status == "ok" &&
+      state_.pm_started) {
+    const uint64_t begin = monotonic_ns();
+    try {
+      pm_sampler_.decode(&state_.pm_samples);
+      state_.pm_stats = pm_sampler_.stats();
+      state_.pm_decoded = true;
+    } catch (const PmError& exception) {
+      state_.pm_error_call = exception.call();
+      state_.pm_error_message = exception.what();
+      state_.pm_error_code = static_cast<int>(exception.code());
+      state_.pm_status =
+          exception.code() == CUPTI_ERROR_INSUFFICIENT_PRIVILEGES ? "blocked"
+                                                                  : "failed";
+      log("pm: decode failed: " + std::string(exception.what()));
+    }
+    state_.pm_decode_ns = monotonic_ns() - begin;
+
+    if (state_.pm_decoded) {
+      classify_pm_samples();
+      const uint64_t csv_begin = monotonic_ns();
+      try {
+        write_pm_csv();
+      } catch (const std::exception& exception) {
+        state_.pm_status = "failed";
+        state_.pm_error_call = "pm_csv_write";
+        state_.pm_error_message = exception.what();
+        log("pm: csv write failed: " + std::string(exception.what()));
+      }
+      state_.pm_csv_write_ns = monotonic_ns() - csv_begin;
+    }
+  }
+
+  if (config_.pm_sampling && !state_.pm_decoded) {
+    // Honest empty artifact: header only, no fabricated samples.
+    try {
+      write_pm_csv();
+    } catch (const std::exception& exception) {
+      log("pm: header write failed: " + std::string(exception.what()));
+    }
+  }
+
+  if (state_.pm_attempted) {
+    const uint64_t begin = monotonic_ns();
+    try {
+      pm_sampler_.cleanup();
+    } catch (...) {
+    }
+    state_.pm_teardown_ns = monotonic_ns() - begin;
+    state_.pm_started = false;
+  }
 }
 
 int Runner::run() {
@@ -599,7 +943,101 @@ int Runner::run() {
   // Calibrate with the recorder in its final state so the repetition count
   // includes instrumentation overhead; calibration kernels stay in the
   // warm-up phase.
+  // PM profiler setup (including cudaFree(nullptr)) runs before calibration so
+  // any CUDA call it makes is labelled as warm-up, not measurement.
+  if (config_.pm_sampling) {
+    initialize_pm();
+  }
+  // Calibrate with PM Sampling active when available: PM sampling itself
+  // slows kernel execution (observed ~2.5x on compute), so a calibration
+  // without it would overshoot the 10-20 ms measurement target. Calibration
+  // samples are discarded by reinitializing the counter data image.
+  bool pm_calibration_started = false;
+  if (config_.pm_sampling && state_.pm_status == "ok" &&
+      config_.repetitions == 0) {
+    try {
+      pm_sampler_.start();
+      pm_calibration_started = true;
+    } catch (const PmError& exception) {
+      state_.pm_error_call = exception.call();
+      state_.pm_error_message = exception.what();
+      state_.pm_error_code = static_cast<int>(exception.code());
+      state_.pm_status =
+          exception.code() == CUPTI_ERROR_INSUFFICIENT_PRIVILEGES ? "blocked"
+                                                                  : "failed";
+      log("pm: calibration start " + state_.pm_status + ": " +
+          std::string(exception.what()));
+    }
+  }
   calibrate();
+  if (pm_calibration_started) {
+    try {
+      pm_sampler_.stop();
+      pm_sampler_.cleanup();
+      log("pm: calibration sampler torn down");
+    } catch (const PmError& exception) {
+      state_.pm_error_call = exception.call();
+      state_.pm_error_message = exception.what();
+      state_.pm_error_code = static_cast<int>(exception.code());
+      if (state_.pm_status == "ok") {
+        state_.pm_status =
+            exception.code() == CUPTI_ERROR_INSUFFICIENT_PRIVILEGES ? "blocked"
+                                                                    : "failed";
+      }
+      log("pm: calibration teardown failed: " +
+          std::string(exception.what()));
+    }
+    // CUPTI does not permit Start again on a used object
+    // (CUPTI_ERROR_UNKNOWN). Reinitialize a fresh sampler to verify the
+    // repetition count under the same fresh-sampler conditions as the
+    // measurement, then reinitialize once more so PM Start coincides with the
+    // measurement boundary.
+    if (state_.pm_status == "ok") {
+      initialize_pm();  // verification sampler
+      if (state_.pm_status == "ok") {
+        try {
+          pm_sampler_.start();
+          const int verification_launches = state_.resolved_repetitions;
+          const uint64_t elapsed = timed_batch(verification_launches);
+          pm_sampler_.stop();
+          const uint64_t target_ns =
+              static_cast<uint64_t>(config_.phase_target_ms * 1e6);
+          const double per_launch =
+              elapsed > 0
+                  ? static_cast<double>(elapsed) / verification_launches
+                  : 0.0;
+          if (per_launch > 0) {
+            state_.resolved_repetitions = static_cast<int>(std::min(
+                1000000.0,
+                std::max(10.0, std::round(target_ns / per_launch))));
+          }
+          log("pm: verification launches=" +
+              std::to_string(verification_launches) + " elapsed_ns=" +
+              std::to_string(elapsed) + " reps=" +
+              std::to_string(state_.resolved_repetitions));
+        } catch (const PmError& exception) {
+          state_.pm_error_call = exception.call();
+          state_.pm_error_message = exception.what();
+          state_.pm_error_code = static_cast<int>(exception.code());
+          state_.pm_status =
+              exception.code() == CUPTI_ERROR_INSUFFICIENT_PRIVILEGES
+                  ? "blocked"
+                  : "failed";
+          log("pm: verification failed: " + std::string(exception.what()));
+        }
+        try {
+          pm_sampler_.cleanup();
+        } catch (...) {
+        }
+      }
+    }
+    if (state_.pm_status == "ok") {
+      initialize_pm();  // measurement sampler
+      if (state_.pm_status == "ok") {
+        log("pm: reinitialized for measurement");
+      }
+    }
+  }
   if (config_.activity) {
     // Activity buffers are decoded when delivered, not when the kernel runs.
     // Force a flush so all warm-up rows are written with the warm-up phase_id
@@ -611,6 +1049,11 @@ int Runner::run() {
   log("warmup complete: iterations=" +
       std::to_string(config_.warmup_iterations));
 
+  // Start PM immediately before the measurement boundary. The start call
+  // costs milliseconds; placing it outside the marker keeps the measurement
+  // phase a kernel-time interval. Samples produced before the marker are
+  // outside the phase and are never attributed to the workload.
+  start_pm();
   begin_phase("measurement");
   if (config_.activity) {
     recorder.set_phase_id(state_.phases.back().id);
@@ -620,6 +1063,16 @@ int Runner::run() {
       " duration_ns=" + std::to_string(phase_duration("measurement")));
 
   begin_phase("collection");
+  if (config_.pm_sampling) {
+    collect_pm();
+    log("pm: status=" + state_.pm_status + " samples=" +
+        std::to_string(state_.pm_samples.size()) + " valid=" +
+        std::to_string(state_.pm_valid_samples) + " boundary=" +
+        std::to_string(state_.pm_boundary_samples) + " outside=" +
+        std::to_string(state_.pm_outside_samples) + " startup=" +
+        std::to_string(state_.pm_startup_samples) + " overflow=" +
+        (state_.pm_stats.overflow != 0 ? "true" : "false"));
+  }
   if (config_.activity) {
     state_.activity_flush_ns = recorder.flush();
     recorder.disable();
@@ -642,13 +1095,28 @@ int Runner::run() {
 
   const bool dropped = config_.activity &&
                        state_.activity_stats.dropped_records > 0;
-  const std::string status = dropped ? "FAILED" : "OK";
+  const bool overflow = state_.pm_stats.overflow != 0;
+  std::string status = "OK";
+  int exit_code = 0;
+  if (dropped) {
+    status = "FAILED";
+    exit_code = 2;
+  } else if (overflow) {
+    status = "FAILED";
+    exit_code = 4;
+  } else if (state_.pm_status == "blocked") {
+    status = "BLOCKED";
+    exit_code = 3;
+  } else if (state_.pm_status == "failed") {
+    status = "FAILED";
+    exit_code = 1;
+  }
   write_phases_csv();
   write_metadata();
   write_summary(status);
   log("status=" + status + " total_wall_ns=" +
       std::to_string(state_.total_wall_ns));
-  return dropped ? 2 : 0;
+  return exit_code;
 }
 
 void Runner::write_phases_csv() {
@@ -678,8 +1146,7 @@ void Runner::write_metadata() {
   const std::string commit = env_or("BUBBLESCOPE_GIT_COMMIT", "unknown");
   const bool dirty = env_bool("BUBBLESCOPE_GIT_DIRTY", false);
   const bool root = geteuid() == 0;
-  const std::string privilege_mode =
-      root ? env_or("BUBBLESCOPE_PRIVILEGE_MODE", "root_host") : "nonroot";
+  const std::string privilege_mode = privilege_mode_value();
 
   utsname host_info{};
   uname(&host_info);
@@ -732,15 +1199,31 @@ void Runner::write_metadata() {
   out << "  \"root_execution\": " << (root ? "true" : "false") << ",\n";
   out << "  \"privilege_mode\": " << jstr(privilege_mode) << ",\n";
   out << "  \"metric_set_version\": " << jstr(config_.metric_set) << ",\n";
-  out << "  \"metric_list\": [],\n";
-  out << "  \"metric_list_sha256\": \"\",\n";
-  out << "  \"config_passes\": 0,\n";
-  out << "  \"sampling_interval_ns\": " << config_.sampling_interval_ns
+  out << "  \"metric_list\": [";
+  for (size_t i = 0; i < config_.metric_names.size(); ++i) {
+    if (i != 0) out << ", ";
+    out << jstr(config_.metric_names[i]);
+  }
+  out << "],\n";
+  out << "  \"metric_list_sha256\": "
+      << jstr(config_.metric_names.empty()
+                  ? std::string()
+                  : metric_list_digest(config_.metric_names))
       << ",\n";
+  out << "  \"config_passes\": " << state_.pm_stats.config_passes << ",\n";
+  const uint64_t interval = state_.pm_stats.sampling_interval != 0
+                                ? state_.pm_stats.sampling_interval
+                                : config_.sampling_interval_ns;
+  out << "  \"sampling_interval_ns\": " << interval << ",\n";
+  out << "  \"sampling_trigger\": "
+      << jstr(state_.pm_stats.trigger_used.empty() ? config_.sampling_trigger
+                                                   : state_.pm_stats.trigger_used)
+      << ",\n";
+  out << "  \"pm_status\": " << jstr(state_.pm_status) << ",\n";
   out << "  \"known_limitations\": [\n";
   out << "    \"PM Sampling is device-level; no per-kernel attribution.\",\n";
   out << "    \"No dram__* metrics exist on GB10; L1TEX/LTS are cache traffic only.\",\n";
-  out << "    \"Activity timestamps are CUPTI GPU-domain; phase boundaries are CLOCK_REALTIME.\",\n";
+  out << "    \"Activity timestamps are raw CUPTI ns; phase boundaries use CLOCK_REALTIME (Phase 0 offset median 0 ns).\",\n";
   out << "    \"Wall times include collection overhead and are upper bounds.\"\n";
   out << "  ],\n";
   out << "  \"command_line\": [";
@@ -791,8 +1274,12 @@ void Runner::write_summary(const std::string& status) {
       << ", \"initialization\": " << phase_duration("initialization")
       << ", \"warmup\": " << phase_duration("warmup")
       << ", \"measurement\": " << measurement_ns
-      << ", \"pm_start\": 0, \"pm_stop\": 0, \"pm_decode\": 0,"
-         " \"pm_csv_write\": 0"
+      << ", \"pm_init\": " << state_.pm_init_ns
+      << ", \"pm_start\": " << state_.pm_start_cost_ns
+      << ", \"pm_stop\": " << state_.pm_stop_ns
+      << ", \"pm_decode\": " << state_.pm_decode_ns
+      << ", \"pm_csv_write\": " << state_.pm_csv_write_ns
+      << ", \"pm_teardown\": " << state_.pm_teardown_ns
       << ", \"activity_flush\": " << state_.activity_flush_ns
       << ", \"activity_csv_write\": " << state_.activity_close_ns
       << ", \"total_wall\": " << state_.total_wall_ns << "},\n";
@@ -807,18 +1294,44 @@ void Runner::write_summary(const std::string& status) {
       << ", \"dropped_records\": " << stats.dropped_records
       << ", \"distinct_streams\": " << stats.streams.size()
       << ", \"span\": " << activity_span << "},\n";
-  out << "  \"pm\": {\"enabled\": false, \"status\": \"disabled\","
-         " \"samples\": 0, \"overflow\": false, \"config_passes\": 0,"
-         " \"trigger\": \"none\", \"interval_ns\": 0, \"valid_samples\": 0,"
-         " \"boundary_samples\": 0, \"outside_samples\": 0,"
-         " \"startup_anomaly_samples\": 0},\n";
+  const std::string pm_trigger =
+      state_.pm_stats.trigger_used.empty()
+          ? (config_.pm_sampling ? config_.sampling_trigger : std::string("none"))
+          : state_.pm_stats.trigger_used;
+  const uint64_t pm_interval = state_.pm_stats.sampling_interval != 0
+                                   ? state_.pm_stats.sampling_interval
+                                   : config_.sampling_interval_ns;
+  out << "  \"pm\": {\"enabled\": "
+      << (config_.pm_sampling ? "true" : "false")
+      << ", \"status\": " << jstr(state_.pm_status)
+      << ", \"samples\": " << state_.pm_samples.size()
+      << ", \"populated_samples\": " << state_.pm_stats.populated_samples
+      << ", \"total_samples\": " << state_.pm_stats.total_samples
+      << ", \"overflow\": "
+      << (state_.pm_stats.overflow != 0 ? "true" : "false")
+      << ", \"config_passes\": " << state_.pm_stats.config_passes
+      << ", \"trigger\": " << jstr(pm_trigger)
+      << ", \"interval_ns\": " << pm_interval
+      << ", \"valid_samples\": " << state_.pm_valid_samples
+      << ", \"boundary_samples\": " << state_.pm_boundary_samples
+      << ", \"outside_samples\": " << state_.pm_outside_samples
+      << ", \"startup_anomaly_samples\": " << state_.pm_startup_samples
+      << "},\n";
   out << "  \"workload\": {\"type\": " << jstr(info.type)
       << ", \"blocks\": " << info.blocks << ", \"threads\": "
       << info.threads << ", \"bytes_allocated\": " << info.bytes_allocated
       << ", \"elements\": " << info.elements
       << ", \"repetitions\": " << state_.resolved_repetitions
       << ", \"per_launch_ns_estimate\": " << per_launch_ns << "},\n";
-  out << "  \"error\": null\n";
+  out << "  \"error\": ";
+  if ((state_.pm_status == "blocked" || state_.pm_status == "failed") &&
+      !state_.pm_error_call.empty()) {
+    out << "{\"call\": " << jstr(state_.pm_error_call) << ", \"code\": "
+        << state_.pm_error_code << ", \"string\": "
+        << jstr(state_.pm_error_message) << "}\n";
+  } else {
+    out << "null\n";
+  }
   out << "}\n";
   out.flush();
   if (!out) throw std::runtime_error("failed to write run_summary.json");

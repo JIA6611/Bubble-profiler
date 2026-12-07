@@ -1,0 +1,10 @@
+BubbleScope Phase 1 runner
+run_id=compute_serial_pm_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: blocked: cuptiPmSamplingGetCounterAvailability(fill): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES (35)
+calibration: attempt=1 launches=342 elapsed_ns=10438454 per_launch_ns=30521 adjusted=393
+calibration: probe_launches=20 per_launch_ns=30521 reps=342
+warmup complete: iterations=10
+measurement: reps=342 duration_ns=10921991
+pm: status=blocked samples=0 valid=0 boundary=0 outside=0 startup=0 overflow=false
+status=BLOCKED total_wall_ns=272219660

@@ -10,14 +10,14 @@ JIA6611/Bubble-profiler
 phase1/operator-microbench
 
 ## Current Milestone
-M0.3 — Benchmark Harness Implementation — **COMPLETE, COMMIT PENDING**
+M0.4 — Instrumentation Integration — **COMPLETE, COMMIT PENDING**
 
 ## Status
-M0.1 and M0.2 are committed and pushed (`86602d2`, `6ee9215`). The
-configuration-driven runner, workload interface, three synthetic workloads,
-phase markers, Activity integration, output schemas, and validators are
-implemented and pass. PM Sampling modes (`pm`, `both`) are rejected until
-M0.4.
+M0.1-M0.3 are committed and pushed (`73fa7f1`, `86602d2`, `6ee9215`,
+`7668114`). The runner now supports `none`, `activity`, `pm`, and `both`
+modes through a reusable Activity recorder and a Phase-0-equivalent PM
+Sampling wrapper. PM output is long-format, phase-classified, and
+privilege-aware. The M0.4 commit and push are pending.
 
 ## Environment Check (2026-12-07)
 - GPU: NVIDIA GB10, compute capability 12.1, 48 SMs (VERIFIED)
@@ -27,53 +27,58 @@ M0.4.
 - `RmProfilingAdminOnly: 1` unchanged; non-root counters remain blocked
 - `sudo -n true` fails (password required); no password stored
 - Docker 29.2.1 aarch64, user `zyx` in `docker` group; privileged image
-  `nvcr.io/nvidia/k8s/dcgm-exporter:latest` is cached (VERIFIED)
-- Counters therefore use the Phase 0 authorized privileged-container route
+  `nvcr.io/nvidia/k8s/dcgm-exporter:latest` cached (VERIFIED)
+- Counters use the Phase 0 authorized privileged-container route only
 
 ## Completed
-- [x] M0.1 design and review infrastructure, committed/pushed (`73fa7f1`, `86602d2`)
-- [x] M0.2 Activity recorder and four-scenario validation, committed/pushed (`6ee9215`)
-- [x] Strict JSON config parser with duplicate-key and depth checks
-- [x] Workload interface and compute/memory/tiny synthetic workloads
-- [x] Config-driven runner with serial/concurrent streams
-- [x] Phase markers `setup` through `cleanup` in `workload_phases.csv`
-- [x] Activity integration with forced phase-boundary flush
-- [x] Calibration with instrumentation active and ten probes
-- [x] Six reference runs plus negative config tests: all PASS
-- [x] `reports/phase1/harness_validation.md`
+- [x] M0.1 design and review infrastructure (`73fa7f1`, `86602d2`)
+- [x] M0.2 Activity recorder and four-scenario validation (`6ee9215`)
+- [x] M0.3 strict config parser, workloads, runner, harness (`7668114`)
+- [x] PM Sampling wrapper with the verified Phase 0 call sequence
+- [x] `pm` and `both` modes; PM calibration, verification, measurement samplers
+- [x] Long-format `pm_sampling_trace.csv` with valid/boundary/outside/startup
+- [x] Metric-list SHA256, pass count, trigger, interval in metadata
+- [x] BLOCKED contract: exit 3, header-only PM CSV, no fabricated samples
+- [x] `both` BLOCKED retains the Activity trace
+- [x] Five-run PM validation matrix: 5/5 PASS
+- [x] M0.3 harness regression after calibration changes: 6/6 PASS
+- [x] `reports/phase1/instrumentation_integration.md`
 
 ## In Progress
-- [ ] M0.3 commit and push
-- [ ] M0.4 PM Sampling integration (`pm`, `both`, root Docker route)
-- [ ] M0.4 long-format PM CSV and boundary/validity labeling
-- [ ] M0.5 four-configuration overhead matrix and final report
+- [ ] M0.4 commit and push (`phase1(profiling): integrate Activity and PM Sampling`)
+- [ ] M0.5 four-configuration overhead matrix (≥10 valid runs per workload)
+- [ ] M0.5 derived alignment analysis and final P1-M0 report
 
 ## Current Blockers
-None for M0.3. M0.4 PM Sampling requires the authorized Docker root route
-because host `sudo -n` is unavailable and `RmProfilingAdminOnly: 1` is
-unchanged.
+None for M0.4. Host `sudo -n` is unavailable and
+`RmProfilingAdminOnly: 1` is unchanged, so counter runs use the authorized
+Docker root route. The route is working and validated.
 
 ## Latest Milestone Commit
-M0.2 at `6ee9215`, pushed and verified on `origin/phase1/operator-microbench`.
+M0.3 at `7668114`, pushed and verified on `origin/phase1/operator-microbench`.
 
 ## Latest Push Status
-`origin/phase1/operator-microbench` = `6ee9215`. M0.3 push pending.
+`origin/phase1/operator-microbench` = `7668114`. M0.4 push pending.
 
-## Key Harness Results
-- `none` vs `activity` compute, 200 reps: 12.790 ms vs 15.829 ms
-- Concurrent 2-stream compute, 400 reps: 16.149 ms, 2 stream IDs
-- Memory 64 MiB, 2 streams, 100 reps: 74.041 ms
-- Tiny 2000 reps: 6.383 ms
-- Auto-calibration: 518 reps, 17.697 ms for a 15 ms target
-- All runs: zero dropped Activity records; warm-up phase 3 and measurement
-  phase 4 correctly separated
-- Negative config tests: 7 expected exit-5 cases and non-empty output rejection
+## Key M0.4 Results
+- Non-root `pm` / `both`: exit 3, `status=BLOCKED`, error code 35,
+  header-only PM CSV; `both` still wrote 691 Activity records.
+- Root Docker `compute_serial_pm`: OK, 123 samples, 115 valid, 11.6 ms
+  measurement, one pass, trigger `time`, zero overflow.
+- Root Docker `compute_serial_both`: OK, 130 samples, 122 valid, 12.3 ms.
+- Root Docker `tiny_serial_both`: OK, 131 samples, 123 valid, 12.4 ms.
+- PM start 1.3-1.4 ms, stop 2.4-2.5 ms, decode 2.7-2.9 ms, CSV 0.9-1.0 ms,
+  all reported outside the measurement marker.
+- Sample 0 startup anomaly reproduced (multi-day window); excluded by status.
+- Validation `overall: PASS` (5/5 runs); harness regression `overall: PASS`.
 
 ## Next Actions
-1. Commit and push M0.3 (`phase1(harness): implement benchmark runner`).
-2. Implement PM Sampling wrapper and `pm`/`both` modes (M0.4).
-3. Run PM in the authorized Docker route and classify sample validity.
-4. Run the 4-config × ≥10-run overhead matrix and write the final M0 report.
+1. Commit and push M0.4 (`phase1(profiling): integrate Activity and PM Sampling`).
+2. Build the M0.5 matrix: none/activity/pm/both × three workloads × ≥10 valid
+   runs, interleaved/randomized.
+3. Compute median/p95/stdev/ratios for kernel phase, workload wall, collector
+   setup/teardown, and serialization.
+4. Derive aligned traces and write `reports/phase1/final_p1_m0_report.md`.
 5. Do not start operator resource profiling or Phase 2 before P1-M0 acceptance.
 
 ## Last Updated

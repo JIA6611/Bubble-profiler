@@ -1,0 +1,1 @@
+run_id,sample_id,raw_timestamp,evaluation_window_start,evaluation_window_end,actual_interval,metric_name,metric_value,metric_unit,metric_set_version,privilege_mode,valid_status

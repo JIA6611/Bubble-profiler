@@ -41,7 +41,8 @@ are related by the Phase 0 calibration.
     "max_samples": 10000,
     "hardware_buffer_mb": 16,
     "metric_set": "gb10_phase0_single_pass_v1",
-    "metrics_file": "data/phase0/processed/pm_sampling_metric_set_v1.txt"
+    "metrics_file": "data/phase0/processed/pm_sampling_metric_set_v1.txt",
+    "trigger": "auto"
   }
 }
 ```
@@ -98,11 +99,15 @@ are synchronized once after the enqueue loop.
 | `max_samples` | uint32 | Counter data capacity; default 10000. |
 | `hardware_buffer_mb` | uint32 | PM hardware buffer; default 16. |
 | `metric_set` | string | Version label, e.g. `gb10_phase0_single_pass_v1`. |
-| `metrics_file` | string | Whitespace/comment-tolerant metric list path. |
+| `metrics_file` | string | Whitespace/comment-tolerant metric list path (required for PM). |
+| `trigger` | string | `auto` (default), `time`, or `sysclk`. `auto` tries GPU time interval and falls back to sysclk. |
 
 The runner records the metric list, its SHA256, and the pass count in
-`run_metadata.json`. A metric set whose config image needs more than one pass is
-rejected (PM Sampling accepts one pass only).
+`run_metadata.json`. The SHA256 input is the metric names joined by `\n` with a
+trailing `\n`; this canonical form is stable across file whitespace/comments. A
+metric set whose config image needs more than one pass is rejected (PM Sampling
+accepts one pass only). An unreadable or empty metrics file is a configuration
+error (exit 5) before GPU work.
 
 ## 2. Command Line
 
@@ -208,12 +213,25 @@ run_id,sample_id,raw_timestamp,evaluation_window_start,evaluation_window_end,act
 - `actual_interval`: `end - start`.
 - `metric_name`: exact CUPTI metric name.
 - `metric_value`: evaluated value; raw zero is preserved.
-- `metric_unit`: `pct` for `*.pct`, otherwise `value`.
+- `metric_unit`: `pct` for names ending in `.pct` or containing
+  `.pct_of_peak_sustained_elapsed`, otherwise `value`.
 - `metric_set_version`: config label.
 - `privilege_mode`: `root_docker`, `root_host`, or `nonroot`.
 - `valid_status`: `valid`, `boundary`, `outside`, or `startup_anomaly`.
   Classification uses the measurement phase interval only; no sample is
   attributed to a single kernel.
+- One row per (sample, metric), so status counts in `run_summary.json` are
+  per sample, not per row.
+- Sample 0 is a known CUPTI startup anomaly: its start timestamp and evaluation
+  window can be far before the run and its raw values are meaningless. It is
+  retained with the raw values and labeled `startup_anomaly`; analysis must
+  exclude it.
+- When PM setup is `BLOCKED` (insufficient privileges), the file exists with
+  the header only. No sample rows are synthesized.
+- PM start/stop calls are timed separately. PM start happens immediately
+  before the measurement marker and PM stop after its end, so their
+  millisecond-scale costs are outside the measurement interval. Samples
+  produced outside the marker are labeled `outside`.
 
 ## 8. run_summary.json
 
@@ -223,14 +241,22 @@ Required fields:
 - `status`: `OK`, `BLOCKED`, or `FAILED`
 - `run_id`, `profiling_mode`
 - `timings_ns`: `setup`, `allocation`, `initialization`, `warmup`,
-  `measurement`, `pm_start`, `pm_stop`, `pm_decode`, `pm_csv_write`,
-  `activity_flush`, `activity_csv_write`, `total_wall`
+  `measurement`, `pm_init`, `pm_start`, `pm_stop`, `pm_decode`, `pm_csv_write`,
+  `pm_teardown`, `activity_flush`, `activity_csv_write`, `total_wall`.
+  `pm_init` is the final measurement-sampler initialization; calibration and
+  verification sampler setup costs are included in `warmup`.
 - `measurement_phase`: `start_ns`, `end_ns`, `duration_ns`
 - `activity` object: `enabled`, `buffers_completed`, `records`,
   `csv_rows`, `dropped_records`, `distinct_streams`, `span`
-- `pm` object: `enabled`, `status`, `samples`, `overflow`,
+- `pm` object: `enabled`, `status` (`disabled`, `ok`, `blocked`, `failed`),
+  `samples`, `populated_samples`, `total_samples`, `overflow`,
   `config_passes`, `trigger`, `interval_ns`, `valid_samples`,
-  `boundary_samples`, `outside_samples`, `startup_anomaly_samples`
+  `boundary_samples`, `outside_samples`, `startup_anomaly_samples`.
+  `samples` equals `populated_samples`; `total_samples` is the counter data
+  image capacity.
+- `status` is `OK`, `BLOCKED`, or `FAILED`. Exit codes are unchanged: 2 dropped
+  Activity records, 3 insufficient counter privileges, 4 PM overflow, 1 other
+  runtime/CUPTI failure.
 - `workload`: type, info fields, per-kernel estimates when available
 - `error`: `{call, code, string}` or null
 

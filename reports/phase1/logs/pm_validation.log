@@ -1,0 +1,84 @@
+# PM sampling validation
+timestamp_utc=2026-12-07T08:16:32Z
+out_root=/home/zyx/projects/Bubble-profiler/data/phase1/pm_validation/20261207T081632Z
+commit=766811463d9fdaa2ef770f3d41195a503c7f500f dirty=true
+BubbleScope Phase 1 runner
+run_id=compute_serial_pm_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: blocked: cuptiPmSamplingGetCounterAvailability(fill): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES (35)
+calibration: attempt=1 launches=342 elapsed_ns=10438454 per_launch_ns=30521 adjusted=393
+calibration: probe_launches=20 per_launch_ns=30521 reps=342
+warmup complete: iterations=10
+measurement: reps=342 duration_ns=10921991
+pm: status=blocked samples=0 valid=0 boundary=0 outside=0 startup=0 overflow=false
+status=BLOCKED total_wall_ns=272219660
+PASS compute_serial_pm: BLOCKED exit 3
+BubbleScope Phase 1 runner
+run_id=compute_serial_both_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: blocked: cuptiPmSamplingGetCounterAvailability(fill): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES (35)
+calibration: attempt=1 launches=334 elapsed_ns=9965861 per_launch_ns=29837 adjusted=402
+calibration: probe_launches=20 per_launch_ns=29837 reps=334
+post-enable warmup flush: 929970 ns
+warmup complete: iterations=10
+measurement: reps=334 duration_ns=10570038
+pm: status=blocked samples=0 valid=0 boundary=0 outside=0 startup=0 overflow=false
+status=BLOCKED total_wall_ns=287587085
+PASS compute_serial_both: BLOCKED exit 3
+BubbleScope Phase 1 runner
+run_id=compute_serial_pm_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+calibration: attempt=1 launches=304 elapsed_ns=9656820 per_launch_ns=31765 adjusted=378
+calibration: probe_launches=20 per_launch_ns=31765 reps=304
+pm: calibration sampler torn down
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: verification launches=304 elapsed_ns=9636868 reps=379
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: reinitialized for measurement
+warmup complete: iterations=10
+measurement: reps=379 duration_ns=11620552
+pm: status=ok samples=123 valid=115 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=872041208
+PASS compute_serial_pm: OK exit 0
+BubbleScope Phase 1 runner
+run_id=compute_serial_both_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+calibration: attempt=1 launches=309 elapsed_ns=9507220 per_launch_ns=30767 adjusted=390
+calibration: probe_launches=20 per_launch_ns=30767 reps=309
+pm: calibration sampler torn down
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: verification launches=309 elapsed_ns=9882645 reps=375
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: reinitialized for measurement
+post-enable warmup flush: 1143666 ns
+warmup complete: iterations=10
+measurement: reps=375 duration_ns=12328090
+pm: status=ok samples=130 valid=122 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=873672796
+PASS compute_serial_both: OK exit 0
+BubbleScope Phase 1 runner
+run_id=tiny_serial_both_001 benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+calibration: attempt=1 launches=960 elapsed_ns=2703942 per_launch_ns=2816 adjusted=4260
+calibration: attempt=2 launches=4260 elapsed_ns=12855643 per_launch_ns=3017 adjusted=3976
+calibration: probe_launches=20 per_launch_ns=3017 reps=4260
+pm: calibration sampler torn down
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: verification launches=4260 elapsed_ns=12832971 reps=3983
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: reinitialized for measurement
+post-enable warmup flush: 6149101 ns
+warmup complete: iterations=10
+measurement: reps=3983 duration_ns=12426234
+pm: status=ok samples=131 valid=123 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=865289179
+PASS tiny_serial_both: OK exit 0
+compute_serial_both_001: PASS (blocked, samples=0, valid=0)
+compute_serial_pm_001: PASS (blocked, samples=0, valid=0)
+compute_serial_both_001: PASS (ok, samples=130, valid=122)
+compute_serial_pm_001: PASS (ok, samples=123, valid=115)
+tiny_serial_both_001: PASS (ok, samples=131, valid=123)
+overall: PASS

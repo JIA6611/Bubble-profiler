@@ -1,0 +1,12 @@
+{
+  "schema": "bubblescope.run_summary.v1",
+  "status": "BLOCKED",
+  "run_id": "compute_serial_both_001",
+  "profiling_mode": "both",
+  "timings_ns": {"setup": 181234972, "allocation": 4306841, "initialization": 739842, "warmup": 87990841, "measurement": 10570038, "pm_init": 66348315, "pm_start": 0, "pm_stop": 0, "pm_decode": 0, "pm_csv_write": 0, "pm_teardown": 160, "activity_flush": 345825, "activity_csv_write": 46656, "total_wall": 287587085},
+  "measurement_phase": {"start_ns": 1796631393168549829, "end_ns": 1796631393179119867, "duration_ns": 10570038},
+  "activity": {"enabled": true, "buffers_completed": 2, "records": 691, "csv_rows": 691, "dropped_records": 0, "distinct_streams": 1, "span": 89976700},
+  "pm": {"enabled": true, "status": "blocked", "samples": 0, "populated_samples": 0, "total_samples": 0, "overflow": false, "config_passes": 0, "trigger": "auto", "interval_ns": 100000, "valid_samples": 0, "boundary_samples": 0, "outside_samples": 0, "startup_anomaly_samples": 0},
+  "workload": {"type": "compute", "blocks": 256, "threads": 256, "bytes_allocated": 134217728, "elements": 33554432, "repetitions": 334, "per_launch_ns_estimate": 31646.8},
+  "error": {"call": "cuptiPmSamplingGetCounterAvailability(fill)", "code": 35, "string": "cuptiPmSamplingGetCounterAvailability(fill): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES (35)"}
+}

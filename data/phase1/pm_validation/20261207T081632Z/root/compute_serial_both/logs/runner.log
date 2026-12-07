@@ -1,0 +1,16 @@
+BubbleScope Phase 1 runner
+run_id=compute_serial_both_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+calibration: attempt=1 launches=309 elapsed_ns=9507220 per_launch_ns=30767 adjusted=390
+calibration: probe_launches=20 per_launch_ns=30767 reps=309
+pm: calibration sampler torn down
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: verification launches=309 elapsed_ns=9882645 reps=375
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+pm: reinitialized for measurement
+post-enable warmup flush: 1143666 ns
+warmup complete: iterations=10
+measurement: reps=375 duration_ns=12328090
+pm: status=ok samples=130 valid=122 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=873672796
