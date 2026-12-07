@@ -54,13 +54,17 @@ using bubblescope::phase1::WorkloadInfo;
 using bubblescope::phase1::WorkloadParams;
 namespace json = bubblescope::phase1::json;
 
-constexpr const char* kConfigSchema = "bubblescope.benchmark_config.v1";
+constexpr const char* kConfigSchemaV1 = "bubblescope.benchmark_config.v1";
+constexpr const char* kConfigSchemaV2 = "bubblescope.benchmark_config.v2";
 constexpr int kMaxStreams = 8;
 
 struct Config {
   std::string schema;
   std::string benchmark;
   std::string run_id;
+  std::string config_path;
+  std::string config_sha256;
+  bool v2 = false;
   WorkloadParams workload;
   int streams = 1;
   std::string mode = "serial";
@@ -74,6 +78,7 @@ struct Config {
   uint32_t hardware_buffer_mb = 16;
   std::string metric_set;
   std::string metrics_file;
+  std::string metrics_file_sha256;
   std::string sampling_trigger = "auto";
   std::vector<std::string> metric_names;
 };
@@ -99,6 +104,10 @@ struct RunState {
   uint64_t activity_flush_ns = 0;
   uint64_t activity_close_ns = 0;
   ActivityRecorderStats activity_stats;
+  std::vector<int> stream_cupti_ids;
+  std::vector<std::string> stream_handles;
+  std::string stream_mapping_error;
+  std::string operator_metadata_path;
   // PM Sampling state. "disabled" when not requested; "ok", "blocked"
   // (insufficient privileges), or "failed" after an attempt.
   std::string pm_status = "disabled";
@@ -232,6 +241,36 @@ std::string read_driver_version() {
 
 void check_cuda(cudaError_t status, const char* call);
 
+std::string cupti_result_string(CUptiResult result) {
+  const char* text = nullptr;
+  cuptiGetResultString(result, &text);
+  return text != nullptr ? text : "unknown";
+}
+
+// Maps an application stream handle to the CUPTI stream ID used in Activity
+// records. The ID is not assumed to be 0: M0 observed explicitly created
+// non-default streams at IDs 13 and 14.
+bool map_cupti_stream_id(cudaStream_t stream, uint32_t* stream_id,
+                         std::string* error) {
+  CUcontext context = nullptr;
+  CUresult context_result = cuCtxGetCurrent(&context);
+  if (context_result != CUDA_SUCCESS || context == nullptr) {
+    check_cuda(cudaFree(nullptr), "cudaFree(nullptr, context init)");
+    context_result = cuCtxGetCurrent(&context);
+  }
+  if (context_result != CUDA_SUCCESS || context == nullptr) {
+    *error = "cuCtxGetCurrent failed before cuptiGetStreamId";
+    return false;
+  }
+  const CUptiResult result =
+      cuptiGetStreamId(context, reinterpret_cast<CUstream>(stream), stream_id);
+  if (result != CUPTI_SUCCESS) {
+    *error = "cuptiGetStreamId failed: " + cupti_result_string(result);
+    return false;
+  }
+  return true;
+}
+
 bool valid_run_id(const std::string& run_id) {
   if (run_id.empty() || run_id.size() > 128) return false;
   for (char c : run_id) {
@@ -296,6 +335,74 @@ bool get_optional_bool(const json::Value& object, const char* key,
   return true;
 }
 
+bool get_required_int(const json::Value& object, const char* key,
+                      int64_t minimum, int64_t maximum, int64_t* out,
+                      std::string* error) {
+  if (!object.contains(key) || !object.at(key).is_number()) {
+    *error = std::string("missing or non-number field: ") + key;
+    return false;
+  }
+  const double number = object.at(key).as_number();
+  if (number != std::floor(number)) {
+    *error = std::string(key) + " must be an integer";
+    return false;
+  }
+  if (number < static_cast<double>(minimum) ||
+      number > static_cast<double>(maximum)) {
+    *error = std::string(key) + " is out of range";
+    return false;
+  }
+  *out = static_cast<int64_t>(number);
+  return true;
+}
+
+bool get_required_bool(const json::Value& object, const char* key, bool* out,
+                       std::string* error) {
+  if (!object.contains(key) || !object.at(key).is_bool()) {
+    *error = std::string("missing or non-boolean field: ") + key;
+    return false;
+  }
+  *out = object.at(key).as_bool();
+  return true;
+}
+
+bool get_required_number(const json::Value& object, const char* key, double* out,
+                         std::string* error) {
+  if (!object.contains(key) || !object.at(key).is_number()) {
+    *error = std::string("missing or non-number field: ") + key;
+    return false;
+  }
+  *out = object.at(key).as_number();
+  return true;
+}
+
+bool get_optional_string(const json::Value& object, const char* key,
+                         const std::string& fallback, std::string* out,
+                         std::string* error) {
+  if (!object.contains(key)) {
+    *out = fallback;
+    return true;
+  }
+  if (!object.at(key).is_string()) {
+    *error = std::string(key) + " must be a string";
+    return false;
+  }
+  *out = object.at(key).as_string();
+  return true;
+}
+
+bool valid_algo_id(const std::string& text) {
+  if (text.size() < 3 || text.size() > 12) return false;
+  if (text[0] != '0' || (text[1] != 'x' && text[1] != 'X')) return false;
+  for (size_t i = 2; i < text.size(); ++i) {
+    const char c = text[i];
+    const bool hex = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') ||
+                     (c >= 'A' && c <= 'F');
+    if (!hex) return false;
+  }
+  return true;
+}
+
 bool load_config(const std::string& path, Config* config, std::string* error) {
   std::ifstream input(path, std::ios::binary);
   if (!input) {
@@ -308,8 +415,11 @@ bool load_config(const std::string& path, Config* config, std::string* error) {
     *error = "cannot read config: " + path;
     return false;
   }
+  const std::string config_text = buffer.str();
+  config->config_path = path;
+  config->config_sha256 = bubblescope::phase1::sha256_hex(config_text);
 
-  const json::Value root = json::Value::parse(buffer.str(), error);
+  const json::Value root = json::Value::parse(config_text, error);
   if (!error->empty()) return false;
   if (!root.is_object()) {
     *error = "config root must be an object";
@@ -317,10 +427,12 @@ bool load_config(const std::string& path, Config* config, std::string* error) {
   }
 
   if (!get_required_string(root, "schema", &config->schema, error)) return false;
-  if (config->schema != kConfigSchema) {
+  if (config->schema != kConfigSchemaV1 &&
+      config->schema != kConfigSchemaV2) {
     *error = "unsupported config schema: " + config->schema;
     return false;
   }
+  config->v2 = config->schema == kConfigSchemaV2;
   if (!get_required_string(root, "benchmark", &config->benchmark, error)) return false;
   if (!get_required_string(root, "run_id", &config->run_id, error)) return false;
   if (!valid_run_id(config->run_id)) {
@@ -336,54 +448,202 @@ bool load_config(const std::string& path, Config* config, std::string* error) {
   if (!get_required_string(workload, "type", &config->workload.type, error)) {
     return false;
   }
-  if (config->workload.type != "compute" && config->workload.type != "memory" &&
-      config->workload.type != "tiny") {
-    *error = "workload.type must be compute, memory, or tiny";
-    return false;
-  }
-  if (workload.contains("data_type")) {
-    if (!workload.at("data_type").is_string()) {
-      *error = "workload.data_type must be a string";
+  int64_t value = 0;
+  if (config->v2) {
+    if (config->workload.type != "gemm" &&
+        config->workload.type != "attention" &&
+        config->workload.type != "mlp") {
+      *error = "v2 workload.type must be gemm, attention, or mlp";
+      return false;
+    }
+    if (!workload.contains("data_type") ||
+        !workload.at("data_type").is_string()) {
+      *error = "v2 workload.data_type is required and must be bf16";
       return false;
     }
     config->workload.data_type = workload.at("data_type").as_string();
-  }
-  if (config->workload.data_type != "fp32") {
-    *error = "P1-M0 supports workload.data_type=fp32 only";
-    return false;
-  }
+    if (config->workload.data_type != "bf16") {
+      *error = "v2 workload.data_type must be bf16";
+      return false;
+    }
+    if (!get_required_string(workload, "implementation",
+                             &config->workload.implementation, error)) {
+      return false;
+    }
+    if (config->workload.type == "gemm" &&
+        config->workload.implementation != "cublasLt") {
+      *error = "gemm implementation must be cublasLt";
+      return false;
+    }
+    if (config->workload.type == "attention" &&
+        config->workload.implementation != "cublas_batched_unfused") {
+      *error = "attention implementation must be cublas_batched_unfused";
+      return false;
+    }
+    if (config->workload.type == "mlp" &&
+        config->workload.implementation != "cublasLt+elementwise") {
+      *error = "mlp implementation must be cublasLt+elementwise";
+      return false;
+    }
+    if (!get_optional_string(workload, "layout", "row_major",
+                             &config->workload.layout, error)) return false;
+    if (config->workload.layout != "row_major") {
+      *error = "v2 workload.layout must be row_major";
+      return false;
+    }
+    if (!get_optional_string(workload, "compute_type", "fp32",
+                             &config->workload.compute_type, error)) {
+      return false;
+    }
+    if (config->workload.compute_type != "fp32") {
+      *error = "v2 workload.compute_type must be fp32";
+      return false;
+    }
+    if (!get_optional_string(workload, "variant", config->workload.type,
+                             &config->workload.variant, error)) return false;
+    if (!get_optional_string(workload, "expected_algo_id", "",
+                             &config->workload.expected_algo_id, error)) {
+      return false;
+    }
+    if (!config->workload.expected_algo_id.empty() &&
+        !valid_algo_id(config->workload.expected_algo_id)) {
+      *error = "expected_algo_id must be a 0x-prefixed hex string";
+      return false;
+    }
+    if (!get_optional_int(workload, "seed", 1234, 0, (1LL << 31) - 1, &value,
+                          error)) return false;
+    config->workload.seed = static_cast<uint64_t>(value);
 
-  int64_t default_blocks = 256;
-  int64_t default_threads = 256;
-  int64_t default_iters = 4096;
-  int64_t default_mem_mb = 128;
-  if (config->workload.type == "memory") {
-    default_blocks = 512;
-    default_iters = 1;
-  } else if (config->workload.type == "tiny") {
-    default_blocks = 8;
-    default_threads = 32;
-    default_iters = 64;
-    default_mem_mb = 1;
-  }
+    if (config->workload.type == "gemm") {
+      if (!get_required_int(workload, "m", 1, 131072, &value, error)) {
+        return false;
+      }
+      config->workload.m = static_cast<int>(value);
+      if (!get_required_int(workload, "n", 1, 131072, &value, error)) {
+        return false;
+      }
+      config->workload.n = static_cast<int>(value);
+      if (!get_required_int(workload, "k", 1, 131072, &value, error)) {
+        return false;
+      }
+      config->workload.k = static_cast<int>(value);
+    } else if (config->workload.type == "attention") {
+      if (!get_required_int(workload, "batch", 1, 256, &value, error)) {
+        return false;
+      }
+      config->workload.batch = static_cast<int>(value);
+      if (!get_required_int(workload, "heads", 1, 256, &value, error)) {
+        return false;
+      }
+      config->workload.heads = static_cast<int>(value);
+      if (!get_required_int(workload, "q_seq", 1, 131072, &value, error)) {
+        return false;
+      }
+      config->workload.q_seq = static_cast<int>(value);
+      if (!get_required_int(workload, "kv_seq", 1, 131072, &value, error)) {
+        return false;
+      }
+      config->workload.kv_seq = static_cast<int>(value);
+      if (!get_required_int(workload, "head_dim", 1, 1024, &value, error)) {
+        return false;
+      }
+      config->workload.head_dim = static_cast<int>(value);
+      if (!get_optional_bool(workload, "causal", false,
+                             &config->workload.causal, error)) return false;
+      if (!get_optional_string(workload, "softmax",
+                               "custom_cuda_rowwise_fp32",
+                               &config->workload.softmax, error)) {
+        return false;
+      }
+      if (config->workload.softmax != "custom_cuda_rowwise_fp32") {
+        *error = "attention softmax must be custom_cuda_rowwise_fp32";
+        return false;
+      }
+      double score_scale = 0.0;
+      if (!get_required_number(workload, "score_scale", &score_scale, error)) {
+        return false;
+      }
+      const float expected =
+          1.0f / std::sqrt(static_cast<float>(config->workload.head_dim));
+      const double ulp =
+          std::fabs(static_cast<double>(expected)) * std::ldexp(1.0, -23);
+      if (!(std::fabs(score_scale - static_cast<double>(expected)) <= ulp)) {
+        *error = "attention score_scale must equal the FP32 "
+                 "1.0f/sqrtf(head_dim) within one FP32 ULP";
+        return false;
+      }
+      config->workload.score_scale = score_scale;
+    } else if (config->workload.type == "mlp") {
+      if (!get_required_int(workload, "tokens", 1, 131072, &value, error)) {
+        return false;
+      }
+      config->workload.tokens = static_cast<int>(value);
+      if (!get_required_int(workload, "hidden", 1, 131072, &value, error)) {
+        return false;
+      }
+      config->workload.hidden = static_cast<int>(value);
+      if (!get_required_int(workload, "intermediate", 1, 131072, &value,
+                            error)) return false;
+      config->workload.intermediate = static_cast<int>(value);
+      if (!get_optional_string(workload, "activation", "silu",
+                               &config->workload.activation, error)) {
+        return false;
+      }
+      if (config->workload.activation != "silu") {
+        *error = "mlp activation must be silu";
+        return false;
+      }
+    }
+  } else {
+    if (config->workload.type != "compute" &&
+        config->workload.type != "memory" &&
+        config->workload.type != "tiny") {
+      *error = "workload.type must be compute, memory, or tiny";
+      return false;
+    }
+    if (workload.contains("data_type")) {
+      if (!workload.at("data_type").is_string()) {
+        *error = "workload.data_type must be a string";
+        return false;
+      }
+      config->workload.data_type = workload.at("data_type").as_string();
+    }
+    if (config->workload.data_type != "fp32") {
+      *error = "P1-M0 supports workload.data_type=fp32 only";
+      return false;
+    }
 
-  int64_t value = 0;
-  if (!get_optional_int(workload, "blocks", default_blocks, 1, 65535, &value,
-                        error)) return false;
-  config->workload.blocks = static_cast<int>(value);
-  if (!get_optional_int(workload, "threads", default_threads, 1, 1024, &value,
-                        error)) return false;
-  config->workload.threads = static_cast<int>(value);
-  const int64_t max_iters = config->workload.type == "memory" ? 1024 : 100000;
-  if (!get_optional_int(workload, "iters", default_iters, 1, max_iters, &value,
-                        error)) return false;
-  config->workload.iters = static_cast<int>(value);
-  if (!get_optional_int(workload, "mem_mb", default_mem_mb, 1, 8192, &value,
-                        error)) return false;
-  config->workload.mem_mb = static_cast<int>(value);
-  if (!get_optional_int(workload, "seed", 1234, 0, (1LL << 31) - 1, &value,
-                        error)) return false;
-  config->workload.seed = static_cast<uint64_t>(value);
+    int64_t default_blocks = 256;
+    int64_t default_threads = 256;
+    int64_t default_iters = 4096;
+    int64_t default_mem_mb = 128;
+    if (config->workload.type == "memory") {
+      default_blocks = 512;
+      default_iters = 1;
+    } else if (config->workload.type == "tiny") {
+      default_blocks = 8;
+      default_threads = 32;
+      default_iters = 64;
+      default_mem_mb = 1;
+    }
+
+    if (!get_optional_int(workload, "blocks", default_blocks, 1, 65535, &value,
+                          error)) return false;
+    config->workload.blocks = static_cast<int>(value);
+    if (!get_optional_int(workload, "threads", default_threads, 1, 1024, &value,
+                          error)) return false;
+    config->workload.threads = static_cast<int>(value);
+    const int64_t max_iters = config->workload.type == "memory" ? 1024 : 100000;
+    if (!get_optional_int(workload, "iters", default_iters, 1, max_iters,
+                          &value, error)) return false;
+    config->workload.iters = static_cast<int>(value);
+    if (!get_optional_int(workload, "mem_mb", default_mem_mb, 1, 8192, &value,
+                          error)) return false;
+    config->workload.mem_mb = static_cast<int>(value);
+    if (!get_optional_int(workload, "seed", 1234, 0, (1LL << 31) - 1, &value,
+                          error)) return false;
+    config->workload.seed = static_cast<uint64_t>(value);
+  }
 
   if (!root.contains("execution") || !root.at("execution").is_object()) {
     *error = "missing or non-object field: execution";
@@ -412,6 +672,14 @@ bool load_config(const std::string& path, Config* config, std::string* error) {
     return false;
   }
   config->repetitions = static_cast<int>(value);
+  if (config->v2 && config->repetitions <= 0) {
+    *error = "v2 operator configs require explicit repetitions > 0";
+    return false;
+  }
+  if (config->v2 && config->streams != 1) {
+    *error = "v2 operator configs require exactly one stream";
+    return false;
+  }
   if (root.contains("phase_target_ms")) {
     if (!root.at("phase_target_ms").is_number()) {
       *error = "phase_target_ms must be a number";
@@ -494,6 +762,15 @@ bool load_config(const std::string& path, Config* config, std::string* error) {
       *error = std::string("cannot load metric list: ") + exception.what();
       return false;
     }
+    std::ifstream metric_input(config->metrics_file, std::ios::binary);
+    if (!metric_input) {
+      *error = "cannot open metric file for hashing: " + config->metrics_file;
+      return false;
+    }
+    std::ostringstream metric_text;
+    metric_text << metric_input.rdbuf();
+    config->metrics_file_sha256 =
+        bubblescope::phase1::sha256_hex(metric_text.str());
   }
 
   return true;
@@ -541,6 +818,7 @@ class Runner {
   void write_pm_csv();
   void write_phases_csv();
   void write_metadata();
+  void write_operator_metadata();
   void write_summary(const std::string& status);
   uint64_t phase_duration(const std::string& name) const;
 
@@ -909,6 +1187,28 @@ int Runner::run() {
     check_cuda(cudaStreamCreateWithFlags(&streams_[i], cudaStreamNonBlocking),
                "cudaStreamCreate");
   }
+  state_.stream_cupti_ids.assign(config_.streams, -1);
+  state_.stream_handles.clear();
+  for (int i = 0; i < config_.streams; ++i) {
+    char handle[32];
+    std::snprintf(handle, sizeof(handle), "0x%llx",
+                  static_cast<unsigned long long>(
+                      reinterpret_cast<uintptr_t>(streams_[i])));
+    state_.stream_handles.emplace_back(handle);
+  }
+  for (int i = 0; i < config_.streams; ++i) {
+    uint32_t id = 0;
+    std::string mapping_error;
+    if (map_cupti_stream_id(streams_[i], &id, &mapping_error)) {
+      state_.stream_cupti_ids[i] = static_cast<int>(id);
+      log("stream[" + std::to_string(i) + "]: cupti_stream_id=" +
+          std::to_string(id));
+    } else {
+      state_.stream_mapping_error = mapping_error;
+      log("stream[" + std::to_string(i) + "]: mapping failed: " +
+          mapping_error);
+    }
+  }
   end_phase();
 
   begin_phase("allocation");
@@ -1095,10 +1395,12 @@ int Runner::run() {
 
   const bool dropped = config_.activity &&
                        state_.activity_stats.dropped_records > 0;
+  const bool decode_error = config_.activity &&
+                            state_.activity_stats.decode_errors > 0;
   const bool overflow = state_.pm_stats.overflow != 0;
   std::string status = "OK";
   int exit_code = 0;
-  if (dropped) {
+  if (dropped || decode_error) {
     status = "FAILED";
     exit_code = 2;
   } else if (overflow) {
@@ -1113,6 +1415,7 @@ int Runner::run() {
   }
   write_phases_csv();
   write_metadata();
+  write_operator_metadata();
   write_summary(status);
   log("status=" + status + " total_wall_ns=" +
       std::to_string(state_.total_wall_ns));
@@ -1158,15 +1461,26 @@ void Runner::write_metadata() {
   if (!out) throw std::runtime_error("cannot write run_metadata.json");
 
   out << "{\n";
-  out << "  \"schema\": \"bubblescope.run_metadata.v1\",\n";
+  out << "  \"schema\": \""
+      << (config_.v2 ? "bubblescope.run_metadata.v2"
+                     : "bubblescope.run_metadata.v1")
+      << "\",\n";
   out << "  \"run_id\": " << jstr(config_.run_id) << ",\n";
   out << "  \"benchmark\": " << jstr(config_.benchmark) << ",\n";
+  out << "  \"config\": {\"path\": " << jstr(config_.config_path)
+      << ", \"sha256\": " << jstr(config_.config_sha256)
+      << ", \"schema\": " << jstr(config_.schema) << "},\n";
   out << "  \"workload\": " << jstr(config_.workload.type) << ",\n";
-  out << "  \"parameters\": {\"blocks\": " << config_.workload.blocks
-      << ", \"threads\": " << config_.workload.threads
-      << ", \"iters\": " << config_.workload.iters
-      << ", \"mem_mb\": " << config_.workload.mem_mb
-      << ", \"seed\": " << config_.workload.seed << "},\n";
+  if (config_.v2) {
+    out << "  \"parameters\": {\"seed\": " << config_.workload.seed
+        << "},\n";
+  } else {
+    out << "  \"parameters\": {\"blocks\": " << config_.workload.blocks
+        << ", \"threads\": " << config_.workload.threads
+        << ", \"iters\": " << config_.workload.iters
+        << ", \"mem_mb\": " << config_.workload.mem_mb
+        << ", \"seed\": " << config_.workload.seed << "},\n";
+  }
   out << "  \"timestamp_utc\": " << jstr(utc_timestamp()) << ",\n";
   out << "  \"host\": " << jstr(std::string(host_info.sysname) + " " +
                                 host_info.release) << ",\n";
@@ -1183,11 +1497,42 @@ void Runner::write_metadata() {
   out << "  \"commit_hash\": " << jstr(commit) << ",\n";
   out << "  \"git_dirty\": " << (dirty ? "true" : "false") << ",\n";
   out << "  \"data_type\": " << jstr(config_.workload.data_type) << ",\n";
-  out << "  \"grid\": [" << config_.workload.blocks << ", 1, 1],\n";
-  out << "  \"block\": [" << config_.workload.threads << ", 1, 1],\n";
+  if (config_.v2) {
+    // An operator module has several kernels with different launch geometry.
+    // A single grid/block pair would misrepresent it; real values are in the
+    // Activity trace per kernel.
+    out << "  \"grid\": null,\n";
+    out << "  \"block\": null,\n";
+  } else {
+    out << "  \"grid\": [" << config_.workload.blocks << ", 1, 1],\n";
+    out << "  \"block\": [" << config_.workload.threads << ", 1, 1],\n";
+  }
   out << "  \"stream_count\": " << config_.streams << ",\n";
+  out << "  \"streams\": [";
+  for (int i = 0; i < config_.streams; ++i) {
+    if (i != 0) out << ", ";
+    int cupti_id = -1;
+    if (i < static_cast<int>(state_.stream_cupti_ids.size())) {
+      cupti_id = state_.stream_cupti_ids[static_cast<size_t>(i)];
+    }
+    const std::string handle =
+        i < static_cast<int>(state_.stream_handles.size())
+            ? state_.stream_handles[static_cast<size_t>(i)]
+            : std::string("destroyed");
+    out << "{\"index\": " << i << ", \"handle\": " << jstr(handle)
+        << ", \"cupti_stream_id\": " << cupti_id
+        << ", \"api\": \"cuptiGetStreamId\", \"mapping_error\": "
+        << jstr(state_.stream_mapping_error) << "}";
+  }
+  out << "],\n";
   out << "  \"execution_mode\": " << jstr(config_.mode) << ",\n";
   out << "  \"workload_description\": " << jstr(info.description) << ",\n";
+  out << "  \"operator\": ";
+  if (info.operator_json.empty()) {
+    out << "null,\n";
+  } else {
+    out << info.operator_json << ",\n";
+  }
   out << "  \"warmup_count\": " << config_.warmup_iterations << ",\n";
   out << "  \"repetitions\": " << state_.resolved_repetitions << ",\n";
   out << "  \"phase_target_ms\": " << config_.phase_target_ms << ",\n";
@@ -1209,6 +1554,9 @@ void Runner::write_metadata() {
       << jstr(config_.metric_names.empty()
                   ? std::string()
                   : metric_list_digest(config_.metric_names))
+      << ",\n";
+  out << "  \"metrics_file\": " << jstr(config_.metrics_file) << ",\n";
+  out << "  \"metrics_file_sha256\": " << jstr(config_.metrics_file_sha256)
       << ",\n";
   out << "  \"config_passes\": " << state_.pm_stats.config_passes << ",\n";
   const uint64_t interval = state_.pm_stats.sampling_interval != 0
@@ -1235,6 +1583,29 @@ void Runner::write_metadata() {
   out << "}\n";
   out.flush();
   if (!out) throw std::runtime_error("failed to write run_metadata.json");
+}
+
+void Runner::write_operator_metadata() {
+  if (!config_.v2) return;
+  const WorkloadInfo info = workload_->info();
+  if (info.operator_json.empty()) {
+    throw std::runtime_error(
+        "operator metadata requested but workload has no operator identity");
+  }
+  state_.operator_metadata_path =
+      state_.out_dir + "/operator_metadata.json";
+  std::ofstream out(state_.operator_metadata_path,
+                    std::ios::out | std::ios::trunc);
+  if (!out) throw std::runtime_error("cannot write operator_metadata.json");
+  out << "{\n";
+  out << "  \"schema\": \"bubblescope.operator_metadata.v1\",\n";
+  out << "  \"run_id\": " << jstr(config_.run_id) << ",\n";
+  out << "  \"config_sha256\": " << jstr(config_.config_sha256) << ",\n";
+  out << "  \"workload_type\": " << jstr(config_.workload.type) << ",\n";
+  out << "  \"operator\": " << info.operator_json << "\n";
+  out << "}\n";
+  out.flush();
+  if (!out) throw std::runtime_error("failed to write operator_metadata.json");
 }
 
 void Runner::write_summary(const std::string& status) {
@@ -1268,6 +1639,9 @@ void Runner::write_summary(const std::string& status) {
   out << "  \"schema\": \"bubblescope.run_summary.v1\",\n";
   out << "  \"status\": " << jstr(status) << ",\n";
   out << "  \"run_id\": " << jstr(config_.run_id) << ",\n";
+  out << "  \"config_sha256\": " << jstr(config_.config_sha256) << ",\n";
+  out << "  \"metrics_file_sha256\": " << jstr(config_.metrics_file_sha256)
+      << ",\n";
   out << "  \"profiling_mode\": " << jstr(state_.profiling_mode) << ",\n";
   out << "  \"timings_ns\": {\"setup\": " << phase_duration("setup")
       << ", \"allocation\": " << phase_duration("allocation")
@@ -1292,6 +1666,7 @@ void Runner::write_summary(const std::string& status) {
       << ", \"records\": " << stats.csv_rows
       << ", \"csv_rows\": " << stats.csv_rows
       << ", \"dropped_records\": " << stats.dropped_records
+      << ", \"decode_errors\": " << stats.decode_errors
       << ", \"distinct_streams\": " << stats.streams.size()
       << ", \"span\": " << activity_span << "},\n";
   const std::string pm_trigger =
@@ -1357,7 +1732,9 @@ int main(int argc, char** argv) {
   std::string config_path;
   std::string out_dir;
   std::string log_dir;
+  std::string run_id_override;
   bool force = false;
+  bool check_config = false;
   std::vector<std::string> argv_copy;
 
   for (int i = 0; i < argc; ++i) argv_copy.emplace_back(argv[i]);
@@ -1370,18 +1747,22 @@ int main(int argc, char** argv) {
       out_dir = argv[++i];
     } else if (arg == "--log-dir" && i + 1 < argc) {
       log_dir = argv[++i];
+    } else if (arg == "--run-id" && i + 1 < argc) {
+      run_id_override = argv[++i];
     } else if (arg == "--force") {
       force = true;
+    } else if (arg == "--check-config") {
+      check_config = true;
     } else {
       usage(argv[0]);
       return 5;
     }
   }
-  if (config_path.empty() || out_dir.empty()) {
+  if (config_path.empty() || (!check_config && out_dir.empty())) {
     usage(argv[0]);
     return 5;
   }
-  if (log_dir.empty()) log_dir = out_dir + "/logs";
+  if (log_dir.empty() && !out_dir.empty()) log_dir = out_dir + "/logs";
 
   try {
     Config config;
@@ -1389,6 +1770,22 @@ int main(int argc, char** argv) {
     if (!load_config(config_path, &config, &error)) {
       std::fprintf(stderr, "config error: %s\n", error.c_str());
       return 5;
+    }
+    if (!run_id_override.empty()) {
+      if (!valid_run_id(run_id_override)) {
+        std::fprintf(stderr,
+                     "config error: --run-id must be 1..128 characters of "
+                     "[A-Za-z0-9._-]\n");
+        return 5;
+      }
+      config.run_id = run_id_override;
+    }
+    if (check_config) {
+      std::printf("config OK: schema=%s benchmark=%s workload=%s "
+                  "repetitions=%d\n",
+                  config.schema.c_str(), config.benchmark.c_str(),
+                  config.workload.type.c_str(), config.repetitions);
+      return 0;
     }
 
     if (std::filesystem::exists(out_dir) &&

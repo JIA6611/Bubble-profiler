@@ -10,17 +10,26 @@ JIA6611/Bubble-profiler
 phase1/operator-microbench
 
 ## Current Milestone
-P1-M1 - **DESIGN CORRECTED; AWAITING CODEX RE-REVIEW AND USER APPROVAL**
+P1-M1 - **IMPLEMENTATION COMPLETE; PILOT BLOCKED BY EXTERNAL GPU TENANT**
 
 ## Status
-The four P1-M1 design documents are written. Codex Heartbeat #1 findings
-CR-M1-001..008 and Heartbeat #2 findings CR-M1-009..011 have been accepted and
-corrected in the documents. The attention identity now explicitly uses
-`softmax(QK^T/sqrt(head_dim))V` with FP32 QK alpha, and correctness has an
-objective deterministic protocol with per-case BF16 tolerances. No operator
-workload has been implemented, no GPU experiment has run, and Phase 2 has not
-been entered. The milestone is not declared PASS by Claude; it waits for
-independent re-review and user approval.
+The design gate received Codex `APPROVE` at 2026-12-07T17:25:05+0800
+(commit `bf99f4d`) and the user directed implementation to proceed without
+another Codex gate. Schema v2, cuBLASLt GEMM, unfused attention, MLP, the
+correctness executable, v2 config tests, the operator run driver, interference
+monitor, matrix validator, profile builder, and 40 pilot configs are
+implemented. The correctness executable exits 0 and `reports/phase1/
+correctness.json` records `overall=PASS, exit_code=0`. All 18 negative/positive
+config cases and all 40 generated pilot configs pass `--check-config`.
+
+No pilot or formal performance run has launched: an external `VLLM::
+EngineCore` process (pid 3181766, user `liz`, 95% SM) is active. The driver
+preflight applied the frozen contamination rule and exited 3 BLOCKED at
+2026-12-07T09:35:50Z; evidence is
+`data/phase1/operator_matrix/pilot/20261207T093550Z/preflight_interference.txt`.
+No GPU experiment has produced performance data, and Phase 2 has not been
+entered. The milestone is not declared PASS by Claude; it waits for
+independent review.
 
 ## Environment Check (2026-12-07)
 - GPU: NVIDIA GB10, compute capability 12.1, 48 SMs (VERIFIED)
@@ -66,21 +75,36 @@ independent re-review and user approval.
   analyzed and answered with ACCEPTED, REJECTED WITH REASON, or DEFERRED.
 - No P1-M1 verdict will be declared without independent review.
 
+## Completed for P1-M1 Implementation
+- [x] `src/phase1/workload/operator_workloads.cu` - cuBLASLt GEMM, unfused
+      QK/softmax/PV attention with FP32 QK alpha, SiLU MLP, operator metadata
+- [x] `tests/phase1/operator_correctness_main.cu` - deterministic correctness,
+      stage-accurate FP32 reference; exit 0, `overall=PASS`
+- [x] Schema v2 config/metadata, config SHA, metric-set SHA, CUPTI stream map
+- [x] `tests/phase1/test_operator_configs.py` - 18 hand cases + 40 generated
+      configs, all pass
+- [x] `scripts/phase1/generate_operator_configs.py` - 40 pilot configs
+- [x] `scripts/phase1/run_operator_matrix.sh` - unique run IDs/paths, root
+      Docker only for pm/both, preflight contamination gate, monitor per run
+- [x] `scripts/phase1/monitor_interference.py` - device/process observation
+- [x] `scripts/phase1/validate_operator_matrix.py` - V1-V23 gates, per-run
+      `validation.json`, aligned trace, rejected index
+- [x] `scripts/phase1/build_operator_profiles.py` - per-cell profiles
+- [x] Dry run confirms 80-run pilot plan; validator/profile builder smoke-tested
+
 ## In Progress
-- Wait for the next independent Codex heartbeat and user approval. No
-  experiment is running. Heartbeat #1 opened CR-M1-001..008 (no P0) and
-  Heartbeat #2 opened CR-M1-009..011 (P1/P1/P2); all eleven were addressed in
-  the design text and are recorded in `review_checkpoint.md`.
-- Codex's latest design gate is APPROVE WITH CHANGES, explicitly not approval
-  to begin implementation. No schema/workload implementation or pilot may start
-  until re-review.
+- Await the external tenant's exit, then run the 80-run pilot, validate,
+  freeze formal repetitions and algorithms, and report the pilot checkpoint.
+- No pilot or formal run will start while the preflight returns BLOCKED.
 
 ## Current Blockers
-None for the design milestone. For future execution:
+- **BLOCKED (pilot/formal)**: external `VLLM::EngineCore` pid 3181766 uses
+  95% SM. Per the frozen rule (`sm>=5%` or `mem>=5%` for two samples), no
+  performance run may start while it is active. The process is not ours and
+  was not touched.
 - PM counters require the authorized privileged Docker route.
-- No fused attention library is installed; M1 must use a clearly labeled
-  unfused cuBLAS + custom softmax implementation unless the user approves an
-  installation.
+- No fused attention library is installed; M1 uses the labeled unfused
+  cuBLAS + custom softmax implementation.
 - Co-tenant GPU activity requires per-run monitoring and rejection rules.
 
 ## Latest Milestone Commit
@@ -94,13 +118,12 @@ latest commit changes design and control text only.
 `git ls-remote`.
 
 ## Next Actions
-1. Independent Codex re-review of the corrected design, especially CR-M1-009
-   and CR-M1-010.
-2. User response to open questions 1-7 in `P1-M1-design.md` section 12.
-3. Only after independent approval: implement schema v2, operator workloads,
-   metadata, monitor, correctness test, and analysis; then run the pilot.
-4. Correctness executable must exit 0 before any pilot or formal run.
-5. Do not launch the formal matrix or enter Phase 2 before approval.
+1. Record the implementation commit and push it.
+2. Wait for the external tenant to exit; re-run the driver preflight.
+3. Run the 80-run pilot only after preflight passes; validate all 80 runs.
+4. Freeze formal repetitions and any pinned algorithms; update the checkpoint.
+5. Run the 480-run formal matrix, validate, and build profiles. Do not enter
+   Phase 2.
 
 ## Last Updated
-2026-12-07 (local)
+2026-12-07 (local) - implementation complete; pilot blocked by external tenant

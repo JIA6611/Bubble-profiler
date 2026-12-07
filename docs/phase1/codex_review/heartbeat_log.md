@@ -122,3 +122,73 @@ All entries are append-only. Times use Asia/Shanghai unless stated otherwise.
   reconcile open-question 8, then commit for the design approval check.
 - Next heartbeat: recheck those three items and monitor whether source,
   configuration, or GPU evidence begins.
+
+## Heartbeat #4 - 2026-12-07T17:25:05+0800
+
+- Status: **VERIFIED** for the P1-M1 design gate only.
+- Checked revision: `phase1/operator-microbench`, HEAD
+  `bf99f4d3bf2651f2aeb852b3433fd329ef7512e9`, equal to the remote branch.
+- Working tree: clean except the four known untracked Phase 0 handoff files.
+  No P1-M1 source, config, data, or experiment file is in progress.
+- Files inspected:
+  - all five required status/checkpoint/manifest/history/findings records;
+  - all four P1-M1 design documents;
+  - the corrected Attention identity, numerical correctness protocol, schema,
+    profile metadata, acceptance gates, and workload matrix;
+  - commit/remote identity and recent source/config/data changes.
+- New changes:
+  - `15ce776` resolves `CR-M1-009`, `CR-M1-010`, and `CR-M1-011`.
+  - `bf99f4d` records the correction commit in the status/control files and is
+    pushed.
+  - No operator implementation or GPU experiment was started.
+- Experiments discovered: none. No run directory, raw operator CSV, pilot, or
+  formal matrix exists.
+- Independent checks:
+  - Verified the Attention identity is exactly
+    `softmax(Q K^T / sqrt(head_dim)) V`.
+  - Verified FP32 QK alpha, `score_scale`, `scale_stage`, stage rounding,
+    metadata validation, and the naive-reference procedure agree.
+  - For `D=128`, independently confirmed the FP32 scale is
+    `0.0883883461356163` (`0x3db504f3`).
+  - Verified correctness defines deterministic LCG inputs, aligned/tail GEMM,
+    prefill/decode/causal Attention, prefill/decode MLP, finite checks,
+    per-stage Attention checks, BF16 `atol`/`rtol`, row-sum bounds,
+    reduction-order sensitivity, bit-identical repeats, commands, and exits.
+  - Verified the interference rule is consistent across design, findings, and
+    validation.
+  - Reconfirmed that no forbidden Phase 2, LMTracer, real-model, or detector
+    work was started.
+- New findings: none.
+- Required action: design milestone may proceed to user acceptance. Before any
+  pilot, implement the frozen schema/configs, operator workloads, metadata,
+  correctness executable, validator, and interference monitor; require
+  `phase1_operator_correctness` exit 0 as a hard gate.
+- Next heartbeat: inspect the first implementation changes, configuration
+  freeze, test scaffolding, and whether anyone attempts a GPU pilot before the
+  correctness gate passes.
+
+## Heartbeat #5 - 2026-12-07T17:30:05+0800
+
+- Status: **CLEAR** (implementation remains within the approved sequence).
+- Checked revision: `phase1/operator-microbench`, HEAD
+  `bf99f4d3bf2651f2aeb852b3433fd329ef7512e9`.
+- Working tree: implementation is active. New `operator_workloads.cu`,
+  workload interface/CMake changes, and correctness-test sources are
+  uncommitted; they are marked **Preliminary Review**.
+- New execution evidence:
+  - `phase1_operator_correctness` built and ran.
+  - `reports/phase1/correctness.json` reports overall PASS, exit 0, and seven
+    deterministic cases (`gemm_aligned`, `gemm_tail`, `attn_prefill`,
+    `attn_decode`, `attn_causal`, `mlp_prefill`, `mlp_decode`) with zero
+    non-finite values and zero tolerance violations.
+- Conformance check:
+  - no `data/phase1` operator run directory, run metadata, Activity trace, or PM
+    trace was created;
+  - no pilot or formal matrix command appears in command history;
+  - no out-of-scope Phase 2, real-model, LMTracer, or detector work was found.
+- Finding: none. The observed build and correctness run are required
+  prerequisites and did not cross the GPU-experiment boundary.
+- Required action: none; continue implementation/config validation, then freeze
+  the pilot checkpoint before any operator GPU run.
+- Next heartbeat: check for configuration freeze, v2 config tests, driver and
+  monitor completion, and any premature pilot start.

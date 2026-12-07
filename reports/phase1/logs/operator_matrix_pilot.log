@@ -1,0 +1,20 @@
+# operator matrix stage=pilot
+timestamp_utc=2026-12-07T09:35:46Z
+out_root=/home/zyx/projects/Bubble-profiler/data/phase1/operator_matrix/pilot/20261207T093546Z
+iterations=2
+cells=gemm_2048_bf16 gemm_4096_bf16 gemm_8192_bf16 attn_prefill_s1024_bf16 attn_prefill_s2048_bf16 attn_decode_b32_sk1024_bf16 mlp_prefill_m4096_bf16 mlp_decode_m1_bf16 memory_16m_fp32 tiny_lowgrid_fp32
+modes=none activity pm both
+commit=bf99f4d3bf2651f2aeb852b3433fd329ef7512e9
+branch=phase1/operator-microbench
+git_dirty=true
+# operator matrix stage=pilot
+timestamp_utc=2026-12-07T09:35:50Z
+out_root=/home/zyx/projects/Bubble-profiler/data/phase1/operator_matrix/pilot/20261207T093550Z
+iterations=2
+cells=gemm_2048_bf16 gemm_4096_bf16 gemm_8192_bf16 attn_prefill_s1024_bf16 attn_prefill_s2048_bf16 attn_decode_b32_sk1024_bf16 mlp_prefill_m4096_bf16 mlp_decode_m1_bf16 memory_16m_fp32 tiny_lowgrid_fp32
+modes=none activity pm both
+commit=bf99f4d3bf2651f2aeb852b3433fd329ef7512e9
+branch=phase1/operator-microbench
+git_dirty=true
+BLOCKED: external GPU tenant active; no performance run launched
+evidence: /home/zyx/projects/Bubble-profiler/data/phase1/operator_matrix/pilot/20261207T093550Z/preflight_interference.txt

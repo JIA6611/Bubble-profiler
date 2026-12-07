@@ -42,3 +42,22 @@ Final milestone verdicts will use only:
   experiment milestone verdict.
 - Design-gate disposition while changes remain: **APPROVE WITH CHANGES**,
   explicitly not approval to begin implementation.
+
+## P1-M1 Design Gate - 2026-12-07T17:25:05+0800
+
+### Verdict: APPROVE
+
+Independent review at `bf99f4d` finds the P1-M1 experiment design, workload
+matrix, metric policy, validation protocol, Attention identity, and correctness
+contract sufficiently specified to begin implementation.
+
+This approval is limited to the design gate. It does not approve:
+
+- performance claims before raw evidence is independently validated;
+- a pilot before `phase1_operator_correctness` exits 0;
+- a formal matrix before configs, drivers, monitor, validators, and expected
+  outputs are frozen in the checkpoint;
+- any Phase 2, real-model, LMTracer, or detector work.
+
+The next milestone remains implementation and correctness validation. The live
+heartbeat stays active for that work.

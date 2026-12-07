@@ -230,6 +230,16 @@ class TinyWorkload final : public Workload {
 
 std::unique_ptr<Workload> create_workload(const WorkloadParams& params,
                                           std::string* error) {
+  if (params.type == "gemm" || params.type == "attention" ||
+      params.type == "mlp") {
+    if (params.data_type != "bf16") {
+      if (error != nullptr) {
+        *error = "operator workload.data_type must be bf16";
+      }
+      return nullptr;
+    }
+    return create_operator_workload(params, error);
+  }
   if (params.data_type != "fp32") {
     if (error != nullptr) *error = "workload.data_type must be fp32";
     return nullptr;

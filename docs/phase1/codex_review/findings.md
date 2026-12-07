@@ -201,3 +201,16 @@ closes them.
   `c08e03e`. The corrections are committed and the remote branch matches HEAD.
 - `CR-M1-009`: remains **open**.
 - `CR-M1-010`: remains **open**.
+
+## Resolution Audit - 2026-12-07T17:25:05+0800
+
+- `CR-M1-009`: **resolved** at `15ce776`. Attention now has an exact scaled
+  identity, FP32 QK alpha, required scale metadata, matching reference, and V23.
+- `CR-M1-010`: **resolved** at `15ce776`. Correctness now has deterministic
+  inputs, fixed test cases, stage-accurate FP32 reference, finite checks,
+  per-element BF16 tolerances, row-sum bounds, reduction-order checks,
+  bit-identical repeats, exact commands, and exits.
+- `CR-M1-011`: **resolved** at `15ce776`. The stale SM-only question is
+  replaced by the normative memory-aware contamination rule.
+- No new finding was identified in Heartbeat #4.
+- All design-stage findings `CR-M1-001` through `CR-M1-011` are now closed.

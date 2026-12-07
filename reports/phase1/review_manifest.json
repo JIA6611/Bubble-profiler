@@ -12,8 +12,8 @@
       "status": "complete"
     },
     "CMakeLists.txt": {
-      "sha256": "34720fc6c720ad7785a0266d5ef0382667b24a0ec8bd32c3519863b2a9c3d3cc",
-      "size_bytes": 1894,
+      "sha256": "25d6a2b4f4c27e3e047939caf7055ef9b966878bf823b6c08c13ca9735d8f0e5",
+      "size_bytes": 1925,
       "status": "complete"
     },
     "README.md": {
@@ -114,6 +114,211 @@
     "configs/phase1/memory_concurrent_activity.json": {
       "sha256": "903a528faf7f6d1934cb9e6437ad7006e09ac7cff453ce6703f2294a857a6e61",
       "size_bytes": 495,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_decode_b32_sk1024_bf16__activity.json": {
+      "sha256": "17b5b0df47b5b8efc120b4745c745bf850314b7720808c2f6582d14ffe940439",
+      "size_bytes": 771,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_decode_b32_sk1024_bf16__both.json": {
+      "sha256": "5894b433a5432d862509e6f0dcbe2b98ba3ac69bd87d96908706aae0807cdc52",
+      "size_bytes": 1015,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_decode_b32_sk1024_bf16__none.json": {
+      "sha256": "985f18f6b48c73076709543a56cafcac30aa0125d2895b7f19fbe54f434ed09f",
+      "size_bytes": 768,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_decode_b32_sk1024_bf16__pm.json": {
+      "sha256": "4e1d2a3a7a4c57995c2558b954843eabb17c30a8bff0a3be6c3f4eaf238b483b",
+      "size_bytes": 1014,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_prefill_s1024_bf16__activity.json": {
+      "sha256": "c62e646c725d34a47967f33ca980b0d8b086081e93b48a357ada5bc424ea1566",
+      "size_bytes": 766,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_prefill_s1024_bf16__both.json": {
+      "sha256": "9984cfd8fb1c3546453baf260189cad15f5f0b8412f4adc59205342d03ab24ce",
+      "size_bytes": 1010,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_prefill_s1024_bf16__none.json": {
+      "sha256": "379d590a8ec4055ffa9de875f6c23fa156e924aa5885fe852a273b49d5f915a5",
+      "size_bytes": 763,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_prefill_s1024_bf16__pm.json": {
+      "sha256": "6efd5f1bebd898da74e243aaf39be6af3504f338ba1f3bdeecda61420244b7e8",
+      "size_bytes": 1009,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_prefill_s2048_bf16__activity.json": {
+      "sha256": "28e5e85b8ea331cebcc31c074a6ccf3701c7628bff4d4eabd03bb1b4ad151869",
+      "size_bytes": 765,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_prefill_s2048_bf16__both.json": {
+      "sha256": "e94b8a9b3631332c7d2a4f5ab62eb4fa05f56559e9070640bea08140b002d3de",
+      "size_bytes": 1009,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_prefill_s2048_bf16__none.json": {
+      "sha256": "49b6e57d721fb3f85a239463695b736e19a02b4fda427bbccd89101ae2348dc3",
+      "size_bytes": 762,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/attn_prefill_s2048_bf16__pm.json": {
+      "sha256": "cd4a559f0fdefef521deab7b0960e8d10f7a991edc18a6f44688878a6464d01e",
+      "size_bytes": 1008,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_2048_bf16__activity.json": {
+      "sha256": "21f4a8d3f6c950c49e4c9ff7ec01fb356c46de692b9557e71498738a96440f34",
+      "size_bytes": 576,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_2048_bf16__both.json": {
+      "sha256": "d43e525f4d970e261edc92579bec86636ec4718dbc70f7196af86eedc27e5893",
+      "size_bytes": 820,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_2048_bf16__none.json": {
+      "sha256": "9e9407d6a37e051ad4c384406c830a5e3f8f4ea0ad3e12a3e020f2268d252f57",
+      "size_bytes": 573,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_2048_bf16__pm.json": {
+      "sha256": "9dbb1bad1c4213613e93e749ccfa7bf5878fb4db5e6b87d66814b173cd945732",
+      "size_bytes": 819,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_4096_bf16__activity.json": {
+      "sha256": "df71a62f835cbea3f5f24c0bd70486b79941b1da73f82ef0f6244236dbcdd790",
+      "size_bytes": 575,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_4096_bf16__both.json": {
+      "sha256": "9950cf9a5789651c1943a2d5394943372b1777f6e8c0e7c43544bf5ad34aed42",
+      "size_bytes": 819,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_4096_bf16__none.json": {
+      "sha256": "f89c13b2ff03ed88f54e7f8d446ead8aa4a9624f4cd457e63304521c68df1e41",
+      "size_bytes": 572,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_4096_bf16__pm.json": {
+      "sha256": "abbd2f58786f7ee0f5f88027c427cec012e3a5ea7500cb40f71dc468a6931263",
+      "size_bytes": 818,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_8192_bf16__activity.json": {
+      "sha256": "aae18eac4d918cf24c240bca766e1771c82c2f1b176d806abedbca632c05086c",
+      "size_bytes": 572,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_8192_bf16__both.json": {
+      "sha256": "c4e61cb00f88033b3bb7a8549c44776ecc1bab4cbba9eec678e76290c9f4caa1",
+      "size_bytes": 816,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_8192_bf16__none.json": {
+      "sha256": "035e9464194b8b6f4d7ca3bbbf4598fac5cb8a426a26236d3670afb959d74024",
+      "size_bytes": 569,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/gemm_8192_bf16__pm.json": {
+      "sha256": "ba3b8017a671c31e2d706260449b61202dc58908cfe6e8ac4dba72216b09f279",
+      "size_bytes": 815,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/manifest.json": {
+      "sha256": "c27c9b61d24125f1fc9c463976fb1a206fea6cc53d9fb3515da8bf7e736c1857",
+      "size_bytes": 13872,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/memory_16m_fp32__activity.json": {
+      "sha256": "5f2fc2e93128303828fe764467e9d2da7b2d0a658127e5c736a10da976f97835",
+      "size_bytes": 496,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/memory_16m_fp32__both.json": {
+      "sha256": "4788daa7512beb9406ca579d82ffa77cd4fba31b52794a051c0ed252cbe18f24",
+      "size_bytes": 740,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/memory_16m_fp32__none.json": {
+      "sha256": "d85ceb5d7fb66419939dc0fd2aca41f42cf658eeabc7a4c1a336b1f603a9dfb4",
+      "size_bytes": 493,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/memory_16m_fp32__pm.json": {
+      "sha256": "288d48510e4f0021960a07628a5cb76aeb6238616a8c789710873927403e5749",
+      "size_bytes": 739,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/mlp_decode_m1_bf16__activity.json": {
+      "sha256": "d3045837fc7cc1f9da91d2bb1bfebb307f8b1c6bb6ec3304705efdafb45bc590",
+      "size_bytes": 637,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/mlp_decode_m1_bf16__both.json": {
+      "sha256": "8335ae2181e8d11ca894d46ebc7fafc9da5eb6ded5617af1b20ce2b999ac89cf",
+      "size_bytes": 881,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/mlp_decode_m1_bf16__none.json": {
+      "sha256": "ac8c2d76cba809ecd7d1c22e675bf99233a2415892b4560424c15efe795acc21",
+      "size_bytes": 634,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/mlp_decode_m1_bf16__pm.json": {
+      "sha256": "113bbf98c3ad02897103f7b02177a38ecfd8abdb05f781619da827e99272fd58",
+      "size_bytes": 880,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/mlp_prefill_m4096_bf16__activity.json": {
+      "sha256": "a77b3c41aa2f87433ab32da582a55eef234d98222617b3f2ce34d08376cfeb34",
+      "size_bytes": 647,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/mlp_prefill_m4096_bf16__both.json": {
+      "sha256": "6b20f2c773b80582322e822ba9ce5ee030f24fb1786b7c3ac75e2324f6eb43c6",
+      "size_bytes": 891,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/mlp_prefill_m4096_bf16__none.json": {
+      "sha256": "63e5d44d1c60c089fdc46bbe155f4ff8c70152d635d15988224267b2c7221dd5",
+      "size_bytes": 644,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/mlp_prefill_m4096_bf16__pm.json": {
+      "sha256": "e5d6caa994316eb87ee404956f5223ff7927a7b6fc3ba85bc8f781ff73e12bdf",
+      "size_bytes": 890,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/tiny_lowgrid_fp32__activity.json": {
+      "sha256": "f7b4af696299d940c288836a0bed2a3b2099ee3c6527793426aa1decccd9f3a4",
+      "size_bytes": 493,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/tiny_lowgrid_fp32__both.json": {
+      "sha256": "1694f7b83273ee76f3ea60b6feb31ac9a04ea6581d4567cfcfe1550e09ad6a61",
+      "size_bytes": 737,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/tiny_lowgrid_fp32__none.json": {
+      "sha256": "c34ab5fd87ff4de1d771bbaf590a92921c3e10aba16dd6cacadea4e08ec9f000",
+      "size_bytes": 490,
+      "status": "complete"
+    },
+    "configs/phase1/operators/pilot/tiny_lowgrid_fp32__pm.json": {
+      "sha256": "7d1a5165c9f6e0f7aa3ca9f70b38acd0d626e271727cda4bfc5ca8f5625531c5",
+      "size_bytes": 736,
       "status": "complete"
     },
     "configs/phase1/tiny_serial_activity.json": {
@@ -5056,6 +5261,16 @@
       "size_bytes": 4211,
       "status": "complete"
     },
+    "data/phase1/operator_matrix/pilot/20261207T093550Z/matrix_run_log.csv": {
+      "sha256": "524438f1cd83645f4aa68e99cbf8fcec1acbd743af1ec17632c5cfd7066ffdfc",
+      "size_bytes": 83,
+      "status": "complete"
+    },
+    "data/phase1/operator_matrix/pilot/20261207T093550Z/preflight_interference.txt": {
+      "sha256": "7d880287052b45a01074c75dd96a35c519e9528f44eb8326c53cfacb0ef6c242",
+      "size_bytes": 513,
+      "status": "complete"
+    },
     "data/phase1/pm_validation/20261207T081632Z/blocked/compute_serial_both/activity_trace.csv": {
       "sha256": "98225a340201935fe365bf3d55fe0b0212683f4973e0309e5e825111e518c33d",
       "size_bytes": 103102,
@@ -5232,23 +5447,23 @@
       "status": "complete"
     },
     "docs/phase1/codex_review/experiment_cross_validation.md": {
-      "sha256": "65295f1bb3c4dfb116c660f1f572e39fddb82aa37f53a15aee2a508b4501d629",
-      "size_bytes": 5100,
+      "sha256": "8b60b0c101e2aca667734234880730ca0f8da3aa5c1fdfb5032f7f9ed6624f7e",
+      "size_bytes": 7218,
       "status": "complete"
     },
     "docs/phase1/codex_review/findings.md": {
-      "sha256": "62693d67d9f54be4d36df1faf999a5eda6e6f578460a571e33ef05d040fd9036",
-      "size_bytes": 10560,
+      "sha256": "46eb32db5fc5005dcaefc5bc5d51cd9e13774e8ef7fd85b61550be372a3646be",
+      "size_bytes": 11297,
       "status": "complete"
     },
     "docs/phase1/codex_review/heartbeat_log.md": {
-      "sha256": "263547ddc1a597ee23ce4d69a44d04ad6069a7fe9d592cf35f6792db009dbb91",
-      "size_bytes": 6602,
+      "sha256": "06548b130e4c6edad05a9e5339d860ac2422e47a4f1e8928d5da6e019b2ca678",
+      "size_bytes": 10399,
       "status": "complete"
     },
     "docs/phase1/codex_review/milestone_verdicts.md": {
-      "sha256": "f187408270f9005e8a3b0c99b1a53edae228f8b0112379d2c70925d86315f0de",
-      "size_bytes": 1760,
+      "sha256": "e753f35f29c4b363ee49d6c68f684f9784aaa887dae263b23d527f7c0891fdc6",
+      "size_bytes": 2528,
       "status": "complete"
     },
     "docs/phase1/execution_protocol.md": {
@@ -5267,13 +5482,18 @@
       "status": "complete"
     },
     "reports/phase1/agent_status.md": {
-      "sha256": "6c9f8f607dcccdf6e558c57fa67d212abd29a617fe52bdd5de4e25ce8cfa4dc7",
-      "size_bytes": 5141,
+      "sha256": "3349974a684528f8708b424b37f219bd4d0242b861fe9dea9ba40b12b7ee64d8",
+      "size_bytes": 6614,
       "status": "complete"
     },
     "reports/phase1/command_history.log": {
-      "sha256": "18c987516a214e98cc8a709536333b2baedd59b27db6464d3fb4bdc23e72a1cd",
-      "size_bytes": 10246,
+      "sha256": "4e2585101faf8a55394703907792356f3358f93d005524b130d65b4c180e0bca",
+      "size_bytes": 11703,
+      "status": "complete"
+    },
+    "reports/phase1/correctness.json": {
+      "sha256": "1a622d72790326aa549dc08e08562f0e31f9dbb41d3bd13220490140288849f9",
+      "size_bytes": 2546,
       "status": "complete"
     },
     "reports/phase1/final_p1_m0_report.md": {
@@ -5282,8 +5502,8 @@
       "status": "complete"
     },
     "reports/phase1/findings.md": {
-      "sha256": "fee2c0537e421af5e6a607b6db7155929bfb3b80ee420315382820d3c99bc64b",
-      "size_bytes": 17533,
+      "sha256": "7e7de9be54ab80347bf58e19149f314832855d9ea531ce86b6e2a8ee24dfbfaa",
+      "size_bytes": 19421,
       "status": "complete"
     },
     "reports/phase1/harness_validation.md": {
@@ -5311,6 +5531,11 @@
       "size_bytes": 725,
       "status": "complete"
     },
+    "reports/phase1/logs/operator_matrix_pilot.log": {
+      "sha256": "9e2b45dcdbb57b4ce02dc396deb2e63f4f12ce5b0c213f2c8d77317d2a1a33cc",
+      "size_bytes": 1190,
+      "status": "complete"
+    },
     "reports/phase1/logs/pm_validation.log": {
       "sha256": "7240bdfbc734d3fe47113b1d77d1bdf8678087de1f236147d25053b4fd500761",
       "size_bytes": 4586,
@@ -5327,13 +5552,28 @@
       "status": "complete"
     },
     "reports/phase1/review_checkpoint.md": {
-      "sha256": "bce5563684725a667793f8bea0eacd21442128f9102d6e7c2f7974ad17c57165",
-      "size_bytes": 12452,
+      "sha256": "c2bef55a04b24e5245149f312a76cd9ada05884ead26d39262414b09f1d9b839",
+      "size_bytes": 17469,
       "status": "complete"
     },
     "scripts/phase1/analyze_matrix.py": {
       "sha256": "79843a65ab692ba7cab241974016c5e7775e6d1bf6899327cc38a17de322ae5d",
       "size_bytes": 22622,
+      "status": "complete"
+    },
+    "scripts/phase1/build_operator_profiles.py": {
+      "sha256": "fef24daa668e4cb0498da0efd8881aed309f92fb2ff2a8b59a73400c763c028a",
+      "size_bytes": 14134,
+      "status": "complete"
+    },
+    "scripts/phase1/generate_operator_configs.py": {
+      "sha256": "18a095bde3aa5aeeb643fe4a0d21ee5afc880e0705b6c4f5f9f61221c4449bc6",
+      "size_bytes": 11255,
+      "status": "complete"
+    },
+    "scripts/phase1/monitor_interference.py": {
+      "sha256": "b8625303b669a7f66e55a4df8a6275447ed54ee09b0efffc3b7460ec4f7c468b",
+      "size_bytes": 6525,
       "status": "complete"
     },
     "scripts/phase1/run_harness_tests.sh": {
@@ -5351,6 +5591,11 @@
       "size_bytes": 1442,
       "status": "complete"
     },
+    "scripts/phase1/run_operator_matrix.sh": {
+      "sha256": "c10744cd96ee9e51d121b5f8dc252d2990981cb3f1bdf4430190f7db144268fb",
+      "size_bytes": 10924,
+      "status": "complete"
+    },
     "scripts/phase1/run_pm_tests.sh": {
       "sha256": "053479ea4bfa702c4a78c75ab631a36284617470186dc7b9bd1fc1a8766b741f",
       "size_bytes": 3991,
@@ -5359,6 +5604,11 @@
     "scripts/phase1/update_review_manifest.py": {
       "sha256": "cc04ff91b8714f67d51637e9942a58b383be5048c6a2d38f1bed903b838a9c5d",
       "size_bytes": 4689,
+      "status": "complete"
+    },
+    "scripts/phase1/validate_operator_matrix.py": {
+      "sha256": "de319c934b7f62c3c393ef4d929918e53f299087791a4fdfa5b831307162af86",
+      "size_bytes": 27862,
       "status": "complete"
     },
     "src/phase1/infrastructure/config/json_parser.h": {
@@ -5377,13 +5627,13 @@
       "status": "complete"
     },
     "src/phase1/infrastructure/instrumentation/activity_recorder.cu": {
-      "sha256": "d4103913276ca3e1c2378e5361965113c17f9ca8c189b7a2cabbfc7c26b3b693",
-      "size_bytes": 11661,
+      "sha256": "c807991fb2336be15ef2a905e15ed42fbcbec3b82579f65d57bf002b16aa1190",
+      "size_bytes": 11691,
       "status": "complete"
     },
     "src/phase1/infrastructure/instrumentation/activity_recorder.h": {
-      "sha256": "5d752b0be58dc61e9a532489dde24300d1e8a9d42e609ca6c21aab55adb01a11",
-      "size_bytes": 2876,
+      "sha256": "ceedfdec73bca9d3539508d4453753debc20c5c9364c59ccdfc860d52734fa4b",
+      "size_bytes": 3037,
       "status": "complete"
     },
     "src/phase1/infrastructure/instrumentation/pm_sampler.cu": {
@@ -5412,28 +5662,48 @@
       "status": "complete"
     },
     "src/phase1/runner/benchmark_runner.cu": {
-      "sha256": "66da6e76766ac2ec2aa3027a1a23fd3c15da4134ced714b5d11376c95913c811",
-      "size_bytes": 51924,
+      "sha256": "70cab0212f6ac712988f31d42b0d34fd6f9cddedcdb7f6109796311ef221e182",
+      "size_bytes": 67497,
       "status": "complete"
     },
     "src/phase1/workload/CMakeLists.txt": {
-      "sha256": "e3935343de4316a7abe2e9fa6ba7c41724df2478a3249e8f7306728f783a86aa",
-      "size_bytes": 235,
+      "sha256": "d39968f9ce794f30d1cad6a3b7fd5547424ac44c8c873c3b4e4f6222dc92be1c",
+      "size_bytes": 291,
+      "status": "complete"
+    },
+    "src/phase1/workload/operator_workloads.cu": {
+      "sha256": "df019f6e58a91653eb6af516cdbc73f4015859185e05919a9f5c26e820a48d52",
+      "size_bytes": 57294,
       "status": "complete"
     },
     "src/phase1/workload/synthetic_workloads.cu": {
-      "sha256": "714cd6a07957f4932f23c156857444f947192a5b5d4cfbcb51c17ddfa56e38d4",
-      "size_bytes": 7966,
+      "sha256": "0db10358fadb1db29d6c2cf0c421c4b81bafbe0cfe58fb27951bac0da1a562cb",
+      "size_bytes": 8278,
       "status": "complete"
     },
     "src/phase1/workload/workload.h": {
-      "sha256": "0fe5cf06eecdce7d15b6a31a3f905b0201ac3bfb0a2a626ba292f212db3cc18e",
-      "size_bytes": 1495,
+      "sha256": "f123c828704296efda7a8f65d74794b41ddc809345a6c85aec89c1723733d30e",
+      "size_bytes": 2973,
+      "status": "complete"
+    },
+    "tests/phase1/CMakeLists.txt": {
+      "sha256": "d9220f77de00f3d287334d3a22935cee03a5284a378ab84327615e3096efad98",
+      "size_bytes": 213,
+      "status": "complete"
+    },
+    "tests/phase1/operator_correctness_main.cu": {
+      "sha256": "b4b4b4854c7efd554a23b4de061cf898b52144338ad8e87df566c023540468b6",
+      "size_bytes": 1209,
       "status": "complete"
     },
     "tests/phase1/test_config_validation.py": {
       "sha256": "eb0088b62967f0a3f26cd04bddacf933ea05fe5f963857d3c533e46744482c53",
       "size_bytes": 4600,
+      "status": "complete"
+    },
+    "tests/phase1/test_operator_configs.py": {
+      "sha256": "0f837ebe87d0b0e790035df6962fa7180d63073ca1ebaf9af1401402f17e7e30",
+      "size_bytes": 7360,
       "status": "complete"
     },
     "tests/phase1/validate_harness.py": {
@@ -5453,9 +5723,9 @@
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-07T17:24:35+08:00",
-  "head_commit": "15ce776206a21a240aa29c925217cc947ac50e2d",
-  "head_subject": "phase1(design): resolve attention identity and correctness review",
+  "generated_at": "2026-12-07T17:37:20+08:00",
+  "head_commit": "bf99f4d3bf2651f2aeb852b3433fd329ef7512e9",
+  "head_subject": "phase1(status): record CR-M1-009..011 correction commit",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

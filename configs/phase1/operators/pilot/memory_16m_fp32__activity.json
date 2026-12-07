@@ -1,0 +1,25 @@
+{
+  "schema": "bubblescope.benchmark_config.v1",
+  "benchmark": "memory",
+  "run_id": "memory_16m_fp32_activity_template",
+  "workload": {
+    "type": "memory",
+    "data_type": "fp32",
+    "blocks": 512,
+    "threads": 256,
+    "iters": 1,
+    "mem_mb": 16,
+    "seed": 1234
+  },
+  "execution": {
+    "streams": 1,
+    "mode": "serial"
+  },
+  "warmup_iterations": 1000,
+  "repetitions": 120,
+  "phase_target_ms": 15.0,
+  "instrumentation": {
+    "activity": true,
+    "pm_sampling": false
+  }
+}

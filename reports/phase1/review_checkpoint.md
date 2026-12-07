@@ -206,3 +206,91 @@ heartbeat.
   intentionally untracked
 - Manifest: `reports/phase1/review_manifest.json`
 - Verdict: **PENDING INDEPENDENT RE-REVIEW** (not PASS)
+
+## 14. P1-M1 Implementation Checkpoint (2026-12-07)
+
+### 14.1 What was implemented
+
+- `src/phase1/workload/operator_workloads.cu`: cuBLASLt BF16 GEMM with FP32
+  compute; unfused attention (batched QK cuBLAS, custom FP32 row-wise softmax,
+  batched PV cuBLAS) with an exact FP32 QK alpha; MLP up-GEMM, SiLU, down-GEMM.
+- Schema v2 config/metadata: config SHA-256, metric-list SHA-256, metric-file
+  SHA-256, operator JSON, `operator_metadata.json`, stream handle to CUPTI ID
+  mapping via `cuptiGetStreamId`, and `--check-config`.
+- `tests/phase1/operator_correctness_main.cu`: deterministic LCG inputs,
+  stage-accurate FP32 reference, BF16 RNE, per-case atol/rtol, finite checks,
+  row-sum bounds, three bit-identical repeats.
+- `scripts/phase1/generate_operator_configs.py`: 40 pilot configs
+  (10 cells x 4 modes) plus `manifest.json` with per-config SHA-256.
+- `scripts/phase1/run_operator_matrix.sh`: unique `run_id` and unique evidence
+  directory per run, root Docker only for `pm`/`both`, per-run environment
+  snapshots and interference monitor, preflight external-tenant gate,
+  correctness gate, and no reuse of an existing evidence root.
+- `scripts/phase1/monitor_interference.py`: 250 ms device and per-process
+  observation. Own-run processes are excluded by the pmon-truncated prefix
+  `benchmark_run`; the exclusion is documented in the script.
+- `scripts/phase1/validate_operator_matrix.py`: V1-V23 gates, per-run
+  `validation.json`, `aligned_trace.csv` for `both`, matrix summary, and a
+  `rejected/` index that keeps rejected raw runs in place.
+- `scripts/phase1/build_operator_profiles.py`: per-cell profiles with
+  device-level PM window features, run-level medians/IQR/p95/CV/bootstrap CI,
+  activity busy fraction, mode overhead, clock instability, and
+  `low_kernel_resolution`.
+
+### 14.2 Verification actually performed
+
+| Check | Command | Result |
+|---|---|---|
+| Build | `cmake --build build -j --target benchmark_runner phase1_operator_correctness` | exit 0 |
+| Correctness | `./build/tests/phase1/phase1_operator_correctness --json reports/phase1/correctness.json` | exit 0, `overall=PASS` |
+| Config tests | `python3 tests/phase1/test_operator_configs.py build/src/phase1/runner/benchmark_runner` | 18/18 cases and 40/40 generated configs pass |
+| Pilot plan | `run_operator_matrix.sh --stage pilot --dry-run` | 80 planned runs, exit 0 |
+| Validator smoke | synthetic 2-row root built from Activity smoke runs | no crash; rejected gates reported honestly |
+| Profiles smoke | `build_operator_profiles.py` on the same root | 2 profiles written |
+| Preflight | `run_operator_matrix.sh --stage pilot` | exited 3 BLOCKED; no run launched |
+
+The earlier Activity smoke tests (implementation-only, not performance
+evidence) confirmed: GEMM = one cutlass BF16 kernel per repetition; attention =
+QK + `bubblescope_attention_softmax_kernel` + PV (3 per repetition, all on the
+mapped CUPTI stream); MLP = up GEMM + `bubblescope_silu_kernel` + down GEMM
+(3 per repetition, all on the mapped CUPTI stream). These smoke outputs are
+not part of the matrix evidence root and are not used for any performance
+claim.
+
+### 14.3 Frozen pilot plan and expected outputs
+
+- 10 cells x 4 modes x 2 iterations = **80 runs**.
+- Per-run expected files: `run_metadata.json`, `run_summary.json`,
+  `workload_phases.csv`, `activity_trace.csv` (activity/both),
+  `pm_sampling_trace.csv` (pm/both), `environment_pre.txt`,
+  `environment_post.txt`, `interference_monitor.csv`, driver log capture, and
+  a validator-written `validation.json`; `both` also yields
+  `aligned_trace.csv`.
+- Acceptance for the pilot: all 80 runs parse; every non-rejected run passes
+  V1-V23; rejected runs stay in place and are indexed; PM runs have >=100 valid
+  100 us windows with >=0.80 valid ratio; no sustained external tenant.
+  A pilot duration outside 10-21 ms is recorded but not rejected, because the
+  pilot is used to calibrate formal repetitions.
+
+### 14.4 Actual pilot result
+
+- Not launched. At 2026-12-07T09:35:50Z the external tenant check found
+  `pid=3181766 name=VLLM::EngineCore sm=95` on both preflight samples. The
+  driver exited 3 with `BLOCKED: external GPU tenant active; no performance run
+  launched`.
+- Evidence: `data/phase1/operator_matrix/pilot/20261207T093550Z/
+  preflight_interference.txt`.
+- The tenant was not killed, paused, or modified.
+
+### 14.5 Known limitations / honest gaps
+
+- No pilot or formal matrix exists yet; no performance conclusion is possible.
+- The validator and profile builder have only been smoke-tested on
+  implementation smoke runs, not on a complete pilot.
+- PM remains device-level and window-level; no sample is attributed to one
+  kernel. The aligned trace is a boundary/overlap descriptor, not a per-kernel
+  metric split.
+- No fused attention library is installed; the implementation is explicitly
+  labeled `cublas_batched_unfused`.
+- The low-grid Tiny baseline is expected to have low kernel-resolution PM
+  alignment; that limitation will be recorded, not hidden.

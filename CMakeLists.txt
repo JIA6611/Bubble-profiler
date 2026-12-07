@@ -50,5 +50,6 @@ add_subdirectory(src/phase1/infrastructure/instrumentation)
 add_subdirectory(src/phase1/workload)
 add_subdirectory(src/phase1/multistream)
 add_subdirectory(src/phase1/runner)
+add_subdirectory(tests/phase1)
 
 enable_testing()

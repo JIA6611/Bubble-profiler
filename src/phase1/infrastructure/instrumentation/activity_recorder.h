@@ -28,6 +28,9 @@ struct ActivityRecorderStats {
   uint64_t memcpy_records = 0;
   uint64_t memset_records = 0;
   uint64_t dropped_records = 0;
+  // cuptiActivityGetNextRecord returned an error other than
+  // CUPTI_ERROR_MAX_LIMIT_REACHED; the buffer was not fully decoded.
+  uint64_t decode_errors = 0;
   uint64_t csv_rows = 0;
   uint64_t kernel_busy_ns = 0;
   uint64_t min_start_ns = UINT64_MAX;

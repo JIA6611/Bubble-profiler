@@ -1,0 +1,28 @@
+{
+  "schema": "bubblescope.benchmark_config.v2",
+  "benchmark": "gemm",
+  "run_id": "gemm_8192_bf16_activity_template",
+  "workload": {
+    "type": "gemm",
+    "data_type": "bf16",
+    "implementation": "cublasLt",
+    "layout": "row_major",
+    "compute_type": "fp32",
+    "variant": "large",
+    "m": 8192,
+    "n": 8192,
+    "k": 8192,
+    "seed": 1234
+  },
+  "execution": {
+    "streams": 1,
+    "mode": "serial"
+  },
+  "warmup_iterations": 80,
+  "repetitions": 3,
+  "phase_target_ms": 15.0,
+  "instrumentation": {
+    "activity": true,
+    "pm_sampling": false
+  }
+}

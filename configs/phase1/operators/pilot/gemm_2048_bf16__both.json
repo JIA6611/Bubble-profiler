@@ -1,0 +1,36 @@
+{
+  "schema": "bubblescope.benchmark_config.v2",
+  "benchmark": "gemm",
+  "run_id": "gemm_2048_bf16_both_template",
+  "workload": {
+    "type": "gemm",
+    "data_type": "bf16",
+    "implementation": "cublasLt",
+    "layout": "row_major",
+    "compute_type": "fp32",
+    "variant": "short",
+    "m": 2048,
+    "n": 2048,
+    "k": 2048,
+    "seed": 1234
+  },
+  "execution": {
+    "streams": 1,
+    "mode": "serial"
+  },
+  "warmup_iterations": 3000,
+  "repetitions": 120,
+  "phase_target_ms": 15.0,
+  "instrumentation": {
+    "activity": true,
+    "pm_sampling": true
+  },
+  "sampling": {
+    "interval_ns": 100000,
+    "max_samples": 10000,
+    "hardware_buffer_mb": 16,
+    "metric_set": "gb10_phase0_single_pass_v1",
+    "metrics_file": "data/phase0/processed/pm_sampling_metric_set_v1.txt",
+    "trigger": "auto"
+  }
+}

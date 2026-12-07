@@ -1,0 +1,41 @@
+{
+  "schema": "bubblescope.benchmark_config.v2",
+  "benchmark": "attention",
+  "run_id": "attn_prefill_s1024_bf16_pm_template",
+  "workload": {
+    "type": "attention",
+    "data_type": "bf16",
+    "implementation": "cublas_batched_unfused",
+    "layout": "row_major",
+    "compute_type": "fp32",
+    "variant": "prefill_s1024",
+    "batch": 1,
+    "heads": 32,
+    "q_seq": 1024,
+    "kv_seq": 1024,
+    "head_dim": 128,
+    "causal": false,
+    "softmax": "custom_cuda_rowwise_fp32",
+    "seed": 1234,
+    "score_scale": 0.0883883461356163
+  },
+  "execution": {
+    "streams": 1,
+    "mode": "serial"
+  },
+  "warmup_iterations": 400,
+  "repetitions": 14,
+  "phase_target_ms": 15.0,
+  "instrumentation": {
+    "activity": false,
+    "pm_sampling": true
+  },
+  "sampling": {
+    "interval_ns": 100000,
+    "max_samples": 10000,
+    "hardware_buffer_mb": 16,
+    "metric_set": "gb10_phase0_single_pass_v1",
+    "metrics_file": "data/phase0/processed/pm_sampling_metric_set_v1.txt",
+    "trigger": "auto"
+  }
+}

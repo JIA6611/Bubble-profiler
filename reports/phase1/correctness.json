@@ -1,0 +1,16 @@
+{
+  "schema": "bubblescope.operator_correctness.v1",
+  "timestamp_utc": "2026-12-07T09:35:40Z",
+  "cublas_version": "13.1.1",
+  "overall": "PASS",
+  "exit_code": 0,
+  "cases": [
+    {"id": "gemm_aligned", "status": "PASS", "deterministic": true, "reason": "", "checks": {"output": {"max_abs": 1.90735e-06, "max_rel": 0.00507614, "max_normalized": 0.000190592, "violations": 0, "nonfinite": 0}}, "row_sum_max_error": null},
+    {"id": "gemm_tail", "status": "PASS", "deterministic": true, "reason": "", "checks": {"output": {"max_abs": 9.53674e-07, "max_rel": 0.00497512, "max_normalized": 9.53309e-05, "violations": 0, "nonfinite": 0}}, "row_sum_max_error": null},
+    {"id": "attn_prefill", "status": "PASS", "deterministic": true, "reason": "", "checks": {"scores": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}, "probabilities": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}, "output": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}}, "row_sum_max_error": 0.000854492},
+    {"id": "attn_decode", "status": "PASS", "deterministic": true, "reason": "", "checks": {"scores": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}, "probabilities": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}, "output": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}}, "row_sum_max_error": 0.000305176},
+    {"id": "attn_causal", "status": "PASS", "deterministic": true, "reason": "", "checks": {"scores": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}, "probabilities": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}, "output": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}}, "row_sum_max_error": 0.00195312},
+    {"id": "mlp_prefill", "status": "PASS", "deterministic": true, "reason": "", "checks": {"activation": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}, "output": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}}, "row_sum_max_error": null},
+    {"id": "mlp_decode", "status": "PASS", "deterministic": true, "reason": "", "checks": {"activation": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}, "output": {"max_abs": 0, "max_rel": 0, "max_normalized": 0, "violations": 0, "nonfinite": 0}}, "row_sum_max_error": null}
+  ]
+}

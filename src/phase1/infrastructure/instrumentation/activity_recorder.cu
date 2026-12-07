@@ -236,6 +236,7 @@ void ActivityRecorder::on_buffer_completed(CUcontext context,
         cuptiActivityGetNextRecord(buffer, valid_size, &record);
     if (result == CUPTI_ERROR_MAX_LIMIT_REACHED) break;
     if (result != CUPTI_SUCCESS) {
+      ++stats_.decode_errors;
       std::fprintf(stderr, "phase1 activity: GetNextRecord failed: %s\n",
                    result_string(result).c_str());
       break;

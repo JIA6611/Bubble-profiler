@@ -107,3 +107,49 @@ P1-M1.
   - `P1-M1-workload-matrix.md`: `a093581225ecfaad3b2a03a527ca9555c78c7459af8c1ab25f1d75004dfd6d58`
   - `P1-M1-metrics.md`: `f8f9e444b88c4ffa622c16c819f989fe7ca469b80f8ec515898fbd3e02d93491`
   - `P1-M1-validation.md`: `66de1f6ce90fce01d03d60fe0d63db09f6ac3e603a5ac93857fd343641d723bc`
+
+## Design Gate Cross-Validation 2026-12-07T17:25:05+0800
+
+- HEAD and remote: `bf99f4d3bf2651f2aeb852b3433fd329ef7512e9`.
+- Corrective commits:
+  - `15ce776` - resolves CR-M1-009 through CR-M1-011;
+  - `bf99f4d` - final design status/control record.
+- Attention independent check:
+  - formula: `softmax(Q K^T / sqrt(head_dim)) V`;
+  - scale stage: QK GEMM FP32 alpha;
+  - `D=128`; expected `1.0f/sqrtf(128.0f)`;
+  - FP32 decimal `0.0883883461356163`, hex `0x3db504f3`;
+  - reference rounds scaled QK to BF16, computes max/sum in FP32, rounds
+    probabilities to BF16, and accumulates PV in FP32.
+- Correctness independent check:
+  - deterministic LCG streams and operand order;
+  - GEMM aligned and tail cases;
+  - Attention prefill, decode tail, and optional causal case;
+  - MLP prefill and decode/tail cases;
+  - finite checks, stage checks, per-element BF16 tolerance, and softmax
+    row-sum bound;
+  - forward/reverse reference sensitivity plus three bit-identical GPU runs;
+  - non-zero exit conditions and `correctness.json` evidence.
+- Protocol consistency: the final contamination rule in the design, findings,
+  metrics, and validation uses both `sm` and `mem` activity plus device
+  memory-pressure evidence.
+- Experiments: none. No operator metric can yet be recomputed.
+- Design-gate conclusion: **APPROVE**. This validates the experiment plan only;
+  it is not a performance-result verdict.
+
+## Implementation Prerequisite Check 2026-12-07T17:30:05+0800
+
+- The design remains at `bf99f4d`; implementation files are uncommitted and
+  Preliminary Review.
+- `reports/phase1/correctness.json` reports:
+  - overall `PASS`;
+  - exit code `0`;
+  - seven expected cases;
+  - deterministic repeats for every case;
+  - zero non-finite values and zero tolerance violations.
+- The Attention cases report zero stage/output difference against the declared
+  staged reference; the largest softmax row-sum error is `0.00195312`, below
+  the `0.02` bound.
+- No operator experiment directory or Activity/PM output was found.
+- Conclusion: the correctness prerequisite passed and no pilot was started in
+  this snapshot.

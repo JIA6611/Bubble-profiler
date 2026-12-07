@@ -348,3 +348,41 @@ acceptance criteria, and a negative result is a valid outcome.
 | H4 | MLP composition is exactly two GEMM stages plus one SiLU stage | Implementation identity needs review |
 | H5 | Per-cycle LTS/L1TEX rates separate classes better than raw counts | Absolute counts with clock context |
 | H6 | Tensor metric responds to tensor-core paths | Metric remains exploratory only |
+
+## F1-0026 - External tenant blocks the P1-M1 pilot
+
+At 2026-12-07T09:35:50Z, `nvidia-smi pmon` reported `pid=3181766
+name=VLLM::EngineCore sm=95`. Two preflight samples one second apart both showed
+95% SM; `ps` identified the process as user `liz`, not this project. Under the
+frozen contamination rule the driver exited 3 and launched no run. The process
+was not killed, paused, or modified.
+
+Evidence: `data/phase1/operator_matrix/pilot/20261207T093550Z/
+preflight_interference.txt`; `reports/phase1/agent_status.md`.
+
+## F1-0027 - pmon truncates process names; own-run exclusion must use a prefix
+
+`nvidia-smi pmon` truncates process names to 15 characters, so the project's
+runner appears as `benchmark_runne`. Literal `"benchmark_runner"` matching
+therefore fails and the monitor would treat its own benchmark as an external
+tenant. The monitor, the preflight check, and the validator now exclude names
+starting with `benchmark_run`. External tenants keep different names and are
+still detected. This is an implementation safeguard, not a relaxation of the
+contamination rule.
+
+Evidence: `scripts/phase1/monitor_interference.py`,
+`scripts/phase1/run_operator_matrix.sh`,
+`scripts/phase1/validate_operator_matrix.py`.
+
+## F1-0028 - Batched attention GEMMs need an explicit handle stream
+
+`cublasGemmStridedBatchedEx` has no per-call stream argument. Without
+`cublasSetStream`, QK/PV ran on the cuBLAS handle's stream while the custom
+softmax ran on the configured stream, producing two Activity stream IDs.
+`AttentionWorkload::enqueue` now binds the handle to the configured stream when
+it changes. The smoke trace then showed all attention kernels on the mapped
+CUPTI stream (13). This is required for V7 and for honest per-run stream
+accounting.
+
+Evidence: `src/phase1/workload/operator_workloads.cu`; Activity smoke run
+`/tmp/op_attn` (implementation-only, not matrix evidence).

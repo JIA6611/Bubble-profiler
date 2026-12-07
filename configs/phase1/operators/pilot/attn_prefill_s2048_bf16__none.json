@@ -1,0 +1,33 @@
+{
+  "schema": "bubblescope.benchmark_config.v2",
+  "benchmark": "attention",
+  "run_id": "attn_prefill_s2048_bf16_none_template",
+  "workload": {
+    "type": "attention",
+    "data_type": "bf16",
+    "implementation": "cublas_batched_unfused",
+    "layout": "row_major",
+    "compute_type": "fp32",
+    "variant": "prefill_s2048",
+    "batch": 1,
+    "heads": 32,
+    "q_seq": 2048,
+    "kv_seq": 2048,
+    "head_dim": 128,
+    "causal": false,
+    "softmax": "custom_cuda_rowwise_fp32",
+    "seed": 1234,
+    "score_scale": 0.0883883461356163
+  },
+  "execution": {
+    "streams": 1,
+    "mode": "serial"
+  },
+  "warmup_iterations": 120,
+  "repetitions": 4,
+  "phase_target_ms": 15.0,
+  "instrumentation": {
+    "activity": false,
+    "pm_sampling": false
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "bubblescope.benchmark_config.v2",
+  "benchmark": "mlp",
+  "run_id": "mlp_prefill_m4096_bf16_activity_template",
+  "workload": {
+    "type": "mlp",
+    "data_type": "bf16",
+    "implementation": "cublasLt+elementwise",
+    "layout": "row_major",
+    "compute_type": "fp32",
+    "variant": "prefill_m4096",
+    "tokens": 4096,
+    "hidden": 4096,
+    "intermediate": 11008,
+    "activation": "silu",
+    "seed": 1234
+  },
+  "execution": {
+    "streams": 1,
+    "mode": "serial"
+  },
+  "warmup_iterations": 100,
+  "repetitions": 3,
+  "phase_target_ms": 15.0,
+  "instrumentation": {
+    "activity": true,
+    "pm_sampling": false
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "schema": "bubblescope.operator_config_manifest.v1",
+  "stage": "pilot",
+  "generated_from": "scripts/phase1/generate_operator_configs.py",
+  "configs": [
+    {
+      "cell": "gemm_2048_bf16",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/gemm_2048_bf16__none.json",
+      "sha256": "9e9407d6a37e051ad4c384406c830a5e3f8f4ea0ad3e12a3e020f2268d252f57",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 120,
+      "warmup_iterations": 3000
+    },
+    {
+      "cell": "gemm_2048_bf16",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/gemm_2048_bf16__activity.json",
+      "sha256": "21f4a8d3f6c950c49e4c9ff7ec01fb356c46de692b9557e71498738a96440f34",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 120,
+      "warmup_iterations": 3000
+    },
+    {
+      "cell": "gemm_2048_bf16",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/gemm_2048_bf16__pm.json",
+      "sha256": "9dbb1bad1c4213613e93e749ccfa7bf5878fb4db5e6b87d66814b173cd945732",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 120,
+      "warmup_iterations": 3000
+    },
+    {
+      "cell": "gemm_2048_bf16",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/gemm_2048_bf16__both.json",
+      "sha256": "d43e525f4d970e261edc92579bec86636ec4718dbc70f7196af86eedc27e5893",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 120,
+      "warmup_iterations": 3000
+    },
+    {
+      "cell": "gemm_4096_bf16",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/gemm_4096_bf16__none.json",
+      "sha256": "f89c13b2ff03ed88f54e7f8d446ead8aa4a9624f4cd457e63304521c68df1e41",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 20,
+      "warmup_iterations": 500
+    },
+    {
+      "cell": "gemm_4096_bf16",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/gemm_4096_bf16__activity.json",
+      "sha256": "df71a62f835cbea3f5f24c0bd70486b79941b1da73f82ef0f6244236dbcdd790",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 20,
+      "warmup_iterations": 500
+    },
+    {
+      "cell": "gemm_4096_bf16",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/gemm_4096_bf16__pm.json",
+      "sha256": "abbd2f58786f7ee0f5f88027c427cec012e3a5ea7500cb40f71dc468a6931263",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 20,
+      "warmup_iterations": 500
+    },
+    {
+      "cell": "gemm_4096_bf16",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/gemm_4096_bf16__both.json",
+      "sha256": "9950cf9a5789651c1943a2d5394943372b1777f6e8c0e7c43544bf5ad34aed42",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 20,
+      "warmup_iterations": 500
+    },
+    {
+      "cell": "gemm_8192_bf16",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/gemm_8192_bf16__none.json",
+      "sha256": "035e9464194b8b6f4d7ca3bbbf4598fac5cb8a426a26236d3670afb959d74024",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 3,
+      "warmup_iterations": 80
+    },
+    {
+      "cell": "gemm_8192_bf16",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/gemm_8192_bf16__activity.json",
+      "sha256": "aae18eac4d918cf24c240bca766e1771c82c2f1b176d806abedbca632c05086c",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 3,
+      "warmup_iterations": 80
+    },
+    {
+      "cell": "gemm_8192_bf16",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/gemm_8192_bf16__pm.json",
+      "sha256": "ba3b8017a671c31e2d706260449b61202dc58908cfe6e8ac4dba72216b09f279",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 3,
+      "warmup_iterations": 80
+    },
+    {
+      "cell": "gemm_8192_bf16",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/gemm_8192_bf16__both.json",
+      "sha256": "c4e61cb00f88033b3bb7a8549c44776ecc1bab4cbba9eec678e76290c9f4caa1",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 3,
+      "warmup_iterations": 80
+    },
+    {
+      "cell": "attn_prefill_s1024_bf16",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/attn_prefill_s1024_bf16__none.json",
+      "sha256": "379d590a8ec4055ffa9de875f6c23fa156e924aa5885fe852a273b49d5f915a5",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 14,
+      "warmup_iterations": 400
+    },
+    {
+      "cell": "attn_prefill_s1024_bf16",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/attn_prefill_s1024_bf16__activity.json",
+      "sha256": "c62e646c725d34a47967f33ca980b0d8b086081e93b48a357ada5bc424ea1566",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 14,
+      "warmup_iterations": 400
+    },
+    {
+      "cell": "attn_prefill_s1024_bf16",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/attn_prefill_s1024_bf16__pm.json",
+      "sha256": "6efd5f1bebd898da74e243aaf39be6af3504f338ba1f3bdeecda61420244b7e8",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 14,
+      "warmup_iterations": 400
+    },
+    {
+      "cell": "attn_prefill_s1024_bf16",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/attn_prefill_s1024_bf16__both.json",
+      "sha256": "9984cfd8fb1c3546453baf260189cad15f5f0b8412f4adc59205342d03ab24ce",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 14,
+      "warmup_iterations": 400
+    },
+    {
+      "cell": "attn_prefill_s2048_bf16",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/attn_prefill_s2048_bf16__none.json",
+      "sha256": "49b6e57d721fb3f85a239463695b736e19a02b4fda427bbccd89101ae2348dc3",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 4,
+      "warmup_iterations": 120
+    },
+    {
+      "cell": "attn_prefill_s2048_bf16",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/attn_prefill_s2048_bf16__activity.json",
+      "sha256": "28e5e85b8ea331cebcc31c074a6ccf3701c7628bff4d4eabd03bb1b4ad151869",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 4,
+      "warmup_iterations": 120
+    },
+    {
+      "cell": "attn_prefill_s2048_bf16",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/attn_prefill_s2048_bf16__pm.json",
+      "sha256": "cd4a559f0fdefef521deab7b0960e8d10f7a991edc18a6f44688878a6464d01e",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 4,
+      "warmup_iterations": 120
+    },
+    {
+      "cell": "attn_prefill_s2048_bf16",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/attn_prefill_s2048_bf16__both.json",
+      "sha256": "e94b8a9b3631332c7d2a4f5ab62eb4fa05f56559e9070640bea08140b002d3de",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 4,
+      "warmup_iterations": 120
+    },
+    {
+      "cell": "attn_decode_b32_sk1024_bf16",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/attn_decode_b32_sk1024_bf16__none.json",
+      "sha256": "985f18f6b48c73076709543a56cafcac30aa0125d2895b7f19fbe54f434ed09f",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 5,
+      "warmup_iterations": 150
+    },
+    {
+      "cell": "attn_decode_b32_sk1024_bf16",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/attn_decode_b32_sk1024_bf16__activity.json",
+      "sha256": "17b5b0df47b5b8efc120b4745c745bf850314b7720808c2f6582d14ffe940439",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 5,
+      "warmup_iterations": 150
+    },
+    {
+      "cell": "attn_decode_b32_sk1024_bf16",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/attn_decode_b32_sk1024_bf16__pm.json",
+      "sha256": "4e1d2a3a7a4c57995c2558b954843eabb17c30a8bff0a3be6c3f4eaf238b483b",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 5,
+      "warmup_iterations": 150
+    },
+    {
+      "cell": "attn_decode_b32_sk1024_bf16",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/attn_decode_b32_sk1024_bf16__both.json",
+      "sha256": "5894b433a5432d862509e6f0dcbe2b98ba3ac69bd87d96908706aae0807cdc52",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 5,
+      "warmup_iterations": 150
+    },
+    {
+      "cell": "mlp_prefill_m4096_bf16",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/mlp_prefill_m4096_bf16__none.json",
+      "sha256": "63e5d44d1c60c089fdc46bbe155f4ff8c70152d635d15988224267b2c7221dd5",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 3,
+      "warmup_iterations": 100
+    },
+    {
+      "cell": "mlp_prefill_m4096_bf16",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/mlp_prefill_m4096_bf16__activity.json",
+      "sha256": "a77b3c41aa2f87433ab32da582a55eef234d98222617b3f2ce34d08376cfeb34",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 3,
+      "warmup_iterations": 100
+    },
+    {
+      "cell": "mlp_prefill_m4096_bf16",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/mlp_prefill_m4096_bf16__pm.json",
+      "sha256": "e5d6caa994316eb87ee404956f5223ff7927a7b6fc3ba85bc8f781ff73e12bdf",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 3,
+      "warmup_iterations": 100
+    },
+    {
+      "cell": "mlp_prefill_m4096_bf16",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/mlp_prefill_m4096_bf16__both.json",
+      "sha256": "6b20f2c773b80582322e822ba9ce5ee030f24fb1786b7c3ac75e2324f6eb43c6",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 3,
+      "warmup_iterations": 100
+    },
+    {
+      "cell": "mlp_decode_m1_bf16",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/mlp_decode_m1_bf16__none.json",
+      "sha256": "ac8c2d76cba809ecd7d1c22e675bf99233a2415892b4560424c15efe795acc21",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 12,
+      "warmup_iterations": 400
+    },
+    {
+      "cell": "mlp_decode_m1_bf16",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/mlp_decode_m1_bf16__activity.json",
+      "sha256": "d3045837fc7cc1f9da91d2bb1bfebb307f8b1c6bb6ec3304705efdafb45bc590",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 12,
+      "warmup_iterations": 400
+    },
+    {
+      "cell": "mlp_decode_m1_bf16",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/mlp_decode_m1_bf16__pm.json",
+      "sha256": "113bbf98c3ad02897103f7b02177a38ecfd8abdb05f781619da827e99272fd58",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 12,
+      "warmup_iterations": 400
+    },
+    {
+      "cell": "mlp_decode_m1_bf16",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/mlp_decode_m1_bf16__both.json",
+      "sha256": "8335ae2181e8d11ca894d46ebc7fafc9da5eb6ded5617af1b20ce2b999ac89cf",
+      "schema": "bubblescope.benchmark_config.v2",
+      "repetitions": 12,
+      "warmup_iterations": 400
+    },
+    {
+      "cell": "memory_16m_fp32",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/memory_16m_fp32__none.json",
+      "sha256": "d85ceb5d7fb66419939dc0fd2aca41f42cf658eeabc7a4c1a336b1f603a9dfb4",
+      "schema": "bubblescope.benchmark_config.v1",
+      "repetitions": 120,
+      "warmup_iterations": 1000
+    },
+    {
+      "cell": "memory_16m_fp32",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/memory_16m_fp32__activity.json",
+      "sha256": "5f2fc2e93128303828fe764467e9d2da7b2d0a658127e5c736a10da976f97835",
+      "schema": "bubblescope.benchmark_config.v1",
+      "repetitions": 120,
+      "warmup_iterations": 1000
+    },
+    {
+      "cell": "memory_16m_fp32",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/memory_16m_fp32__pm.json",
+      "sha256": "288d48510e4f0021960a07628a5cb76aeb6238616a8c789710873927403e5749",
+      "schema": "bubblescope.benchmark_config.v1",
+      "repetitions": 120,
+      "warmup_iterations": 1000
+    },
+    {
+      "cell": "memory_16m_fp32",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/memory_16m_fp32__both.json",
+      "sha256": "4788daa7512beb9406ca579d82ffa77cd4fba31b52794a051c0ed252cbe18f24",
+      "schema": "bubblescope.benchmark_config.v1",
+      "repetitions": 120,
+      "warmup_iterations": 1000
+    },
+    {
+      "cell": "tiny_lowgrid_fp32",
+      "mode": "none",
+      "path": "configs/phase1/operators/pilot/tiny_lowgrid_fp32__none.json",
+      "sha256": "c34ab5fd87ff4de1d771bbaf590a92921c3e10aba16dd6cacadea4e08ec9f000",
+      "schema": "bubblescope.benchmark_config.v1",
+      "repetitions": 5000,
+      "warmup_iterations": 50000
+    },
+    {
+      "cell": "tiny_lowgrid_fp32",
+      "mode": "activity",
+      "path": "configs/phase1/operators/pilot/tiny_lowgrid_fp32__activity.json",
+      "sha256": "f7b4af696299d940c288836a0bed2a3b2099ee3c6527793426aa1decccd9f3a4",
+      "schema": "bubblescope.benchmark_config.v1",
+      "repetitions": 5000,
+      "warmup_iterations": 50000
+    },
+    {
+      "cell": "tiny_lowgrid_fp32",
+      "mode": "pm",
+      "path": "configs/phase1/operators/pilot/tiny_lowgrid_fp32__pm.json",
+      "sha256": "7d1a5165c9f6e0f7aa3ca9f70b38acd0d626e271727cda4bfc5ca8f5625531c5",
+      "schema": "bubblescope.benchmark_config.v1",
+      "repetitions": 5000,
+      "warmup_iterations": 50000
+    },
+    {
+      "cell": "tiny_lowgrid_fp32",
+      "mode": "both",
+      "path": "configs/phase1/operators/pilot/tiny_lowgrid_fp32__both.json",
+      "sha256": "1694f7b83273ee76f3ea60b6feb31ac9a04ea6581d4567cfcfe1550e09ad6a61",
+      "schema": "bubblescope.benchmark_config.v1",
+      "repetitions": 5000,
+      "warmup_iterations": 50000
+    }
+  ]
+}

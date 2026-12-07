@@ -1,0 +1,25 @@
+{
+  "schema": "bubblescope.benchmark_config.v1",
+  "benchmark": "tiny",
+  "run_id": "tiny_lowgrid_fp32_activity_template",
+  "workload": {
+    "type": "tiny",
+    "data_type": "fp32",
+    "blocks": 8,
+    "threads": 32,
+    "iters": 64,
+    "mem_mb": 1,
+    "seed": 1234
+  },
+  "execution": {
+    "streams": 1,
+    "mode": "serial"
+  },
+  "warmup_iterations": 50000,
+  "repetitions": 5000,
+  "phase_target_ms": 15.0,
+  "instrumentation": {
+    "activity": true,
+    "pm_sampling": false
+  }
+}
