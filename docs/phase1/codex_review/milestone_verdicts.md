@@ -28,3 +28,17 @@ Final milestone verdicts will use only:
 - `CR-M1-009` and `CR-M1-010` remain open P1 design gaps.
 - No implementation or experiment exists.
 - The design milestone is not yet at a stable approval point.
+
+## Design Gate Review - 2026-12-07T17:20:05+0800
+
+- Status: **WATCH**.
+- The design is now committed, pushed, and readable at a stable revision
+  `c08e03e`.
+- `CR-M1-001` through `CR-M1-008` are resolved.
+- `CR-M1-009` and `CR-M1-010` remain open P1 issues. They must be fixed before
+  implementation is approved; no experiment may depend on the current
+  Attention identity or correctness gate.
+- No P1-M1 implementation, pilot, or formal matrix exists, so there is no
+  experiment milestone verdict.
+- Design-gate disposition while changes remain: **APPROVE WITH CHANGES**,
+  explicitly not approval to begin implementation.

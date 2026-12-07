@@ -79,3 +79,46 @@ All entries are append-only. Times use Asia/Shanghai unless stated otherwise.
   request a stable design-gate review.
 - Next heartbeat: recheck whether the fix-up is committed, whether all four
   documents agree, and whether any implementation or experiment has started.
+
+## Heartbeat #3 - 2026-12-07T17:20:05+0800
+
+- Status: **WATCH**
+- Checked revision: `phase1/operator-microbench`, HEAD
+  `c08e03e03397623aa376e4f9197e938ac4551fcb`, equal to the remote branch.
+- Working tree: clean except the four known untracked Phase 0 handoff files.
+  No M1 source, config, data, or log file is in progress.
+- Files inspected:
+  - the five required Phase 1 status/checkpoint/manifest/history/findings files;
+  - all four P1-M1 design documents and the reviewer records;
+  - Git status, commit chain, remote head, and recent-file timestamps;
+  - exact Attention and correctness sections in the design, matrix, and
+    validation protocol.
+- New changes:
+  - `01f422f` committed the accepted corrections for `CR-M1-001` through
+    `CR-M1-007` and committed the reviewer records unchanged.
+  - `c08e03e` finalized the design checkpoint and was pushed.
+  - No implementation, pilot, raw operator CSV, run metadata, or final report
+    was created.
+- Experiments discovered: none. No GPU experiment is running.
+- Independent checks:
+  - Confirmed HEAD equals `origin/phase1/operator-microbench`.
+  - Confirmed `files_in_progress` and `incomplete_logs` are empty in the review
+    manifest.
+  - Confirmed the corrected stream-ID, interval, metric-identity,
+    interference, finite-value, wall-time, and Activity-decode gates are
+    present.
+  - `CR-M1-001` through `CR-M1-008` are now resolved in committed documents.
+  - `CR-M1-009` and `CR-M1-010` remain open: the current Attention text still
+    omits score scaling, and correctness still has no objective numerical
+    tolerance.
+  - The design's open-question 8 at `P1-M1-design.md:558-560` still describes
+    only the older SM threshold despite the accepted memory-pressure rule in
+    `P1-M1-validation.md`.
+- New findings: `CR-M1-011` (P2, stale interference open question). No new
+  scientific P0/P1 finding was added beyond the still-open `CR-M1-009` and
+  `CR-M1-010`.
+- Required action: add `softmax(QK^T / sqrt(head_dim))` or an equivalent exact
+  normalization, define test inputs and `atol`/`rtol`/finite-output gates,
+  reconcile open-question 8, then commit for the design approval check.
+- Next heartbeat: recheck those three items and monitor whether source,
+  configuration, or GPU evidence begins.

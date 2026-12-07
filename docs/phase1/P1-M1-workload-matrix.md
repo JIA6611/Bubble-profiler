@@ -88,7 +88,7 @@ Notes:
 | Workspace | allocated once, size recorded |
 | Algorithm | heuristic first, selected `algo_id` pinned and verified |
 | Initialization | deterministic BF16 values in a documented range, seed recorded |
-| Correctness | pilot compares a small case against a naive reference |
+| Correctness | `phase1_operator_correctness` cases `gemm_aligned` and `gemm_tail` against the FP32 reference and BF16 tolerances in design section 5.5 |
 
 If the heuristic returns multiple candidates, the first valid candidate is used
 and its ID is recorded. All candidate IDs and workspace sizes are retained in
@@ -101,11 +101,13 @@ invalid.
 |---|---|
 | Implementation label | `cublas_batched_unfused` |
 | QK / PV | `cublasGemmStridedBatchedEx`, BF16/FP32/BF16 |
-| Softmax | custom CUDA row-wise kernel, FP32 max/sum, BF16 output |
+| Normalization | `softmax(QK^T / sqrt(D))`; QK GEMM `alpha = 1/sqrt(D)`, FP32 scale applied in the QK epilogue; PV alpha=1 |
+| Scale metadata | `score_scale = 1/sqrt(head_dim)` and `scale_stage = qk_gemm_alpha` required and checked |
+| Softmax | custom CUDA row-wise kernel over scaled BF16 scores, FP32 max/sum, BF16 output |
 | Batch/head mapping | `B*H` independent matrices; strides recorded |
 | Prefill | `Sq=Sk`, non-causal primary; causal diagnostic optional |
 | Decode | `Sq=1`, `B=32`, `Sk=1024` |
-| Correctness | both GEMM mappings and softmax checked against a naive reference |
+| Correctness | `attn_prefill`/`attn_decode` (and `attn_causal` if enabled) against the scaled FP32 reference and BF16 tolerances in design section 5.5 |
 | Claim boundary | not FlashAttention, not cuDNN, not a fused production kernel |
 
 The module block is QK -> softmax -> PV. Activity should show all three stages.
@@ -126,7 +128,7 @@ workloads in section 4 resolve stage duration. PM values remain module-level.
 | Activation | SiLU, FP32 math, BF16 output, custom kernel |
 | Down GEMM | `[M,I] x [I,H]`, BF16/FP32/BF16, cuBLASLt |
 | Bias | none in the primary variant |
-| Correctness | pilot compares small M/H/I against a naive reference |
+| Correctness | `mlp_prefill`/`mlp_decode` against the FP32 three-stage reference and BF16 tolerances in design section 5.5 |
 | Claim boundary | the MLP is the three-stage module, never one GEMM |
 
 The MLP config must contain an explicit activation kernel. A run whose Activity
@@ -222,7 +224,10 @@ cmake --build build -j"$(nproc)"
 # unit/config tests
 python3 tests/phase1/test_operator_configs.py \
   build/src/phase1/runner/benchmark_runner
-python3 tests/phase1/test_operator_correctness.py
+cmake --build build -j"$(nproc)" --target phase1_operator_correctness
+./build/tests/phase1/phase1_operator_correctness \
+  --json reports/phase1/correctness.json
+# expected exit code: 0; 1 = numeric/determinism failure; 2 = environment; 3 = unsupported
 
 # pilot (exploratory, retained)
 scripts/phase1/run_operator_matrix.sh --stage pilot --iterations 2

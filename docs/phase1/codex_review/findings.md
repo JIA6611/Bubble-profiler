@@ -177,3 +177,27 @@ closes them.
   procedure, `atol`/`rtol` per operator/dtype, finite-output checks, and
   reduction-order sensitivity. Record the exact command and expected exit code.
 - Rerun needed: before implementation acceptance and before the pilot.
+
+## CR-M1-011 - P2 - Interference open question is stale
+
+- Timestamp: 2026-12-07T17:20:05+0800
+- Evidence:
+  - `docs/phase1/P1-M1-design.md:558-560` asks whether the rule should remain
+    `external PID >=5% SM`.
+  - `docs/phase1/P1-M1-validation.md:87-108` now accepts and defines both
+    per-process `sm >=5% or mem >=5%` and a device memory-utilization rise of
+    more than 10 percentage points.
+- Impact: the design's open-question list no longer matches the normative
+  validation protocol, leaving two different interference rules for readers
+  and implementers.
+- Required fix: update open question 8 or mark it resolved, referencing the
+  accepted memory-pressure rule. Keep any remaining reviewer decision distinct
+  from the already selected baseline rule.
+- Rerun needed: no.
+
+## Resolution Audit - 2026-12-07T17:20:05+0800
+
+- `CR-M1-001` through `CR-M1-008`: **resolved** at commits `01f422f` and
+  `c08e03e`. The corrections are committed and the remote branch matches HEAD.
+- `CR-M1-009`: remains **open**.
+- `CR-M1-010`: remains **open**.

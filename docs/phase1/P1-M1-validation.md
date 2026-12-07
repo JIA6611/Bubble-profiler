@@ -36,8 +36,8 @@ be committed or explicitly staged for review:
 | Configs frozen | One config per cell/mode with SHA256 in the matrix manifest |
 | Expected outputs declared | `review_checkpoint.md` lists expected files, counts, and hypotheses |
 | Unique-ID scheme | Driver creates `<config>_<mode>_<iter>_<UTC>` and refuses duplicates |
-| Correctness tests | GEMM/attention/MLP small-case checks against a naive reference |
-| Config tests | Invalid type/dtype/shape/implementation exits 5 |
+| Correctness tests | `phase1_operator_correctness` exits 0 for all GEMM/attention/MLP cases using the deterministic inputs, FP32 reference, BF16 `atol`/`rtol`, finite checks, and bit-identical repeats in design section 5.5 |
+| Config tests | Invalid type/dtype/shape/implementation/scale exits 5 |
 | Environment snapshot | `nvidia-smi` query, driver/CUDA/CUPTI versions, MPS state, tenant list |
 | Interference monitor | Script ready to record pre/during/post state |
 | Privilege route | Docker smoke test for `pm` and `both`; no host changes |
@@ -139,7 +139,7 @@ aggregation.
 |---|---|---|---|
 | V1 | Process | exit code 0, `status=OK` | reject |
 | V2 | Output completeness | all required files exist, non-empty, parseable | reject |
-| V3 | Metadata identity | schema v2, config hash, unique run_id, operator fields, library/API/algorithm, dtype/layout/shape | reject |
+| V3 | Metadata identity | schema v2, config hash, unique run_id, operator fields, library/API/algorithm, dtype/layout/shape; attention records `score_scale` and `scale_stage` | reject |
 | V4 | Phase duration | measurement 10.0-21.0 ms for PM cells; target 10-20 ms | reject or documented exception |
 | V5 | Repetitions | explicit fixed reps >0; reps identical across modes for the cell | reject |
 | V6 | Activity integrity | 0 dropped records and 0 callback/decode errors | reject |
@@ -159,6 +159,7 @@ aggregation.
 | V20 | Safety | no driver/clock/power/permission change recorded | stop and report |
 | V21 | Metric completeness | 100% finite coverage of required metrics among valid samples; no NaN/Inf; zero-elapsed <=5%; per-metric counts reported | reject |
 | V22 | Wall-time identity | `total_wall_ns` labeled runner-measured (not end-to-end); driver process wall recorded separately | reject profile field if mislabeled |
+| V23 | Attention identity | `scale_stage == qk_gemm_alpha`; `score_scale` equals FP32 `1.0f/sqrtf(head_dim)` within one FP32 ULP (relative 2^-23); formula string and reference test agree | reject |
 
 The composition gates use the recorded kernel multiset, not hardcoded names.
 "Stable" means the same stage names and per-block counts in at least 95% of
@@ -266,7 +267,7 @@ The checkpoint must declare, before execution:
 |---|---|---|
 | A1 | Design and matrix approved by independent review | Codex record, no open P0 |
 | A2 | Implementation matches the design identity | Code review; configs; metadata |
-| A3 | Correctness tests pass for all operator implementations | Test logs |
+| A3 | Correctness tests pass for all operator implementations | `correctness.json` and log: exit 0, all cases finite, every element within BF16 `atol`/`rtol`, repeats bit-identical |
 | A4 | Formal matrix complete: >=10 valid runs in every primary cell | Validator summary |
 | A5 | PM validity: one pass, zero overflow, >=100 valid windows, >=80% ratio | Per-run validation |
 | A6 | Activity validity: zero drops, zero decode errors, stable composition, one stable CUPTI stream, no measurement memcpy | Per-run validation |
@@ -315,7 +316,8 @@ provisional verdict and must label it provisional.
 | External tenant | Pause; reschedule; retain rejected runs; report |
 | Clock instability | Reject/flag per section 3.5; normalize; no clock locking |
 | cuBLAS algo drift | Pin/verify; fallback documented; no silent change |
-| Correctness mismatch | Stop; fix implementation; no performance data accepted |
+| Correctness mismatch, non-finite output, or nondeterministic reduction | Stop; fix/pin implementation; no pilot or performance data accepted |
+| Attention scale missing or wrong | Reject config (exit 5) or run; no attention pilot until identity check passes |
 | P0 Codex issue | Pause dependent experiments; respond and resolve before continuing |
 
 ## 9. Independent Review Protocol

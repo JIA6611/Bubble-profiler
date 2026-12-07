@@ -221,10 +221,24 @@ Implementation label: **unfused cuBLAS attention**. It is a real attention
 computation, but not a fused production kernel:
 
 1. `QK^T`: `cublasGemmStridedBatchedEx` over `B*H` heads, BF16 inputs, FP32
-   compute, BF16 scores;
-2. softmax: custom row-wise CUDA kernel, FP32 max/sum, BF16 output; one block
-   per query row, optional causal mask;
-3. `PV`: `cublasGemmStridedBatchedEx`, BF16 inputs, FP32 compute, BF16 output.
+   compute, FP32 alpha applied in the epilogue, BF16 scores. The exact
+   normalization is `alpha = 1/sqrt(D)`, where `D = head_dim`; no temperature
+   or other scale is used. The scalar is computed in FP32 and passed as a
+   `CUDA_R_32F` alpha, so the stored BF16 scores are already scaled.
+2. softmax: custom row-wise CUDA kernel over the scaled BF16 scores, FP32
+   max/sum, BF16 probabilities; one block per query row, optional causal mask
+   applied after scaling and before the max;
+3. `PV`: `cublasGemmStridedBatchedEx`, BF16 probabilities and V, FP32 compute,
+   FP32 alpha = 1, BF16 output.
+
+The operator identity is therefore
+`softmax(Q K^T / sqrt(head_dim)) V` with BF16 input/output and FP32
+compute. `head_dim` is the per-head `D`, not the concatenated hidden size.
+`score_scale = 1/sqrt(D)` and `scale_stage = qk_gemm_alpha` are required
+metadata fields and are checked against this formula; a config that omits,
+changes, or applies the scale in a different stage is a different operator and
+fails validation. The naive reference in section 5.5 applies the same scale
+before its max/sum.
 
 The batched GEMM mapping uses the row-major-as-column-major identity:
 for row-major `Q[Sq,D]`, `K[Sk,D]`, the score matrix `S[Sq,Sk] = Q*K^T` is
@@ -274,6 +288,135 @@ cache/streaming and launch-bound ends of the spectrum and retain continuity with
 M0. Their known limitations (tiny is shorter than the PM window; memory has no
 DRAM metric) carry forward.
 
+### 5.5 Correctness and Numerical Acceptance
+
+Correctness is a separate, deterministic check that runs before the pilot. It
+is not a performance experiment and its timings are not reported as operator
+results. No pilot or formal run may start unless the correctness executable
+exits `0`.
+
+#### 5.5.1 Deterministic inputs
+
+All test inputs are generated on the host with a fixed 32-bit LCG:
+
+```text
+state_0 = seed
+state_{n+1} = (1664525 * state_n + 1013904223) mod 2^32
+u_n = state_{n+1} / 2^32              # [0, 1)
+```
+
+Each operand uses an independent stream with `seed = 1234 + 7919 * index`.
+The operand index order is fixed:
+
+- GEMM: A=0, B=1, C=2;
+- Attention: Q=0, K=1, V=2;
+- MLP: input=0, up weight=1, down weight=2.
+
+Ranges are fixed:
+
+| Operand | Value |
+|---|---|
+| GEMM A, B | `u - 0.5` (approximately [-0.5, 0.5]) |
+| Attention Q, K | `2u - 1` (approximately [-1, 1]) |
+| Attention V | `u - 0.5` |
+| MLP input | `u - 0.5` |
+| MLP weights | `u - 0.5` (approximately [-0.5, 0.5]) |
+
+Every value is rounded once to BF16 with round-to-nearest-even and is then the
+exact input seen by both the implementation and the reference. The reference
+converts the BF16 bit pattern back to FP32 before arithmetic; it never uses the
+pre-rounding host value. Seeds, operand order, ranges, and BF16 rounding are
+recorded in `correctness.json`.
+
+#### 5.5.2 Test cases
+
+| ID | Operator | Shape | Purpose |
+|---|---|---|---|
+| `gemm_aligned` | GEMM | M=N=K=128 | aligned tensor-core path |
+| `gemm_tail` | GEMM | M=257, N=129, K=65 | non-multiple/tail handling |
+| `attn_prefill` | Attention | B=1, H=2, Sq=Sk=32, D=16, non-causal | scaled QK, softmax, PV |
+| `attn_decode` | Attention | B=3, H=2, Sq=1, Sk=37, D=16, non-causal | decode and tail KV |
+| `attn_causal` | Attention | B=1, H=2, Sq=Sk=32, D=16, causal | only if causal mode is implemented |
+| `mlp_prefill` | MLP | tokens=8, hidden=32, intermediate=64 | up GEMM, SiLU, down GEMM |
+| `mlp_decode` | MLP | tokens=1, hidden=17, intermediate=33 | M=1 and non-aligned dimensions |
+
+The attention reference is exactly
+`softmax(QK^T / sqrt(D)) V`: it computes scores in FP32, multiplies by
+`score_scale = 1/sqrt(D)`, rounds the scaled scores to BF16, applies the mask
+(if any) before max/sum, computes max/sum and probabilities in FP32, rounds the
+probabilities to BF16, and accumulates PV in FP32. This matches the declared
+stage quantization; it is not a different mathematical operator.
+
+The GEMM and MLP references use FP32 accumulation with a fixed row-major
+`i, k, j` loop order (accumulate over `k` in increasing order). Attention uses
+increasing KV index order. The reference itself is checked once against a
+double-precision scalar implementation on a tiny case, requiring
+`|ref_fp32 - ref_fp64| <= 1e-4 * max(1, |ref_fp64|)`; this validates the
+reference without changing the declared FP32 reference result.
+
+#### 5.5.3 Tolerances and comparison
+
+Both implementation and reference outputs are BF16; for comparison they are
+converted to FP32. A case passes only if every element is finite and satisfies:
+
+```text
+|actual - reference| <= atol + rtol * |reference|
+```
+
+| Case | atol | rtol |
+|---|---:|---:|
+| GEMM output | 1.0e-2 | 2.0e-2 |
+| Attention QK scores (stage check) | 1.0e-2 | 2.0e-2 |
+| Attention softmax probabilities (stage check) | 1.0e-3 | 1.0e-2 |
+| Attention final output | 5.0e-3 | 2.0e-2 |
+| MLP output | 2.0e-2 | 2.0e-2 |
+
+Attention additionally requires every softmax row sum, computed from the BF16
+probabilities in FP32, to satisfy `|sum - 1| <= 2.0e-2`. Any `NaN` or `Inf` in
+an implementation output, reference output, or intermediate stage check is an
+immediate failure. These tolerances are for BF16 output with FP32 accumulation;
+FP16 or a different accumulation type requires new tolerances and review.
+
+The test records, per case: worst absolute error, worst relative error, worst
+normalized error `|a-r|/(atol + rtol*|r|)`, number of violations, row-sum
+error, and finite counts. The first ten violations are printed with index and
+values; all violations are counted.
+
+#### 5.5.4 Reduction-order sensitivity and determinism
+
+For each case the reference is computed twice, accumulating `k` in forward and
+reverse order. If the two references differ by more than the case tolerance,
+the input scale or tolerance is inadequate and the test fails. The GPU
+implementation is executed three times with identical inputs and configuration;
+the three BF16 outputs must be bit-identical. A bitwise difference is reported
+as `nondeterministic_reduction` and blocks the pilot until a deterministic
+algorithm is pinned and documented. This does not require matching the CPU
+reference bitwise; the tolerance covers library reduction order.
+
+#### 5.5.5 Command, output, and exit codes
+
+The implementation milestone must provide the `phase1_operator_correctness`
+target and run:
+
+```bash
+cmake --build build -j"$(nproc)" --target phase1_operator_correctness
+./build/tests/phase1/phase1_operator_correctness \
+  --json reports/phase1/correctness.json
+```
+
+| Exit | Meaning |
+|---:|---|
+| 0 | all cases pass, all outputs finite, all repeats bit-identical |
+| 1 | numerical mismatch, non-finite value, row-sum failure, or nondeterministic reduction |
+| 2 | build, device, library, or output-file environment failure |
+| 3 | an implemented case is unsupported or absent |
+
+`correctness.json` records the git commit, GPU/driver/CUDA/cuBLAS versions,
+each case's shape, seeds, operand ranges, tolerances, max errors, violation
+counts, bit-identical repeat result, and the exit code. The file is committed
+as small evidence; raw logs go under `reports/phase1/logs/`. The exact command
+and exit code are echoed into `review_checkpoint.md` before the pilot.
+
 ## 6. Schema Extension (Design Only)
 
 The existing v1 schema remains valid and must keep working. M1 proposes a v2
@@ -315,7 +458,7 @@ Type-specific fields:
 | Type | Required fields |
 |---|---|
 | `gemm` | `m`, `n`, `k`, `data_type`, `layout`, `implementation`, `compute_type` |
-| `attention` | `variant` (`prefill`/`decode`), `batch`, `heads`, `q_seq`, `kv_seq`, `head_dim`, `data_type`, `implementation`, `softmax`, `causal` |
+| `attention` | `variant` (`prefill`/`decode`), `batch`, `heads`, `q_seq`, `kv_seq`, `head_dim`, `data_type`, `implementation`, `softmax`, `causal`, `score_scale`, `scale_stage` |
 | `mlp` | `variant`, `tokens`, `hidden`, `intermediate`, `data_type`, `activation`, `implementation` |
 | `memory`, `tiny` | Existing v1 fields, unchanged |
 
@@ -326,6 +469,10 @@ Validation rules:
 - `implementation` is a closed enum for M1: `cublasLt`,
   `cublas_batched_unfused`, `cublasLt+elementwise`;
 - `causal` defaults to false but is recorded explicitly;
+- for `attention`, `scale_stage` must be `qk_gemm_alpha` and `score_scale` must
+  equal the FP32 value `1.0f/sqrtf((float)head_dim)` within one FP32 ULP
+  (relative `2^-23`); the value is computed in FP32 and written to metadata, and
+  a missing or different scale is exit 5;
 - v1 configs are parsed by the v1 path and produce the same behavior as M0;
 - M1 uses explicit `repetitions`; `0` remains auto-calibration for v1 but is
   not used for formal operator cells.
@@ -349,6 +496,27 @@ The output metadata gains an `operator` object:
   "expected_kernel_stages": ["gemm"]
 }
 ```
+
+For attention, the `operator` object must also contain the exact identity:
+
+```json
+"attention": {
+  "formula": "softmax(Q*K^T/sqrt(D))*V",
+  "score_scale": 0.0883883461356163,
+  "score_scale_hex": "0x3db504f3",
+  "scale_stage": "qk_gemm_alpha",
+  "scale_dtype": "fp32",
+  "head_dim": 128,
+  "softmax": "custom_cuda_rowwise_fp32",
+  "causal": false
+}
+```
+
+For the matrix's `D=128`, the FP32 value of `1.0f/sqrtf(128.0f)` is
+`0.0883883461356163` (`0x3db504f3`). The value is written from the same FP32
+computation used for the GEMM alpha, not copied by hand from a table. Metadata
+and the naive reference must agree on this value. Note that the double-precision
+value `0.08838834764831845` is not the FP32 alpha and must not be used.
 
 CMake changes required for implementation: link `cublas` and `cublasLt`,
 include their headers, and add the new workload sources. No dependency is added
@@ -434,6 +602,14 @@ Proposed `bubblescope.operator_profile.v1`:
   },
   "shape": {"batch": 1, "heads": 32, "q_seq": 2048, "kv_seq": 2048,
             "head_dim": 128},
+  "identity": {
+    "formula": "softmax(Q*K^T/sqrt(D))*V",
+    "score_scale": 0.0883883461356163,
+    "score_scale_hex": "0x3db504f3",
+    "scale_stage": "qk_gemm_alpha",
+    "scale_dtype": "fp32",
+    "causal": false
+  },
   "dtype": {"input": "bf16", "accumulate": "fp32", "output": "bf16"},
   "execution": {"streams": 1, "mode": "serial", "repetitions": 4,
                 "phase_ms": 0.0, "warmup_iterations": 20},
@@ -555,9 +731,16 @@ implementing a bubble detector, building a full kernel zoo, or entering Phase 2.
 7. Should the Phase 2 profile be JSON only, or JSON plus a Parquet table? The
    proposal is JSON per operator, with CSV raw evidence; Parquet is a Phase 2
    choice.
-8. Is the proposed contamination rule (external PID >=5% SM in two consecutive
-   100 ms samples) acceptable, or should any nonzero external SM activity
-   reject a run?
 
-These questions do not block the design milestone; they must be resolved before
+Resolved by review: the contamination rule is no longer an open question. The
+normative rule is in `P1-M1-validation.md` section 3.3: an external compute PID
+with `sm >= 5%` **or** `mem >= 5%` in two consecutive monitor samples, a device
+`utilization.memory` rise of more than 10 percentage points above the pre-run
+baseline for two consecutive samples, an external memory change above 1 GiB,
+or an external process start/stop during measurement rejects the run. A single
+isolated threshold sample is flagged and rerun. The earlier `sm`-only wording
+is superseded and must not be implemented. No reviewer decision remains open on
+this baseline rule.
+
+Questions 1-7 do not block the design milestone; they must be resolved before
 the formal matrix.

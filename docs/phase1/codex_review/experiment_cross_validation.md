@@ -85,3 +85,25 @@ P1-M1.
 - Numerical correctness remains qualitative: no tolerance, test seed, or
   finite-output contract was found.
 - Experiments: none.
+
+## Stable Design Snapshot 2026-12-07T17:20:05+0800
+
+- HEAD and remote: `c08e03e03397623aa376e4f9197e938ac4551fcb`.
+- Commits inspected:
+  - `00036d1` - initial P1-M1 design;
+  - `01f422f` - accepted CR-M1-001 through CR-M1-008 corrections and reviewer
+    records;
+  - `c08e03e` - design-checkpoint status closure.
+- Worktree: only the four known untracked Phase 0 handoff artifacts.
+- P1-M1 documents and reviewer records are tracked and committed.
+- Manifest state: `files_in_progress=[]`, `incomplete_logs=[]`; design
+  documents complete.
+- No P1-M1 source implementation, configuration, run directory, Activity/PM
+  CSV, interference log, pilot, or matrix was found.
+- No median, p95, valid-window count, overhead ratio, or Activity composition
+  exists to recompute for P1-M1.
+- Current design hashes:
+  - `P1-M1-design.md`: `631d6f96361d979bc0b95a7756bbc7109270452cf6b9e478dfd2f2ffd2b36363`
+  - `P1-M1-workload-matrix.md`: `a093581225ecfaad3b2a03a527ca9555c78c7459af8c1ab25f1d75004dfd6d58`
+  - `P1-M1-metrics.md`: `f8f9e444b88c4ffa622c16c819f989fe7ca469b80f8ec515898fbd3e02d93491`
+  - `P1-M1-validation.md`: `66de1f6ce90fce01d03d60fe0d63db09f6ac3e603a5ac93857fd343641d723bc`

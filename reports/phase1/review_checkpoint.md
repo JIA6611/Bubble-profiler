@@ -61,6 +61,10 @@ The design milestone is not final until D8. Claude's status is provisional.
 - The Codex review records under `docs/phase1/codex_review/` are committed
   unchanged; they are not edited or deleted.
 - Review corrections committed at `01f422f` and pushed; remote head verified.
+- Codex Heartbeat #2 opened CR-M1-009 (P1, attention normalization),
+  CR-M1-010 (P1, correctness tolerance), and CR-M1-011 (P2, stale interference
+  open question). All three were accepted and corrected in design text; no
+  experiment was running, so none was paused.
 
 ## 5. Files Created or Modified This Checkpoint
 
@@ -76,7 +80,14 @@ Created:
 
 Modified:
 
-- `reports/phase1/findings.md` - F1-0018 through F1-0024, H1-H6.
+- `docs/phase1/P1-M1-design.md` - exact attention scaling, deterministic
+  correctness protocol, resolved interference question, metadata/profile fields.
+- `docs/phase1/P1-M1-workload-matrix.md` - scaling identity and correctness
+  command/tolerances per operator.
+- `docs/phase1/P1-M1-validation.md` - correctness gate, attention identity gate
+  V23, acceptance and failure handling.
+- `reports/phase1/findings.md` - F1-0018 through F1-0025, H1-H6; F1-0022
+  updated to the accepted `sm`/`mem` contamination rule.
 - `reports/phase1/agent_status.md`
 - `reports/phase1/review_checkpoint.md`
 - `reports/phase1/command_history.log`
@@ -98,6 +109,13 @@ Modified:
 - Verified the metric-file SHA256 and canonical metric-list SHA256 independently.
 - Corrected stream-ID, overlap, metric-identity, interference, missing-value,
   wall-time, Activity-decode, and control-record text; added no GPU work.
+- Read Codex Heartbeat #2 and CR-M1-009..011.
+- Defined `softmax(QK^T/sqrt(head_dim))V`, FP32 QK alpha, required
+  `score_scale`/`scale_stage` metadata, and the matching naive reference.
+- Defined deterministic LCG inputs, test shapes, FP32 stage-accurate reference,
+  per-case BF16 atol/rtol, finite checks, row-sum bound, forward/reverse
+  reduction sensitivity, bit-identical repeats, command, and exit codes.
+- Marked the contamination rule resolved and removed the stale SM-only question.
 
 No CUDA program, benchmark, Docker counter run, or experiment was executed.
 
@@ -142,6 +160,9 @@ not started.
 | CR-M1-006 total_wall | P2 | **ACCEPTED** | Relabeled as runner-measured, excluding final serialization; added driver `process_wall_ns`; V22. |
 | CR-M1-007 Activity parse gate | P2 | **ACCEPTED** | Added decode/callback error count requirement and zero-error gate to design/V6; implementation will expose it in stats/metadata. |
 | CR-M1-008 stale controls | P2 | **ACCEPTED** | Status, checkpoint, manifest, history, and findings are updated; design is committed and declared final for review. Snapshot predated completion. |
+| CR-M1-009 attention normalization | P1 | **ACCEPTED** | Attention identity is now `softmax(QK^T/sqrt(D))V`; QK uses FP32 `alpha=1/sqrt(D)` in the epilogue. `score_scale` and `scale_stage=qk_gemm_alpha` are required config/metadata fields checked against `head_dim`, included in the profile identity, and used by the naive reference. No attention pilot ran. |
+| CR-M1-010 correctness tolerance | P1 | **ACCEPTED** | Added design section 5.5: fixed LCG seeds/operand order/ranges, two GEMM cases, prefill/decode attention (causal if enabled), two MLP cases, stage-accurate FP32 reference, finite checks, BF16 atol/rtol table, row-sum bound, forward/reverse and three-repeat determinism checks, exact command and exit codes. `correctness.json` evidence is required. |
+| CR-M1-011 stale interference question | P2 | **ACCEPTED** | Replaced open question 8 with a resolved statement referencing validation section 3.3. Normative rule is external PID `sm >=5%` or `mem >=5%`, device memory-utilization +10 pp, >1 GiB external change, or process start/stop; SM-only wording is superseded. F1-0022 updated for consistency. |
 
 All responses are design corrections; none required a GPU rerun because no M1
 experiment has started. Status remains WATCH/PENDING until the next independent
@@ -157,7 +178,9 @@ heartbeat.
    features, forbidden claims.
 4. `docs/phase1/P1-M1-validation.md` - gates, interference, statistics,
    acceptance.
-5. `reports/phase1/findings.md` - F1-0018 through F1-0024, H1-H6.
+5. `docs/phase1/P1-M1-design.md` section 5.5 - objective correctness and
+   numerical acceptance, including attention scaling.
+6. `reports/phase1/findings.md` - F1-0018 through F1-0025, H1-H6.
 
 ## 12. Incomplete or Unverified
 
@@ -166,9 +189,11 @@ heartbeat.
 - No fused Attention library is installed; the unfused decision needs user
   confirmation or approval for a separate installation.
 - The workload matrix planning durations are unverified hypotheses.
-- Open questions in `P1-M1-design.md` section 12 remain for Codex/user.
-- Design commit `00036d1` and review-correction commit `01f422f` are pushed
-  and verified. The correction changes design text only; no experiment ran.
+- Open questions 1-7 in `P1-M1-design.md` section 12 remain for Codex/user;
+  question 8 is resolved.
+- Design commit `00036d1`, review-correction commit `01f422f`, and status
+  closure `c08e03e` are pushed and verified. CR-M1-009..011 corrections are in
+  this commit and change design text only; no experiment ran.
 - Re-review of the corrected design is pending; no design verdict is claimed.
 
 ## 13. Snapshot Metadata
@@ -176,7 +201,7 @@ heartbeat.
 - Timestamp: 2026-12-07 (Asia/Shanghai)
 - Branch: `phase1/operator-microbench`
 - Base HEAD: `36ad8b4`
-- HEAD: `01f422f`; design `00036d1` plus review corrections `01f422f`
+- HEAD: `c08e03e` plus this CR-M1-009..011 correction commit (pending push)
 - Working tree: this status-closure commit only; Phase 0 handoff files remain
   intentionally untracked
 - Manifest: `reports/phase1/review_manifest.json`

@@ -282,11 +282,14 @@ Evidence: `docs/phase1/P1-M1-design.md` sections 5 and 6;
 
 The M0.5 co-tenant incident requires per-run interference evidence. M1 records
 pre/during/post GPU state and per-process utilization, rejects a run when an
-external PID shows >=5% SM in two consecutive monitor samples (or equivalent
-tenant changes), retains rejected runs, and reruns under a documented rule. A
-cell with more than 20% contaminated runs is paused and may be reported
-BLOCKED. No clock locking is used. The threshold is a design choice, not a
-hardware fact, and must be frozen before the formal matrix.
+external PID shows `sm >= 5%` **or** `mem >= 5%` in two consecutive monitor
+samples, or when device `utilization.memory` rises more than 10 percentage
+points above baseline for two consecutive samples, or when external memory use
+changes by more than 1 GiB (or an external process starts/stops) during
+measurement. A single isolated threshold sample is flagged and rerun. Rejected
+runs are retained. A cell with more than 20% contaminated runs is paused and
+may be reported BLOCKED. No clock locking is used. The thresholds are design
+choices, not hardware facts, and must be frozen before the formal matrix.
 
 Evidence: F1-0014, `reports/phase1/final_p1_m0_report.md` limitations;
 `docs/phase1/P1-M1-validation.md` section 3.
@@ -313,6 +316,24 @@ Milestone status is pending independent Codex review and user acceptance.
 
 Evidence: this commit; `reports/phase1/agent_status.md`,
 `reports/phase1/review_checkpoint.md`.
+
+## F1-0025 | 2026-12-07 | VERIFIED
+
+The M1 attention identity is now exact and testable:
+`softmax(Q K^T / sqrt(head_dim)) V`, with `alpha = 1/sqrt(D)` applied in the QK
+GEMM FP32 epilogue. `score_scale` and `scale_stage=qk_gemm_alpha` are required
+config/metadata fields checked against `head_dim`; the naive reference applies
+the same scale. Correctness acceptance is objective: fixed LCG inputs and
+operand order, two GEMM cases, prefill/decode attention (plus causal if
+enabled), two MLP cases, an FP32 stage-accurate reference, finite-output checks,
+per-case BF16 `atol`/`rtol`, a softmax row-sum bound, and bit-identical repeats.
+The test command exits 0 only on full pass; no pilot may start before that.
+This resolves CR-M1-009/010 and makes the stale `sm`-only contamination wording
+in F1-0022 consistent with the accepted `sm`/`mem` rule (CR-M1-011).
+
+Evidence: `docs/phase1/P1-M1-design.md` sections 5.2, 5.5, 6, 8.3;
+`docs/phase1/P1-M1-workload-matrix.md` sections 3 and 8;
+`docs/phase1/P1-M1-validation.md` V3/V23/A3.
 
 ## P1-M1 Planning Hypotheses (unverified)
 
