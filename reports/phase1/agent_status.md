@@ -108,14 +108,15 @@ independent review.
 - Co-tenant GPU activity requires per-run monitoring and rejection rules.
 
 ## Latest Milestone Commit
-P1-M1 design at `00036d1`; review corrections at `01f422f`; status closure at
-`c08e03e`; CR-M1-009..011 corrections at `15ce776`
-(`phase1(design): resolve attention identity and correctness review`). The
-latest commit changes design and control text only.
+P1-M1 implementation at `dab0f5c`
+(`phase1(m1): implement operator workloads and correctness harness`). It adds
+the operator workloads, correctness harness, schema v2 metadata, 40 pilot
+configs, driver, monitor, validator, profile builder, and the BLOCKED pilot
+preflight record. No performance run occurred.
 
 ## Latest Push Status
-`origin/phase1/operator-microbench` = `15ce776`; verified with
-`git ls-remote`.
+`origin/phase1/operator-microbench` = `dab0f5c`; push succeeded and will be
+re-verified with `git ls-remote`.
 
 ## Next Actions
 1. Record the implementation commit and push it.

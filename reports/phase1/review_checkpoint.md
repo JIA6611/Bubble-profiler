@@ -294,3 +294,19 @@ claim.
   labeled `cublas_batched_unfused`.
 - The low-grid Tiny baseline is expected to have low kernel-resolution PM
   alignment; that limitation will be recorded, not hidden.
+
+## 15. Snapshot After Implementation Commit
+
+- Timestamp: 2026-12-07 (Asia/Shanghai)
+- Branch: `phase1/operator-microbench`
+- Implementation HEAD: `dab0f5c`
+  (`phase1(m1): implement operator workloads and correctness harness`)
+- Remote: pushed `bf99f4d..dab0f5c`; re-verify with `git ls-remote`.
+- Correctness: exit 0, `reports/phase1/correctness.json` `overall=PASS`.
+- Config tests: 18/18 hand cases and 40/40 generated pilot configs pass.
+- Pilot: **NOT RUN** - external `VLLM::EngineCore` pid 3181766 at 95% SM;
+  preflight exit 3; evidence under
+  `data/phase1/operator_matrix/pilot/20261207T093550Z/`.
+- Working tree after this status closure: only the four intentionally
+  untracked Phase 0 handoff files remain.
+- Verdict: **IMPLEMENTATION PRESENT; EXPERIMENTS BLOCKED** - not PASS.

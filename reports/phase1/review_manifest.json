@@ -5482,8 +5482,8 @@
       "status": "complete"
     },
     "reports/phase1/agent_status.md": {
-      "sha256": "3349974a684528f8708b424b37f219bd4d0242b861fe9dea9ba40b12b7ee64d8",
-      "size_bytes": 6614,
+      "sha256": "dd2557ccb955f7ab2b44e7a367f102605fbd75dc6ce852cbdfa0cb17ff05674c",
+      "size_bytes": 6697,
       "status": "complete"
     },
     "reports/phase1/command_history.log": {
@@ -5552,8 +5552,8 @@
       "status": "complete"
     },
     "reports/phase1/review_checkpoint.md": {
-      "sha256": "c2bef55a04b24e5245149f312a76cd9ada05884ead26d39262414b09f1d9b839",
-      "size_bytes": 17469,
+      "sha256": "d8f546c7660f1fd4b3f193afcb1ae1a071f53db90917e656876715d4d0f4af93",
+      "size_bytes": 18262,
       "status": "complete"
     },
     "scripts/phase1/analyze_matrix.py": {
@@ -5723,9 +5723,9 @@
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-07T17:37:20+08:00",
-  "head_commit": "bf99f4d3bf2651f2aeb852b3433fd329ef7512e9",
-  "head_subject": "phase1(status): record CR-M1-009..011 correction commit",
+  "generated_at": "2026-12-07T17:37:53+08:00",
+  "head_commit": "dab0f5c7e965b6f950e601545ee5139105fe9b65",
+  "head_subject": "phase1(m1): implement operator workloads and correctness harness",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],
