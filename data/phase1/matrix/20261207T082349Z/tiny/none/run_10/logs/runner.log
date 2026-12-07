@@ -1,0 +1,7 @@
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10970344
+status=OK total_wall_ns=307659507

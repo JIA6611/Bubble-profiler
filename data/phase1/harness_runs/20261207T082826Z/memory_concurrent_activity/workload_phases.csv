@@ -1,0 +1,8 @@
+run_id,phase_id,workload_name,start_timestamp_ns,end_timestamp_ns,execution_mode,stream_id,phase_type
+"memory_concurrent_activity_001",0,"memory",1796632106988270238,1796632107172397998,"concurrent",-1,"setup"
+"memory_concurrent_activity_001",1,"memory",1796632107172398974,1796632107174593670,"concurrent",-1,"allocation"
+"memory_concurrent_activity_001",2,"memory",1796632107174621750,1796632107174943559,"concurrent",-1,"initialization"
+"memory_concurrent_activity_001",3,"memory",1796632107174943719,1796632107194888544,"concurrent",-1,"warmup"
+"memory_concurrent_activity_001",4,"memory",1796632107194889824,1796632107258602344,"concurrent",-1,"measurement"
+"memory_concurrent_activity_001",5,"memory",1796632107258613944,1796632107258861849,"concurrent",-1,"collection"
+"memory_concurrent_activity_001",6,"memory",1796632107258862009,1796632107259762684,"concurrent",-1,"cleanup"

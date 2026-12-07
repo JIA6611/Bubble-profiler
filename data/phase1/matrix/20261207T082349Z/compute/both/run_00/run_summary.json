@@ -1,0 +1,12 @@
+{
+  "schema": "bubblescope.run_summary.v1",
+  "status": "OK",
+  "run_id": "compute_both_matrix",
+  "profiling_mode": "both",
+  "timings_ns": {"setup": 183198368, "allocation": 4618970, "initialization": 660882, "warmup": 430914045, "measurement": 12215099, "pm_init": 270896544, "pm_start": 1331811, "pm_stop": 2458709, "pm_decode": 2714630, "pm_csv_write": 975394, "pm_teardown": 15087089, "activity_flush": 730690, "activity_csv_write": 36176, "total_wall": 656775275},
+  "measurement_phase": {"start_ns": 1796631832634299049, "end_ns": 1796631832646514148, "duration_ns": 12215099},
+  "activity": {"enabled": true, "buffers_completed": 2, "records": 378, "csv_rows": 378, "dropped_records": 0, "distinct_streams": 1, "span": 287073242},
+  "pm": {"enabled": true, "status": "ok", "samples": 129, "populated_samples": 129, "total_samples": 10000, "overflow": false, "config_passes": 1, "trigger": "time", "interval_ns": 100000, "valid_samples": 121, "boundary_samples": 2, "outside_samples": 5, "startup_anomaly_samples": 1},
+  "workload": {"type": "compute", "blocks": 256, "threads": 256, "bytes_allocated": 134217728, "elements": 33554432, "repetitions": 375, "per_launch_ns_estimate": 32573.6},
+  "error": null
+}

@@ -404,7 +404,7 @@ bool load_config(const std::string& path, Config* config, std::string* error) {
     return false;
   }
 
-  if (!get_optional_int(root, "warmup_iterations", 10, 0, 10000, &value, error)) {
+  if (!get_optional_int(root, "warmup_iterations", 10, 0, 100000, &value, error)) {
     return false;
   }
   config->warmup_iterations = static_cast<int>(value);

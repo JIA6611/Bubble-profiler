@@ -1,0 +1,8 @@
+run_id,phase_id,workload_name,start_timestamp_ns,end_timestamp_ns,execution_mode,stream_id,phase_type
+"memory_activity_matrix",0,"memory",1796631833317463726,1796631833501596448,"serial",-1,"setup"
+"memory_activity_matrix",1,"memory",1796631833501597312,1796631833502373650,"serial",-1,"allocation"
+"memory_activity_matrix",2,"memory",1796631833502397762,1796631833502536370,"serial",-1,"initialization"
+"memory_activity_matrix",3,"memory",1796631833502536402,1796631833610103837,"serial",-1,"warmup"
+"memory_activity_matrix",4,"memory",1796631833610105405,1796631833622242023,"serial",-1,"measurement"
+"memory_activity_matrix",5,"memory",1796631833622250391,1796631833622615240,"serial",-1,"collection"
+"memory_activity_matrix",6,"memory",1796631833622616344,1796631833623195162,"serial",-1,"cleanup"

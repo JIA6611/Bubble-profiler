@@ -192,8 +192,10 @@ Details: `reports/phase1/findings.md`.
 ## 7. Limitations
 
 - PM sampling is device-level. A sample is never attributed to one kernel.
-- `l1tex__t_sector_hit_rate.pct` and `gpc__cgas_active_realtime.avg` remain
-  always-zero on GB10 and must not be used in interpretation.
+- `l1tex__t_sector_hit_rate.pct` and `gpc__cgas_active_realtime.avg` are
+  excluded from interpretation. They read zero in this M0.4 compute/tiny
+  evidence; M0.5 later observed a nonzero `l1tex` value for the memory
+  workload, so "always zero" is workload-dependent and the exclusion remains.
 - The exploratory tensor metric is retained raw only.
 - The startup sample's raw values are meaningless and are excluded by status.
 - No `dram__*` metric exists on GB10; L1TEX/LTS are cache traffic, not DRAM

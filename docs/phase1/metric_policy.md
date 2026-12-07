@@ -36,16 +36,20 @@ These are the primary Phase 1 signals. `sm__cycles_active/elapsed` describe SM
 activity, `gpu__time_duration.sum` is the sampling window duration, and the LTS
 pair describes cache traffic and hit behavior.
 
-### 2.2 Excluded metrics (always zero on GB10)
+### 2.2 Excluded metrics
 
 ```text
 l1tex__t_sector_hit_rate.pct
 gpc__cgas_active_realtime.avg
 ```
 
-Phase 0 measured these as zero in every sample. They may be retained in the raw
-CSV for traceability but must not be used in any resource interpretation,
-plot, ratio, or claim.
+Phase 0 measured these as zero in every sample. The M0.5 matrix confirms
+`gpc__cgas_active_realtime.avg` stays zero, but
+`l1tex__t_sector_hit_rate.pct` read a nonzero median (~49%) for the memory
+workload while staying zero for compute and tiny. The metric remains excluded:
+the observation is recorded raw, but no resource interpretation, plot, ratio,
+or claim may use it until its semantics on GB10 are validated separately.
+All excluded metrics may be retained in the raw CSV for traceability.
 
 `l1tex__t_sectors.sum` and `l1tex__t_sectors_lookup_miss.sum` are valid
 counters and may be reported as L1TEX traffic and lookup-miss counts. They are
@@ -83,7 +87,7 @@ A PM sample is usable for phase statistics only when:
 
 1. `valid_status == valid` (the full evaluation window is inside the
    measurement phase), and
-2. its metric value is not one of the always-zero excluded metrics, and
+2. its metric is not one of the excluded metrics in section 2.2, and
 3. the run is `status == OK` with `pm.status == ok` and `pm.overflow == false`.
 
 The first sample of a run may start far before the epoch-consistent timeline

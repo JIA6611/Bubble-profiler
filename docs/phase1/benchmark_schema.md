@@ -56,7 +56,7 @@ are related by the Phase 0 calibration.
 | `run_id` | string | yes | Unique run identifier; used in every CSV row. |
 | `workload` | object | yes | Workload type and parameters. |
 | `execution` | object | yes | Stream count and mode. |
-| `warmup_iterations` | int | yes | Warm-up launches before instrumentation starts. |
+| `warmup_iterations` | int | yes | Warm-up launches before instrumentation starts; accepted range 0..100000. Large values are used to stabilize clocks in the M0.5 matrix. |
 | `repetitions` | int | yes | Measurement launches. `0` enables automatic calibration. |
 | `phase_target_ms` | number | no | Target measurement duration when `repetitions == 0` (default 15.0). |
 | `instrumentation` | object | yes | `activity` and `pm_sampling` booleans. |

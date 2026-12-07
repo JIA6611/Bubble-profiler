@@ -1,0 +1,9 @@
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12086826
+pm: status=ok samples=128 valid=120 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=604615806

@@ -1,0 +1,9 @@
+BubbleScope Phase 1 runner
+run_id=compute_auto_calibration_001 benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+calibration: attempt=1 launches=520 elapsed_ns=14904983 per_launch_ns=28663 adjusted=523
+calibration: probe_launches=20 per_launch_ns=28663 reps=520
+post-enable warmup flush: 1672006 ns
+warmup complete: iterations=10
+measurement: reps=520 duration_ns=16463644
+status=OK total_wall_ns=237446722

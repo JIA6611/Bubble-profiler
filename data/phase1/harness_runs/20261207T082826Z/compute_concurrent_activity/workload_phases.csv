@@ -1,0 +1,8 @@
+run_id,phase_id,workload_name,start_timestamp_ns,end_timestamp_ns,execution_mode,stream_id,phase_type
+"compute_concurrent_activity_001",0,"compute",1796632106682772099,1796632106869155115,"concurrent",-1,"setup"
+"compute_concurrent_activity_001",1,"compute",1796632106869156363,1796632106871330579,"concurrent",-1,"allocation"
+"compute_concurrent_activity_001",2,"compute",1796632106871362675,1796632106871685765,"concurrent",-1,"initialization"
+"compute_concurrent_activity_001",3,"compute",1796632106871685845,1796632106882864893,"concurrent",-1,"warmup"
+"compute_concurrent_activity_001",4,"compute",1796632106882865869,1796632106888592130,"concurrent",-1,"measurement"
+"compute_concurrent_activity_001",5,"compute",1796632106888599026,1796632106889103252,"concurrent",-1,"collection"
+"compute_concurrent_activity_001",6,"compute",1796632106889103380,1796632106889992791,"concurrent",-1,"cleanup"

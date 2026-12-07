@@ -1,0 +1,10 @@
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 722529 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=14911697
+pm: status=ok samples=156 valid=148 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=624036008

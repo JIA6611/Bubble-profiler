@@ -47,8 +47,9 @@ Carried Phase 0 constraints remain in force for Phase 1:
 
 - PM Sampling is device-level; no per-kernel attribution under concurrency.
 - GB10 has no `dram__*` PM metrics; L1TEX/LTS are cache-traffic signals only.
-- `l1tex__t_sector_hit_rate.pct` and `gpc__cgas_active_realtime.avg` are always
-  zero and are excluded from semantics.
+- `l1tex__t_sector_hit_rate.pct` and `gpc__cgas_active_realtime.avg` are
+  excluded from semantics; M0.5 later found the l1tex metric nonzero for the
+  memory workload (see F1-0017).
 - PM sample 0 may show a startup anomaly; boundary samples are not attributed.
 - Nsight Compute counter collection is unusable in this environment.
 
@@ -170,3 +171,52 @@ overflow, and trigger `time` under the authorized privileged Docker route.
 
 Evidence: `data/phase1/pm_validation/20261207T081632Z/blocked/` and `root/`;
 `reports/phase1/logs/pm_validation.log`.
+
+## F1-0014 | 2026-12-07 | VERIFIED
+
+Fixed-repetition overhead comparisons need a sustained, identical warm-up
+across modes. With only 10 warm-up launches, the first matrix attempt
+(`data/phase1/matrix/20261207T082140Z`, retained outside the repository)
+produced 2x slower first iterations and unstable phase durations; a second
+matrix run with 5000/1000/50000 warm-up launches (compute/memory/tiny) was
+stable across all 14 iterations. Warm-up counts are now part of the matrix
+configs and are identical for the four instrumentation modes.
+
+Evidence: `reports/phase1/matrix_results.md`,
+`data/phase1/matrix/20261207T082349Z/matrix_summary.json`.
+
+## F1-0015 | 2026-12-07 | VERIFIED
+
+At fixed workload volume, PM Sampling does not materially inflate the measured
+enqueue phase (medians 0.95-0.97x `none`), but it does not remove cost: PM
+initialization, start, stop, decode, evaluation, CSV write, and teardown add
+about 19-24 ms of collection time and roughly double total process wall
+(1.84-2.10x). Activity alone adds 1.06-1.07x wall, except the launch-bound tiny
+workload where the measured phase itself grows 1.46x. The cost is therefore
+concentrated in collector lifecycle and, for tiny kernels, Activity record
+pressure, not in a uniform slowdown of the measured loop.
+
+Evidence: `reports/phase1/matrix_results.md` sections 2-4.
+
+## F1-0016 | 2026-12-07 | VERIFIED
+
+`aligned_trace.csv` is derivable only when Activity and PM run together. For
+`both` runs the row count equals valid PM samples in every case (compute 1618,
+memory 1748, tiny 2062). Most 100 us samples are `boundary` alignments because
+the sample window spans multiple kernels; `inside_kernel` occurs only when one
+kernel fully contains the window (compute 28, memory 67, tiny 0). No sample is
+attributed to a single kernel; every row carries `attribution_scope=device_level`.
+`pm`-only runs have no Activity records and no aligned trace is fabricated.
+
+Evidence: `data/phase1/matrix/20261207T082349Z/*/both/run_*/aligned_trace.csv`.
+
+## F1-0017 | 2026-12-07 | VERIFIED
+
+The M0.1 exclusion of `l1tex__t_sector_hit_rate.pct` as "always zero" is
+workload-dependent. In the M0.5 matrix it remained zero for compute and tiny
+but read a median around 49% for the memory workload;
+`gpc__cgas_active_realtime.avg` stayed zero everywhere. The metric remains
+excluded from interpretation under the metric policy until its GB10 semantics
+are separately validated.
+
+Evidence: `reports/phase1/matrix_results.md` PM metric table.

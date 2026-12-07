@@ -1,0 +1,8 @@
+run_id,phase_id,workload_name,start_timestamp_ns,end_timestamp_ns,execution_mode,stream_id,phase_type
+"tiny_activity_matrix",0,"tiny",1796631869496677931,1796631869680279804,"serial",-1,"setup"
+"tiny_activity_matrix",1,"tiny",1796631869680280780,1796631869680494701,"serial",-1,"allocation"
+"tiny_activity_matrix",2,"tiny",1796631869680514109,1796631869680533693,"serial",-1,"initialization"
+"tiny_activity_matrix",3,"tiny",1796631869680533741,1796631869802877257,"serial",-1,"warmup"
+"tiny_activity_matrix",4,"tiny",1796631869802878681,1796631869818739372,"serial",-1,"measurement"
+"tiny_activity_matrix",5,"tiny",1796631869818750796,1796631869821964019,"serial",-1,"collection"
+"tiny_activity_matrix",6,"tiny",1796631869821965683,1796631869822216179,"serial",-1,"cleanup"

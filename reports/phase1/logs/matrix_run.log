@@ -1,0 +1,1602 @@
+# overhead matrix
+timestamp_utc=2026-12-07T08:23:49Z
+out_root=/home/zyx/projects/Bubble-profiler/data/phase1/matrix/20261207T082349Z
+iterations=14
+commit=41e97b62184f647bb7fe67560261ba831eba6a68 dirty=true
+branch=phase1/operator-microbench
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11905018
+status=OK total_wall_ns=358125614
+PASS iter=0 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 887634 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12708844
+status=OK total_wall_ns=371161131
+PASS iter=0 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10962056
+pm: status=ok samples=116 valid=108 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=655463896
+PASS iter=0 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 993522 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12215099
+pm: status=ok samples=129 valid=121 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=656775275
+PASS iter=0 compute/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12714972
+status=OK total_wall_ns=301489859
+PASS iter=0 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 687714 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12136618
+status=OK total_wall_ns=305814093
+PASS iter=0 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12239851
+pm: status=ok samples=129 valid=121 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=600525665
+PASS iter=0 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 1174547 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12913452
+pm: status=ok samples=136 valid=128 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=606749757
+PASS iter=0 memory/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10517159
+status=OK total_wall_ns=307547744
+PASS iter=0 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 844914 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=15369841
+status=OK total_wall_ns=323150898
+PASS iter=0 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10448599
+pm: status=ok samples=111 valid=103 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=604736810
+PASS iter=0 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 858578 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=14904289
+pm: status=ok samples=156 valid=148 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=614864176
+PASS iter=0 tiny/both
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 804818 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=13107852
+status=OK total_wall_ns=310282262
+PASS iter=1 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11243561
+pm: status=ok samples=119 valid=111 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=589890825
+PASS iter=1 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 660690 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=13223917
+pm: status=ok samples=139 valid=131 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=606107692
+PASS iter=1 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11501609
+status=OK total_wall_ns=289082296
+PASS iter=1 memory/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 639537 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=13282589
+status=OK total_wall_ns=320934894
+PASS iter=1 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10623287
+pm: status=ok samples=113 valid=105 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=611127400
+PASS iter=1 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 902754 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=14267072
+pm: status=ok samples=162 valid=141 boundary=2 outside=18 startup=1 overflow=false
+status=OK total_wall_ns=609836677
+PASS iter=1 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10262423
+status=OK total_wall_ns=299792991
+PASS iter=1 tiny/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 1045395 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12512715
+status=OK total_wall_ns=362137384
+PASS iter=1 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11591402
+pm: status=ok samples=122 valid=115 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=657615821
+PASS iter=1 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 977154 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12737100
+pm: status=ok samples=134 valid=126 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=669806440
+PASS iter=1 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11406633
+status=OK total_wall_ns=357491918
+PASS iter=1 compute/none
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10470199
+pm: status=ok samples=111 valid=103 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=603204887
+PASS iter=2 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 770402 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=14824384
+pm: status=ok samples=155 valid=147 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=630538227
+PASS iter=2 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10971624
+status=OK total_wall_ns=304150153
+PASS iter=2 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 724546 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16221219
+status=OK total_wall_ns=324548854
+PASS iter=2 tiny/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10891944
+pm: status=ok samples=115 valid=108 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=656354571
+PASS iter=2 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 1189810 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12215483
+pm: status=ok samples=129 valid=121 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=674481299
+PASS iter=2 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10750712
+status=OK total_wall_ns=356702700
+PASS iter=2 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 898450 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=13352829
+status=OK total_wall_ns=377262505
+PASS iter=2 compute/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11805690
+pm: status=ok samples=124 valid=117 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=607014608
+PASS iter=2 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 770882 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=10903367
+pm: status=ok samples=116 valid=108 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=599810496
+PASS iter=2 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=10764279
+status=OK total_wall_ns=284404910
+PASS iter=2 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 1238291 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12060170
+status=OK total_wall_ns=301621732
+PASS iter=2 memory/activity
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 714049 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12531452
+pm: status=ok samples=132 valid=124 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=647094952
+PASS iter=3 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10752823
+status=OK total_wall_ns=351740018
+PASS iter=3 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 775762 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12536107
+status=OK total_wall_ns=380246719
+PASS iter=3 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11381017
+pm: status=ok samples=120 valid=113 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=665143631
+PASS iter=3 compute/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 996914 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12572540
+pm: status=ok samples=132 valid=124 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=612245580
+PASS iter=3 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12451004
+status=OK total_wall_ns=291547198
+PASS iter=3 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 751153 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11951771
+status=OK total_wall_ns=310971560
+PASS iter=3 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12247131
+pm: status=ok samples=129 valid=121 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=598214813
+PASS iter=3 memory/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 921570 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=13324845
+pm: status=ok samples=140 valid=132 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=612019739
+PASS iter=3 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10819928
+status=OK total_wall_ns=300895202
+PASS iter=3 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 1257299 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=14535968
+status=OK total_wall_ns=342350845
+PASS iter=3 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=11156857
+pm: status=ok samples=118 valid=110 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=615867364
+PASS iter=3 tiny/pm
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12328475
+status=OK total_wall_ns=291343582
+PASS iter=4 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 602833 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11918475
+status=OK total_wall_ns=315246738
+PASS iter=4 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=10764423
+pm: status=ok samples=114 valid=106 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=604202427
+PASS iter=4 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 1058051 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12224218
+pm: status=ok samples=129 valid=121 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=601925989
+PASS iter=4 memory/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10376407
+status=OK total_wall_ns=307569617
+PASS iter=4 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 648050 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=15860691
+status=OK total_wall_ns=325637209
+PASS iter=4 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10469031
+pm: status=ok samples=111 valid=103 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=592724385
+PASS iter=4 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 880530 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16172067
+pm: status=ok samples=169 valid=161 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=616320598
+PASS iter=4 tiny/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11021272
+status=OK total_wall_ns=343265887
+PASS iter=4 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 610945 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12478875
+status=OK total_wall_ns=373555346
+PASS iter=4 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10902535
+pm: status=ok samples=115 valid=108 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=652961621
+PASS iter=4 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 656914 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11972426
+pm: status=ok samples=126 valid=118 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=645828662
+PASS iter=4 compute/both
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 939682 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=12988668
+status=OK total_wall_ns=312317820
+PASS iter=5 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10541719
+pm: status=ok samples=112 valid=104 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=602141990
+PASS iter=5 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 905554 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=14382096
+pm: status=ok samples=150 valid=143 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=611241898
+PASS iter=5 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10814584
+status=OK total_wall_ns=302102710
+PASS iter=5 tiny/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 618609 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12255611
+status=OK total_wall_ns=367305797
+PASS iter=5 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11022952
+pm: status=ok samples=141 valid=109 boundary=2 outside=29 startup=1 overflow=false
+status=OK total_wall_ns=656117676
+PASS iter=5 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 880978 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12014346
+pm: status=ok samples=127 valid=119 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=656634510
+PASS iter=5 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11084921
+status=OK total_wall_ns=357762080
+PASS iter=5 compute/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 812562 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12487211
+status=OK total_wall_ns=311988443
+PASS iter=5 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=10746855
+pm: status=ok samples=114 valid=106 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=598669423
+PASS iter=5 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 767729 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12518780
+pm: status=ok samples=132 valid=124 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=601301637
+PASS iter=5 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=10734247
+status=OK total_wall_ns=294794918
+PASS iter=5 memory/none
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10975976
+pm: status=ok samples=116 valid=109 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=659677061
+PASS iter=6 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 832034 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12022795
+pm: status=ok samples=127 valid=119 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=665551202
+PASS iter=6 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12108826
+status=OK total_wall_ns=360711942
+PASS iter=6 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 961778 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12552075
+status=OK total_wall_ns=387836930
+PASS iter=6 compute/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12133194
+pm: status=ok samples=128 valid=120 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=591395520
+PASS iter=6 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 937714 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12934732
+pm: status=ok samples=136 valid=128 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=623976839
+PASS iter=6 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11755626
+status=OK total_wall_ns=292108832
+PASS iter=6 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 795826 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12943196
+status=OK total_wall_ns=322834356
+PASS iter=6 memory/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=11063817
+pm: status=ok samples=117 valid=109 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=614350130
+PASS iter=6 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 950850 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16054691
+pm: status=ok samples=168 valid=159 boundary=2 outside=6 startup=1 overflow=false
+status=OK total_wall_ns=624237560
+PASS iter=6 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10957768
+status=OK total_wall_ns=310660681
+PASS iter=6 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 696737 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16030579
+status=OK total_wall_ns=323495365
+PASS iter=6 tiny/activity
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 888146 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12459627
+pm: status=ok samples=131 valid=123 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=618421579
+PASS iter=7 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12938604
+status=OK total_wall_ns=298105213
+PASS iter=7 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 621522 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=13084604
+status=OK total_wall_ns=316178197
+PASS iter=7 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=10699880
+pm: status=ok samples=113 valid=106 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=602366217
+PASS iter=7 memory/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 1003586 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=13768750
+pm: status=ok samples=144 valid=136 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=619911198
+PASS iter=7 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10965720
+status=OK total_wall_ns=306712384
+PASS iter=7 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 652914 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16249203
+status=OK total_wall_ns=327443821
+PASS iter=7 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10522295
+pm: status=ok samples=112 valid=104 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=595652249
+PASS iter=7 tiny/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 874482 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=13095500
+pm: status=ok samples=138 valid=130 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=666672070
+PASS iter=7 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11811594
+status=OK total_wall_ns=365231232
+PASS iter=7 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 774002 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12326715
+status=OK total_wall_ns=380191681
+PASS iter=7 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11711834
+pm: status=ok samples=123 valid=116 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=663953168
+PASS iter=7 compute/pm
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10968744
+status=OK total_wall_ns=309446934
+PASS iter=8 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 679441 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=17363974
+status=OK total_wall_ns=332196872
+PASS iter=8 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10546935
+pm: status=ok samples=112 valid=104 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=610310987
+PASS iter=8 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 722529 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=14911697
+pm: status=ok samples=156 valid=148 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=624036008
+PASS iter=8 tiny/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10749672
+status=OK total_wall_ns=353036054
+PASS iter=8 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 1269779 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=13185421
+status=OK total_wall_ns=377581452
+PASS iter=8 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11915082
+pm: status=ok samples=153 valid=118 boundary=2 outside=32 startup=1 overflow=false
+status=OK total_wall_ns=660865401
+PASS iter=8 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 1841028 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=22770546
+pm: status=ok samples=244 valid=226 boundary=2 outside=15 startup=1 overflow=false
+status=OK total_wall_ns=881079484
+PASS iter=8 compute/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12205531
+status=OK total_wall_ns=424929972
+PASS iter=8 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 672449 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12323275
+status=OK total_wall_ns=309140758
+PASS iter=8 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12086826
+pm: status=ok samples=128 valid=120 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=604615806
+PASS iter=8 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 1082147 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11910234
+pm: status=ok samples=126 valid=118 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=599682355
+PASS iter=8 memory/both
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 847378 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12931740
+status=OK total_wall_ns=366890821
+PASS iter=9 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10961880
+pm: status=ok samples=116 valid=108 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=661940924
+PASS iter=9 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 1333699 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12630556
+pm: status=ok samples=133 valid=125 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=658298916
+PASS iter=9 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12093659
+status=OK total_wall_ns=363772702
+PASS iter=9 compute/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 746034 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12936444
+status=OK total_wall_ns=313209567
+PASS iter=9 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11068168
+pm: status=ok samples=117 valid=109 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=590336032
+PASS iter=9 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 998146 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=13598909
+pm: status=ok samples=142 valid=135 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=606801732
+PASS iter=9 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12004250
+status=OK total_wall_ns=297629501
+PASS iter=9 memory/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 1246595 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16116276
+status=OK total_wall_ns=334765103
+PASS iter=9 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=11064680
+pm: status=ok samples=125 valid=109 boundary=2 outside=13 startup=1 overflow=false
+status=OK total_wall_ns=601635784
+PASS iter=9 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 786274 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=15828819
+pm: status=ok samples=165 valid=157 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=611224685
+PASS iter=9 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10970728
+status=OK total_wall_ns=320923248
+PASS iter=9 tiny/none
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=9528277
+pm: status=ok samples=102 valid=94 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=579390615
+PASS iter=10 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 1000947 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=13027324
+pm: status=ok samples=137 valid=129 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=616650153
+PASS iter=10 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12049787
+status=OK total_wall_ns=293274660
+PASS iter=10 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 986898 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12254667
+status=OK total_wall_ns=327080302
+PASS iter=10 memory/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10497415
+pm: status=ok samples=111 valid=104 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=599518516
+PASS iter=10 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 1096722 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=13217213
+pm: status=ok samples=139 valid=131 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=642215138
+PASS iter=10 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10970344
+status=OK total_wall_ns=307659507
+PASS iter=10 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 1010275 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=15613282
+status=OK total_wall_ns=334398846
+PASS iter=10 tiny/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11367833
+pm: status=ok samples=120 valid=112 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=653716059
+PASS iter=10 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 805154 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=13193789
+pm: status=ok samples=138 valid=131 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=670018542
+PASS iter=10 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11846906
+status=OK total_wall_ns=363708719
+PASS iter=10 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 1021715 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12437115
+status=OK total_wall_ns=378111502
+PASS iter=10 compute/activity
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 609409 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16442356
+pm: status=ok samples=172 valid=163 boundary=2 outside=6 startup=1 overflow=false
+status=OK total_wall_ns=631473290
+PASS iter=11 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10974888
+status=OK total_wall_ns=310584746
+PASS iter=11 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 651105 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16266036
+status=OK total_wall_ns=329903668
+PASS iter=11 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=11416889
+pm: status=ok samples=120 valid=113 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=616862907
+PASS iter=11 tiny/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 831185 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=13358782
+pm: status=ok samples=141 valid=132 boundary=2 outside=6 startup=1 overflow=false
+status=OK total_wall_ns=666453608
+PASS iter=11 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12253547
+status=OK total_wall_ns=357577377
+PASS iter=11 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 693841 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=13515998
+status=OK total_wall_ns=379995426
+PASS iter=11 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11682697
+pm: status=ok samples=123 valid=116 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=681720265
+PASS iter=11 compute/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 791777 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11709594
+pm: status=ok samples=124 valid=116 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=617541932
+PASS iter=11 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12875644
+status=OK total_wall_ns=297808702
+PASS iter=11 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 713057 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11888890
+status=OK total_wall_ns=304886301
+PASS iter=11 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12692924
+pm: status=ok samples=134 valid=126 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=582364894
+PASS iter=11 memory/pm
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11057720
+status=OK total_wall_ns=351860357
+PASS iter=12 compute/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 925202 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12645356
+status=OK total_wall_ns=378401343
+PASS iter=12 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10904456
+pm: status=ok samples=116 valid=108 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=669301486
+PASS iter=12 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 868530 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12579564
+pm: status=ok samples=133 valid=125 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=663848178
+PASS iter=12 compute/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11519690
+status=OK total_wall_ns=288378890
+PASS iter=12 memory/none
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 1011954 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12532748
+status=OK total_wall_ns=320388240
+PASS iter=12 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=10734119
+pm: status=ok samples=114 valid=106 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=595796844
+PASS iter=12 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 698529 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=13890687
+pm: status=ok samples=146 valid=138 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=616874251
+PASS iter=12 memory/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10962744
+status=OK total_wall_ns=303310923
+PASS iter=12 tiny/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 828226 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=21302894
+status=OK total_wall_ns=335528465
+PASS iter=12 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=12085130
+pm: status=ok samples=128 valid=120 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=606644469
+PASS iter=12 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 1294579 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=16759013
+pm: status=ok samples=174 valid=166 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=615017447
+PASS iter=12 tiny/both
+BubbleScope Phase 1 runner
+run_id=memory_activity_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=activity
+allocation: 16777216 bytes
+repetitions: explicit 120
+post-enable warmup flush: 912897 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=11884891
+status=OK total_wall_ns=310379386
+PASS iter=13 memory/activity
+BubbleScope Phase 1 runner
+run_id=memory_pm_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=pm
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12244315
+pm: status=ok samples=129 valid=121 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=584653909
+PASS iter=13 memory/pm
+BubbleScope Phase 1 runner
+run_id=memory_both_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=both
+allocation: 16777216 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 120
+post-enable warmup flush: 1023987 ns
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12584939
+pm: status=ok samples=137 valid=125 boundary=2 outside=9 startup=1 overflow=false
+status=OK total_wall_ns=607061446
+PASS iter=13 memory/both
+BubbleScope Phase 1 runner
+run_id=memory_none_matrix benchmark=memory workload=memory mode=serial streams=1 instrumentation=none
+allocation: 16777216 bytes
+repetitions: explicit 120
+warmup complete: iterations=1000
+measurement: reps=120 duration_ns=12236651
+status=OK total_wall_ns=300163491
+PASS iter=13 memory/none
+BubbleScope Phase 1 runner
+run_id=tiny_activity_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=activity
+allocation: 1024 bytes
+repetitions: explicit 5000
+post-enable warmup flush: 667506 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=15908659
+status=OK total_wall_ns=346666298
+PASS iter=13 tiny/activity
+BubbleScope Phase 1 runner
+run_id=tiny_pm_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=pm
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10570199
+pm: status=ok samples=112 valid=104 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=1228409708
+PASS iter=13 tiny/pm
+BubbleScope Phase 1 runner
+run_id=tiny_both_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=both
+allocation: 1024 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 5000
+post-enable warmup flush: 680354 ns
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=13090301
+pm: status=ok samples=137 valid=130 boundary=2 outside=4 startup=1 overflow=false
+status=OK total_wall_ns=625559567
+PASS iter=13 tiny/both
+BubbleScope Phase 1 runner
+run_id=tiny_none_matrix benchmark=tiny workload=tiny mode=serial streams=1 instrumentation=none
+allocation: 1024 bytes
+repetitions: explicit 5000
+warmup complete: iterations=50000
+measurement: reps=5000 duration_ns=10978584
+status=OK total_wall_ns=303839884
+PASS iter=13 tiny/none
+BubbleScope Phase 1 runner
+run_id=compute_activity_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=activity
+allocation: 134217728 bytes
+repetitions: explicit 375
+post-enable warmup flush: 573106 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12467403
+status=OK total_wall_ns=372567219
+PASS iter=13 compute/activity
+BubbleScope Phase 1 runner
+run_id=compute_pm_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=pm
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=10953288
+pm: status=ok samples=116 valid=108 boundary=2 outside=5 startup=1 overflow=false
+status=OK total_wall_ns=659045705
+PASS iter=13 compute/pm
+BubbleScope Phase 1 runner
+run_id=compute_both_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=both
+allocation: 134217728 bytes
+pm: initialized chip=GB20B trigger=time passes=1 interval_ns=100000
+repetitions: explicit 375
+post-enable warmup flush: 545777 ns
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=12789468
+pm: status=ok samples=158 valid=127 boundary=2 outside=28 startup=1 overflow=false
+status=OK total_wall_ns=678014179
+PASS iter=13 compute/both
+BubbleScope Phase 1 runner
+run_id=compute_none_matrix benchmark=compute workload=compute mode=serial streams=1 instrumentation=none
+allocation: 134217728 bytes
+repetitions: explicit 375
+warmup complete: iterations=5000
+measurement: reps=375 duration_ns=11880090
+status=OK total_wall_ns=360410360
+PASS iter=13 compute/none

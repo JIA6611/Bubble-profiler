@@ -1,0 +1,12 @@
+{
+  "schema": "bubblescope.run_summary.v1",
+  "status": "OK",
+  "run_id": "tiny_serial_activity_001",
+  "profiling_mode": "activity",
+  "timings_ns": {"setup": 180609299, "allocation": 183505, "initialization": 25616, "warmup": 21244013, "measurement": 6376872, "pm_init": 0, "pm_start": 0, "pm_stop": 0, "pm_decode": 0, "pm_csv_write": 0, "pm_teardown": 0, "activity_flush": 2294568, "activity_csv_write": 24448, "total_wall": 211101922},
+  "measurement_phase": {"start_ns": 1796632107559216144, "end_ns": 1796632107565593016, "duration_ns": 6376872},
+  "activity": {"enabled": true, "buffers_completed": 2, "records": 2003, "csv_rows": 2003, "dropped_records": 0, "distinct_streams": 1, "span": 8614412},
+  "pm": {"enabled": false, "status": "disabled", "samples": 0, "populated_samples": 0, "total_samples": 0, "overflow": false, "config_passes": 0, "trigger": "none", "interval_ns": 100000, "valid_samples": 0, "boundary_samples": 0, "outside_samples": 0, "startup_anomaly_samples": 0},
+  "workload": {"type": "tiny", "blocks": 8, "threads": 32, "bytes_allocated": 1024, "elements": 256, "repetitions": 2000, "per_launch_ns_estimate": 3188.44},
+  "error": null
+}

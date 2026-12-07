@@ -1,0 +1,12 @@
+{
+  "schema": "bubblescope.run_summary.v1",
+  "status": "OK",
+  "run_id": "tiny_pm_matrix",
+  "profiling_mode": "pm",
+  "timings_ns": {"setup": 186134136, "allocation": 211329, "initialization": 18048, "warmup": 378765198, "measurement": 10522295, "pm_init": 268245244, "pm_start": 1361763, "pm_stop": 2438629, "pm_decode": 2580390, "pm_csv_write": 847330, "pm_teardown": 12362843, "activity_flush": 0, "activity_csv_write": 0, "total_wall": 595652249},
+  "measurement_phase": {"start_ns": 1796631899171737670, "end_ns": 1796631899182259965, "duration_ns": 10522295},
+  "activity": {"enabled": false, "buffers_completed": 0, "records": 0, "csv_rows": 0, "dropped_records": 0, "distinct_streams": 0, "span": 0},
+  "pm": {"enabled": true, "status": "ok", "samples": 112, "populated_samples": 112, "total_samples": 10000, "overflow": false, "config_passes": 1, "trigger": "time", "interval_ns": 100000, "valid_samples": 104, "boundary_samples": 2, "outside_samples": 5, "startup_anomaly_samples": 1},
+  "workload": {"type": "tiny", "blocks": 8, "threads": 32, "bytes_allocated": 1024, "elements": 256, "repetitions": 5000, "per_launch_ns_estimate": 2104.46},
+  "error": null
+}
