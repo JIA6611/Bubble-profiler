@@ -70,12 +70,13 @@ None for the design milestone. For future execution:
 - Co-tenant GPU activity requires per-run monitoring and rejection rules.
 
 ## Latest Milestone Commit
-P1-M1 design at `00036d1` (`phase1(design): define operator resource
-characterization`), pushed and verified.
+P1-M1 design at `00036d1`; independent-review corrections at `01f422f`
+(`phase1(design): address independent review findings`). Both pushed and
+verified; HEAD is `01f422f`.
 
 ## Latest Push Status
-`origin/phase1/operator-microbench` = `00036d1`; verified with
-`git ls-remote`. A status follow-up commit may follow this file.
+`origin/phase1/operator-microbench` = `01f422f`; verified with
+`git ls-remote`. This status-closure commit may be one ahead until pushed.
 
 ## Next Actions
 1. Independent Codex review of the four design documents.

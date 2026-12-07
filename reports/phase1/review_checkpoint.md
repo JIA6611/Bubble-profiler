@@ -60,6 +60,7 @@ The design milestone is not final until D8. Claude's status is provisional.
   experiment was running, so no experiment was paused.
 - The Codex review records under `docs/phase1/codex_review/` are committed
   unchanged; they are not edited or deleted.
+- Review corrections committed at `01f422f` and pushed; remote head verified.
 
 ## 5. Files Created or Modified This Checkpoint
 
@@ -166,9 +167,8 @@ heartbeat.
   confirmation or approval for a separate installation.
 - The workload matrix planning durations are unverified hypotheses.
 - Open questions in `P1-M1-design.md` section 12 remain for Codex/user.
-- The design commit `00036d1` and its push are verified. The review-correction
-  commit is recorded in `git log` and `command_history.log`; it changes design
-  text only.
+- Design commit `00036d1` and review-correction commit `01f422f` are pushed
+  and verified. The correction changes design text only; no experiment ran.
 - Re-review of the corrected design is pending; no design verdict is claimed.
 
 ## 13. Snapshot Metadata
@@ -176,6 +176,8 @@ heartbeat.
 - Timestamp: 2026-12-07 (Asia/Shanghai)
 - Branch: `phase1/operator-microbench`
 - Base HEAD: `36ad8b4`
-- Working tree: design `00036d1`; review corrections pending this commit
+- HEAD: `01f422f`; design `00036d1` plus review corrections `01f422f`
+- Working tree: this status-closure commit only; Phase 0 handoff files remain
+  intentionally untracked
 - Manifest: `reports/phase1/review_manifest.json`
 - Verdict: **PENDING INDEPENDENT RE-REVIEW** (not PASS)
