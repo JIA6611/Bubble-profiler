@@ -1082,13 +1082,13 @@
       "status": "complete"
     },
     "reports/phase0/agent_status.md": {
-      "sha256": "e29a0d50ed4746d4bf8002ec928069877d82196e52641e7510bb5d9b81695943",
-      "size_bytes": 4540,
+      "sha256": "35e6d99fdf1fe837405c2582ffb267e4a81923ae1395950c4a6a99c2f38f698a",
+      "size_bytes": 4558,
       "status": "complete"
     },
     "reports/phase0/command_history.log": {
-      "sha256": "d6ed1355d8029f0b1bbadc2c90d8713ae8473f14027a53150d846a786756c47a",
-      "size_bytes": 12375,
+      "sha256": "c43c3cb760865d10ff1e993ac8bafff32cb96fa4d62f9d22dc8cf61ddcd91da1",
+      "size_bytes": 12557,
       "status": "complete"
     },
     "reports/phase0/deep_profiling_capability.md": {
@@ -1478,9 +1478,9 @@
     }
   },
   "files_in_progress": [],
-  "generated_at": "2026-12-07T13:51:36+08:00",
-  "head_commit": "5da19adb1bb8e0db1c0a19fb903a3446bc664a89",
-  "head_subject": "phase0(report): complete Phase 0 privileged validation",
+  "generated_at": "2026-12-07T13:51:54+08:00",
+  "head_commit": "cb80b06dc6589c84ada488838563168b1234623b",
+  "head_subject": "phase0(report): record M7 review snapshot",
   "host": "spark-76b8",
   "incomplete_logs": [],
   "oversized_files_skipped": [],

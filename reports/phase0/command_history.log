@@ -104,3 +104,5 @@
 - [M7] git commit "phase0(alignment): fuse privileged PM samples with Activity" -> e0d997f
 - [M7] git commit "phase0(deep_profiling): validate PC and Range under privilege" -> af0f051
 - [M7] git commit "phase0(report): complete Phase 0 privileged validation" -> 5da19ad
+- [M7] git push origin phase0/gb10-feasibility -> OK: c26c779..cb80b06; remote HEAD cb80b06 verified
+- [M7] git commit "phase0(report): record M7 push status" -> pending at log time

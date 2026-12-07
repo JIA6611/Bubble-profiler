@@ -80,8 +80,8 @@ M7 commits on `phase0/gb10-feasibility`: `847edfe` (PM/dual traces),
 `11f251c`.
 
 ## Latest Push Status
-M0–M6 pushed at `3909e51`. M7 commits are local as of this snapshot; the push
-result is recorded in the follow-up status commit.
+M7 commits `847edfe..cb80b06` pushed to `origin/phase0/gb10-feasibility`
+(remote HEAD verified equal to local HEAD). M0–M6 were pushed previously.
 
 ## Next Actions
 1. User confirmation before starting Phase 1.
