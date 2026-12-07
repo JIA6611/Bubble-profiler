@@ -1,0 +1,4251 @@
+{
+  "schema": "bubblescope.pm_alignment_summary.v1",
+  "source": "data/phase0/processed/overhead_m7/both",
+  "pm_interval_ns": 100000,
+  "attribution_scope": "device_level",
+  "runs": 10,
+  "valid_samples": 7241,
+  "midpoint_inside_kernel": 3678,
+  "midpoint_inside_kernel_fraction": 0.5079408921419694,
+  "anomalous_sample_count": 10,
+  "zero_metric_counts": {
+    "sm__cycles_active.avg": 3436,
+    "sm__cycles_elapsed.avg": 0,
+    "gpu__time_duration.sum": 0,
+    "lts__t_sectors.sum": 0,
+    "lts__average_t_sector_hit_rate_realtime.pct": 0,
+    "l1tex__t_sectors.sum": 6807,
+    "l1tex__t_sector_hit_rate.pct": 7241,
+    "gpc__cgas_active_realtime.avg": 7241
+  },
+  "aggregate_metrics_by_phase": {
+    "pre": {
+      "sm__cycles_active.avg": {
+        "n": 650,
+        "mean": 25754.64163449231,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 255966.0,
+        "max": 256143.0
+      },
+      "sm__cycles_elapsed.avg": {
+        "n": 650,
+        "mean": 248679.795,
+        "median": 255273.75,
+        "min": 239983.75,
+        "p95": 256066.75,
+        "max": 256143.0
+      },
+      "gpu__time_duration.sum": {
+        "n": 650,
+        "mean": 100004.48,
+        "median": 100000.0,
+        "min": 99936.0,
+        "p95": 100032.0,
+        "max": 100064.0
+      },
+      "lts__t_sectors.sum": {
+        "n": 650,
+        "mean": 65861.14615384616,
+        "median": 149.0,
+        "min": 145.0,
+        "p95": 614321.0,
+        "max": 799766.0
+      },
+      "lts__average_t_sector_hit_rate_realtime.pct": {
+        "n": 650,
+        "mean": 68.4724095524064,
+        "median": 80.0,
+        "min": 0.01491720949,
+        "p95": 100.0,
+        "max": 100.0
+      },
+      "l1tex__t_sectors.sum": {
+        "n": 650,
+        "mean": 64527.77076923077,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 614140.0,
+        "max": 819093.0
+      },
+      "l1tex__t_sector_hit_rate.pct": {
+        "n": 650,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpc__cgas_active_realtime.avg": {
+        "n": 650,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "compute": {
+      "sm__cycles_active.avg": {
+        "n": 3458,
+        "mean": 224895.85566686234,
+        "median": 255158.375,
+        "min": 0.0,
+        "p95": 255905.0,
+        "max": 256098.25
+      },
+      "sm__cycles_elapsed.avg": {
+        "n": 3458,
+        "mean": 254652.52414690572,
+        "median": 255569.5,
+        "min": 238988.25,
+        "p95": 255989.25,
+        "max": 256145.25
+      },
+      "gpu__time_duration.sum": {
+        "n": 3458,
+        "mean": 100004.25679583574,
+        "median": 100000.0,
+        "min": 99936.0,
+        "p95": 100032.0,
+        "max": 100064.0
+      },
+      "lts__t_sectors.sum": {
+        "n": 3458,
+        "mean": 4405.204164256796,
+        "median": 145.0,
+        "min": 145.0,
+        "p95": 3210.0,
+        "max": 785619.0
+      },
+      "lts__average_t_sector_hit_rate_realtime.pct": {
+        "n": 3458,
+        "mean": 72.37948622399665,
+        "median": 88.88888889,
+        "min": 0.05718075982,
+        "p95": 100.0,
+        "max": 100.0
+      },
+      "l1tex__t_sectors.sum": {
+        "n": 3458,
+        "mean": 1600.4835164835165,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 363201.0
+      },
+      "l1tex__t_sector_hit_rate.pct": {
+        "n": 3458,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpc__cgas_active_realtime.avg": {
+        "n": 3458,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "memory": {
+      "sm__cycles_active.avg": {
+        "n": 263,
+        "mean": 241086.0907011407,
+        "median": 253459.75,
+        "min": 109202.375,
+        "p95": 256064.75,
+        "max": 256114.75
+      },
+      "sm__cycles_elapsed.avg": {
+        "n": 263,
+        "mean": 254990.68726235742,
+        "median": 255978.5,
+        "min": 253196.5,
+        "p95": 256073.0,
+        "max": 256114.75
+      },
+      "gpu__time_duration.sum": {
+        "n": 263,
+        "mean": 100003.89353612167,
+        "median": 100000.0,
+        "min": 99936.0,
+        "p95": 100032.0,
+        "max": 100032.0
+      },
+      "lts__t_sectors.sum": {
+        "n": 263,
+        "mean": 763717.2623574145,
+        "median": 810820.0,
+        "min": 229310.0,
+        "p95": 843193.0,
+        "max": 855569.0
+      },
+      "lts__average_t_sector_hit_rate_realtime.pct": {
+        "n": 263,
+        "mean": 0.033545088111292774,
+        "median": 0.01684752985,
+        "min": 0.0116274563,
+        "p95": 0.1030354573,
+        "max": 0.5235236633
+      },
+      "l1tex__t_sectors.sum": {
+        "n": 263,
+        "mean": 762239.6121673004,
+        "median": 810752.0,
+        "min": 239825.0,
+        "p95": 840224.0,
+        "max": 854496.0
+      },
+      "l1tex__t_sector_hit_rate.pct": {
+        "n": 263,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpc__cgas_active_realtime.avg": {
+        "n": 263,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "gap": {
+      "sm__cycles_active.avg": {
+        "n": 2613,
+        "mean": 450.0044250159319,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 113428.1875
+      },
+      "sm__cycles_elapsed.avg": {
+        "n": 2613,
+        "mean": 248804.43245311902,
+        "median": 252198.0,
+        "min": 239032.25,
+        "p95": 255981.5,
+        "max": 256053.0
+      },
+      "gpu__time_duration.sum": {
+        "n": 2613,
+        "mean": 100004.18828932261,
+        "median": 100000.0,
+        "min": 99936.0,
+        "p95": 100032.0,
+        "max": 100064.0
+      },
+      "lts__t_sectors.sum": {
+        "n": 2613,
+        "mean": 2095.540757749713,
+        "median": 145.0,
+        "min": 145.0,
+        "p95": 2970.0,
+        "max": 355641.0
+      },
+      "lts__average_t_sector_hit_rate_realtime.pct": {
+        "n": 2613,
+        "mean": 69.47499356371975,
+        "median": 81.81818182,
+        "min": 0.1450720827,
+        "p95": 100.0,
+        "max": 100.0
+      },
+      "l1tex__t_sectors.sum": {
+        "n": 2613,
+        "mean": 1420.5162648296978,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 354240.0
+      },
+      "l1tex__t_sector_hit_rate.pct": {
+        "n": 2613,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpc__cgas_active_realtime.avg": {
+        "n": 2613,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    },
+    "post": {
+      "sm__cycles_active.avg": {
+        "n": 257,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "sm__cycles_elapsed.avg": {
+        "n": 257,
+        "mean": 246299.6527237354,
+        "median": 248953.0,
+        "min": 239248.75,
+        "p95": 252840.5,
+        "max": 252857.5
+      },
+      "gpu__time_duration.sum": {
+        "n": 257,
+        "mean": 100004.85603112841,
+        "median": 100000.0,
+        "min": 99936.0,
+        "p95": 100032.0,
+        "max": 100032.0
+      },
+      "lts__t_sectors.sum": {
+        "n": 257,
+        "mean": 31303.715953307394,
+        "median": 1378.0,
+        "min": 145.0,
+        "p95": 3760.0,
+        "max": 780405.0
+      },
+      "lts__average_t_sector_hit_rate_realtime.pct": {
+        "n": 257,
+        "mean": 68.44149737740857,
+        "median": 77.01612903,
+        "min": 4.912280702,
+        "p95": 100.0,
+        "max": 100.0
+      },
+      "l1tex__t_sectors.sum": {
+        "n": 257,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "l1tex__t_sector_hit_rate.pct": {
+        "n": 257,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "gpc__cgas_active_realtime.avg": {
+        "n": 257,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "per_run": [
+    {
+      "run": "run_1",
+      "pm_rows": 724,
+      "valid_samples": 723,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621765351848563,
+          "end_ns": 1796621765627736770,
+          "duration_ns": 275888207
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 65,
+        "compute": 347,
+        "memory": 25,
+        "gap": 262,
+        "post": 24
+      },
+      "midpoint_inside_kernel": 368,
+      "interval_overlaps_kernel": 372,
+      "midpoint_inside_kernel_fraction": 0.5089903181189488,
+      "cadence_ns": {
+        "n": 722,
+        "mean": 100012.37396121884,
+        "median": 100008.0,
+        "min": 99944.0,
+        "p95": 100041.0,
+        "max": 100041.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621765627736770,
+        "last_valid_end_ns": 1796621765700045745
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6675938,
+      "first_kernel_start_ns": 1796621765634412708,
+      "host_phase_span": {
+        "start_ns": 1796621765634229531,
+        "end_ns": 1796621765697690130
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 65,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 65,
+              "mean": 25454.46121846154,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 256014.5,
+              "max": 256134.75
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 65,
+              "mean": 243558.18846153846,
+              "median": 240686.75,
+              "min": 240286.75,
+              "p95": 256064.5,
+              "max": 256134.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 65,
+              "mean": 100004.43076923076,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 65,
+              "mean": 65580.36923076923,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 602045.0,
+              "max": 623681.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 65,
+              "mean": 79.06611445836539,
+              "median": 88.3161512,
+              "min": 0.01539665636,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 65,
+              "mean": 64527.769230769234,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 601116.0,
+              "max": 625672.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 65,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 65,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 347,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 347,
+              "mean": 224405.95971463976,
+              "median": 254151.25,
+              "min": 0.0,
+              "p95": 255878.25,
+              "max": 256069.75
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 347,
+              "mean": 254408.68443804033,
+              "median": 255558.0,
+              "min": 238988.25,
+              "p95": 255984.25,
+              "max": 256069.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 347,
+              "mean": 100004.33429394812,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 347,
+              "mean": 5012.0345821325645,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2899.0,
+              "max": 635832.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 347,
+              "mean": 76.40598595293467,
+              "median": 90.0,
+              "min": 0.05718075982,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 347,
+              "mean": 2365.9048991354466,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 360785.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 347,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 347,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 25,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 25,
+              "mean": 247329.98,
+              "median": 254160.75,
+              "min": 173136.3542,
+              "p95": 256054.5,
+              "max": 256073.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 25,
+              "mean": 255109.25,
+              "median": 255981.0,
+              "min": 253367.25,
+              "p95": 256063.75,
+              "max": 256073.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 25,
+              "mean": 100002.56,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 25,
+              "mean": 794503.08,
+              "median": 813933.0,
+              "min": 541757.0,
+              "p95": 837965.0,
+              "max": 842765.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 25,
+              "mean": 0.0237037851708,
+              "median": 0.015812933,
+              "min": 0.01329181224,
+              "p95": 0.0634448575,
+              "max": 0.09601465331
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 25,
+              "mean": 792382.12,
+              "median": 815072.0,
+              "min": 540080.0,
+              "p95": 833952.0,
+              "max": 841936.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 25,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 25,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 262,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 262,
+              "mean": 409.8059797709924,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 104858.4167
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 262,
+              "mean": 242189.70419847328,
+              "median": 240686.125,
+              "min": 239172.75,
+              "p95": 255978.75,
+              "max": 256027.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 262,
+              "mean": 100004.15267175573,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 262,
+              "mean": 1901.2404580152672,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2769.0,
+              "max": 344061.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 262,
+              "mean": 73.7741063973813,
+              "median": 88.88888889,
+              "min": 0.1512085049,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 262,
+              "mean": 1301.557251908397,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 337664.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 262,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 262,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 24,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 24,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 24,
+              "mean": 240672.97916666666,
+              "median": 240665.125,
+              "min": 240622.0,
+              "p95": 240718.5,
+              "max": 240808.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 24,
+              "mean": 100005.33333333333,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 24,
+              "mean": 32871.458333333336,
+              "median": 1336.0,
+              "min": 145.0,
+              "p95": 1679.0,
+              "max": 764407.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 24,
+              "mean": 78.28631516708333,
+              "median": 82.35802469000001,
+              "min": 16.19047619,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 24,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 24,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 24,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_10",
+      "pm_rows": 722,
+      "valid_samples": 721,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621796828984674,
+          "end_ns": 1796621797101751212,
+          "duration_ns": 272766538
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 65,
+        "compute": 347,
+        "memory": 26,
+        "gap": 260,
+        "post": 23
+      },
+      "midpoint_inside_kernel": 367,
+      "interval_overlaps_kernel": 372,
+      "midpoint_inside_kernel_fraction": 0.5090152565880721,
+      "cadence_ns": {
+        "n": 720,
+        "mean": 100012.00694444444,
+        "median": 100008.0,
+        "min": 99943.0,
+        "p95": 100040.0,
+        "max": 100072.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621797101751212,
+        "last_valid_end_ns": 1796621797173859865
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6707367,
+      "first_kernel_start_ns": 1796621797108458579,
+      "host_phase_span": {
+        "start_ns": 1796621797108290149,
+        "end_ns": 1796621797171530414
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 65,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 65,
+              "mean": 25601.185897384614,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 256071.25,
+              "max": 256114.25
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 65,
+              "mean": 243642.38846153847,
+              "median": 240686.75,
+              "min": 239983.75,
+              "p95": 256100.75,
+              "max": 256114.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 65,
+              "mean": 100003.93846153846,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 65,
+              "mean": 65581.03076923077,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 610057.0,
+              "max": 658793.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 65,
+              "mean": 78.275132980334,
+              "median": 88.88888889,
+              "min": 0.01967600184,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 65,
+              "mean": 64527.769230769234,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 611392.0,
+              "max": 659716.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 65,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 65,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 347,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 347,
+              "mean": 224187.35380651295,
+              "median": 255501.0,
+              "min": 0.0,
+              "p95": 255914.0,
+              "max": 256081.75
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 347,
+              "mean": 254712.09582132564,
+              "median": 255613.75,
+              "min": 240620.5,
+              "p95": 255990.0,
+              "max": 256087.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 347,
+              "mean": 100004.4265129683,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 347,
+              "mean": 4376.265129682997,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3281.0,
+              "max": 785024.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 347,
+              "mean": 69.7148597194836,
+              "median": 81.81818182,
+              "min": 0.06400737365,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 347,
+              "mean": 1507.801152737752,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 323361.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 347,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 347,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 26,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 26,
+              "mean": 243232.20192307694,
+              "median": 254028.5,
+              "min": 122349.8542,
+              "p95": 256057.75,
+              "max": 256097.5
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 26,
+              "mean": 255138.78846153847,
+              "median": 255987.875,
+              "min": 253359.0,
+              "p95": 256088.75,
+              "max": 256099.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 26,
+              "mean": 100001.23076923077,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 26,
+              "mean": 772691.4230769231,
+              "median": 808233.0,
+              "min": 384997.0,
+              "p95": 828253.0,
+              "max": 847733.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 26,
+              "mean": 0.02884301732653846,
+              "median": 0.017056244815000003,
+              "min": 0.0116274563,
+              "p95": 0.07388707592,
+              "max": 0.1330506008
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 26,
+              "mean": 771642.5769230769,
+              "median": 808624.0,
+              "min": 382624.0,
+              "p95": 829024.0,
+              "max": 835424.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 260,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 260,
+              "mean": 464.33685896153844,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 81644.77083
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 260,
+              "mean": 250387.68942307692,
+              "median": 250891.625,
+              "min": 240226.0,
+              "p95": 255979.0,
+              "max": 256020.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 260,
+              "mean": 100004.30769230769,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 260,
+              "mean": 2479.9615384615386,
+              "median": 241.0,
+              "min": 145.0,
+              "p95": 3284.0,
+              "max": 265349.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 260,
+              "mean": 58.14060278088154,
+              "median": 72.72727273,
+              "min": 0.1931026159,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 260,
+              "mean": 1483.1384615384616,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 261664.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 260,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 260,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 23,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 23,
+              "mean": 248978.41304347827,
+              "median": 248954.0,
+              "min": 248937.25,
+              "p95": 249035.0,
+              "max": 249081.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 23,
+              "mean": 100005.56521739131,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 23,
+              "mean": 34564.04347826087,
+              "median": 1391.0,
+              "min": 145.0,
+              "p95": 2565.0,
+              "max": 767244.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 23,
+              "mean": 72.46471699695653,
+              "median": 75.71428571,
+              "min": 21.10091743,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_2",
+      "pm_rows": 719,
+      "valid_samples": 718,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621768864497649,
+          "end_ns": 1796621769157456531,
+          "duration_ns": 292958882
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 61,
+        "compute": 344,
+        "memory": 26,
+        "gap": 265,
+        "post": 22
+      },
+      "midpoint_inside_kernel": 367,
+      "interval_overlaps_kernel": 373,
+      "midpoint_inside_kernel_fraction": 0.5111420612813371,
+      "cadence_ns": {
+        "n": 717,
+        "mean": 100012.38633193863,
+        "median": 100008.0,
+        "min": 99944.0,
+        "p95": 100040.0,
+        "max": 100072.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621769157456531,
+        "last_valid_end_ns": 1796621769229265420
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6295934,
+      "first_kernel_start_ns": 1796621769163752465,
+      "host_phase_span": {
+        "start_ns": 1796621769163597485,
+        "end_ns": 1796621769227083268
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 61,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 61,
+              "mean": 27120.74692622951,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 255923.5,
+              "max": 255945.75
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 61,
+              "mean": 255441.2868852459,
+              "median": 255319.25,
+              "min": 255243.75,
+              "p95": 255981.25,
+              "max": 255994.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 61,
+              "mean": 100004.72131147541,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 61,
+              "mean": 69877.91803278688,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 614213.0,
+              "max": 632509.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 61,
+              "mean": 77.9349586845123,
+              "median": 88.88888889,
+              "min": 0.01829587036,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 61,
+              "mean": 68759.09836065574,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 609124.0,
+              "max": 635336.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 61,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 61,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 344,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 344,
+              "mean": 225722.3563470058,
+              "median": 254032.0,
+              "min": 0.0,
+              "p95": 255863.25,
+              "max": 255962.5
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 344,
+              "mean": 254770.2245639535,
+              "median": 255524.625,
+              "min": 251962.0,
+              "p95": 255982.0,
+              "max": 256096.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 344,
+              "mean": 100004.18604651163,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 344,
+              "mean": 3385.453488372093,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3217.0,
+              "max": 785619.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 344,
+              "mean": 73.66539082579361,
+              "median": 90.0,
+              "min": 0.597193192,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 344,
+              "mean": 508.5755813953488,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 174945.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 344,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 344,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 26,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 26,
+              "mean": 243681.14182692306,
+              "median": 253389.35415,
+              "min": 175147.125,
+              "p95": 256005.25,
+              "max": 256052.25
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 26,
+              "mean": 254918.73076923078,
+              "median": 255968.125,
+              "min": 253281.5,
+              "p95": 256063.25,
+              "max": 256103.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 26,
+              "mean": 100003.69230769231,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 26,
+              "mean": 762107.3461538461,
+              "median": 819361.0,
+              "min": 501385.0,
+              "p95": 853433.0,
+              "max": 855569.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 26,
+              "mean": 0.040988875223076926,
+              "median": 0.016935029015,
+              "min": 0.0132009467,
+              "p95": 0.08081286972,
+              "max": 0.2170439816
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 26,
+              "mean": 761358.9230769231,
+              "median": 818616.0,
+              "min": 511137.0,
+              "p95": 847712.0,
+              "max": 854496.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 265,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 265,
+              "mean": 1131.309591207547,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 107783.5625
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 265,
+              "mean": 253976.65943396225,
+              "median": 253501.5,
+              "min": 252145.25,
+              "p95": 255979.0,
+              "max": 256015.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 265,
+              "mean": 100004.34716981131,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 265,
+              "mean": 4257.377358490566,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2494.0,
+              "max": 352057.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 265,
+              "mean": 77.79035836543207,
+              "median": 90.90909091,
+              "min": 0.1500443313,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 265,
+              "mean": 3778.2943396226415,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 350016.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 265,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 265,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 22,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 22,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 22,
+              "mean": 252431.39772727274,
+              "median": 252845.375,
+              "min": 250898.5,
+              "p95": 252856.75,
+              "max": 252857.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 22,
+              "mean": 100004.36363636363,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 22,
+              "mean": 38117.77272727273,
+              "median": 2892.0,
+              "min": 439.0,
+              "p95": 3920.0,
+              "max": 780405.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 22,
+              "mean": 35.90457503863637,
+              "median": 35.164842199999995,
+              "min": 4.912280702,
+              "p95": 59.09090909,
+              "max": 99.4555633
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 22,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 22,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 22,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_3",
+      "pm_rows": 736,
+      "valid_samples": 735,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621772351876833,
+          "end_ns": 1796621772623983360,
+          "duration_ns": 272106527
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 63,
+        "compute": 344,
+        "memory": 27,
+        "gap": 254,
+        "post": 47
+      },
+      "midpoint_inside_kernel": 369,
+      "interval_overlaps_kernel": 373,
+      "midpoint_inside_kernel_fraction": 0.5020408163265306,
+      "cadence_ns": {
+        "n": 734,
+        "mean": 100012.29972752044,
+        "median": 100008.0,
+        "min": 99944.0,
+        "p95": 100040.0,
+        "max": 100072.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621772623983360,
+        "last_valid_end_ns": 1796621772697492396
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6468394,
+      "first_kernel_start_ns": 1796621772630451754,
+      "host_phase_span": {
+        "start_ns": 1796621772630295965,
+        "end_ns": 1796621772692767017
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 63,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 63,
+              "mean": 26395.314814285714,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 255986.0,
+              "max": 256113.25
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 63,
+              "mean": 243716.47619047618,
+              "median": 240674.75,
+              "min": 240416.75,
+              "p95": 256014.75,
+              "max": 256113.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 63,
+              "mean": 100004.57142857143,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 63,
+              "mean": 68378.8253968254,
+              "median": 785.0,
+              "min": 145.0,
+              "p95": 612001.0,
+              "max": 722045.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 63,
+              "mean": 55.899745971237145,
+              "median": 66.2037037,
+              "min": 0.01961348362,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 63,
+              "mean": 66576.26984126984,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 612616.0,
+              "max": 740153.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 63,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 63,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 344,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 344,
+              "mean": 225776.22704706396,
+              "median": 255571.125,
+              "min": 0.0,
+              "p95": 255962.0,
+              "max": 256098.25
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 344,
+              "mean": 254788.0261627907,
+              "median": 255730.375,
+              "min": 239979.0,
+              "p95": 255994.5,
+              "max": 256126.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 344,
+              "mean": 100004.27906976744,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 344,
+              "mean": 3361.5203488372094,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3153.0,
+              "max": 606912.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 344,
+              "mean": 68.69972605439564,
+              "median": 80.0,
+              "min": 0.8709465381,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 344,
+              "mean": 461.17732558139534,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 158641.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 344,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 344,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 27,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 27,
+              "mean": 241578.83950740742,
+              "median": 253373.75,
+              "min": 130657.1875,
+              "p95": 256023.75,
+              "max": 256103.25
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 27,
+              "mean": 254933.50925925927,
+              "median": 255979.0,
+              "min": 253196.5,
+              "p95": 256049.25,
+              "max": 256103.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 27,
+              "mean": 100004.74074074074,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 27,
+              "mean": 762648.5185185185,
+              "median": 802384.0,
+              "min": 424357.0,
+              "p95": 838965.0,
+              "max": 841961.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 27,
+              "mean": 0.039452112266296295,
+              "median": 0.01730486363,
+              "min": 0.01331203408,
+              "p95": 0.1226044968,
+              "max": 0.1740529712
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 27,
+              "mean": 761290.2222222222,
+              "median": 800352.0,
+              "min": 419888.0,
+              "p95": 837136.0,
+              "max": 842752.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 27,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 27,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 254,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 254,
+              "mean": 377.56463251968506,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 47692.58333
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 254,
+              "mean": 243739.61122047243,
+              "median": 241145.0,
+              "min": 240163.25,
+              "p95": 255991.0,
+              "max": 256053.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 254,
+              "mean": 100004.03149606299,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 254,
+              "mean": 1634.8740157480315,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2791.0,
+              "max": 164642.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 254,
+              "mean": 71.06860390483307,
+              "median": 82.57575757500001,
+              "min": 0.3064798599,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 254,
+              "mean": 1015.9409448818898,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 161856.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 254,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 254,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 47,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 47,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 47,
+              "mean": 241149.27127659574,
+              "median": 241150.5,
+              "min": 241103.25,
+              "p95": 241157.75,
+              "max": 241158.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 47,
+              "mean": 100004.08510638298,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 47,
+              "mean": 17912.68085106383,
+              "median": 1520.0,
+              "min": 164.0,
+              "p95": 3231.0,
+              "max": 768178.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 47,
+              "mean": 47.45759764051064,
+              "median": 44.82758621,
+              "min": 6.532663317,
+              "p95": 82.55813953,
+              "max": 99.91562939
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 47,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 47,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 47,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_4",
+      "pm_rows": 723,
+      "valid_samples": 722,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621775879667823,
+          "end_ns": 1796621776152947307,
+          "duration_ns": 273279484
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 67,
+        "compute": 345,
+        "memory": 26,
+        "gap": 262,
+        "post": 22
+      },
+      "midpoint_inside_kernel": 367,
+      "interval_overlaps_kernel": 374,
+      "midpoint_inside_kernel_fraction": 0.5083102493074793,
+      "cadence_ns": {
+        "n": 721,
+        "mean": 100012.2427184466,
+        "median": 100008.0,
+        "min": 99944.0,
+        "p95": 100040.0,
+        "max": 100073.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621776152947307,
+        "last_valid_end_ns": 1796621776225156142
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6874535,
+      "first_kernel_start_ns": 1796621776159821842,
+      "host_phase_span": {
+        "start_ns": 1796621776159652947,
+        "end_ns": 1796621776222923277
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 67,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 67,
+              "mean": 24629.064676567163,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 255865.5,
+              "max": 255932.25
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 67,
+              "mean": 255420.026119403,
+              "median": 255317.5,
+              "min": 255205.0,
+              "p95": 255981.0,
+              "max": 255998.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 67,
+              "mean": 100004.29850746269,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 67,
+              "mean": 64474.46268656717,
+              "median": 1533.0,
+              "min": 145.0,
+              "p95": 611205.0,
+              "max": 687753.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 67,
+              "mean": 46.277050585590295,
+              "median": 38.35616438,
+              "min": 0.01833420639,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 67,
+              "mean": 62601.567164179105,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 613436.0,
+              "max": 684964.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 67,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 67,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 345,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 345,
+              "mean": 225339.1628021449,
+              "median": 255491.5,
+              "min": 0.0,
+              "p95": 255856.25,
+              "max": 255987.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 345,
+              "mean": 255197.50289855074,
+              "median": 255606.75,
+              "min": 250524.0,
+              "p95": 255983.75,
+              "max": 256069.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 345,
+              "mean": 100004.17391304347,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 345,
+              "mean": 4312.0,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3421.0,
+              "max": 610248.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 345,
+              "mean": 71.21368279916953,
+              "median": 87.5,
+              "min": 0.06464792739,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 345,
+              "mean": 1469.1478260869565,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 322193.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 345,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 345,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 26,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 26,
+              "mean": 244046.94310769232,
+              "median": 255981.125,
+              "min": 143130.9375,
+              "p95": 256070.25,
+              "max": 256097.75
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 26,
+              "mean": 255502.6826923077,
+              "median": 255985.125,
+              "min": 253340.25,
+              "p95": 256070.25,
+              "max": 256097.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 26,
+              "mean": 100003.69230769231,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 26,
+              "mean": 774930.1153846154,
+              "median": 816503.0,
+              "min": 412749.0,
+              "p95": 843193.0,
+              "max": 845321.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 26,
+              "mean": 0.025042673902307692,
+              "median": 0.01713082474,
+              "min": 0.01253942685,
+              "p95": 0.0445727796,
+              "max": 0.104423928
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 26,
+              "mean": 773342.2307692308,
+              "median": 814848.0,
+              "min": 431441.0,
+              "p95": 843040.0,
+              "max": 845264.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 262,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 262,
+              "mean": 441.8631520356107,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 113428.1875
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 262,
+              "mean": 253051.77576335878,
+              "median": 252852.0,
+              "min": 249997.75,
+              "p95": 255979.75,
+              "max": 256017.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 262,
+              "mean": 100004.2748091603,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 262,
+              "mean": 2109.7442748091603,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2900.0,
+              "max": 355641.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 262,
+              "mean": 66.2176013491481,
+              "median": 81.81818182,
+              "min": 0.1462843768,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 262,
+              "mean": 1365.557251908397,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 354240.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 262,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 262,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 22,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 22,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 22,
+              "mean": 250126.2840909091,
+              "median": 250136.75,
+              "min": 250048.0,
+              "p95": 250170.0,
+              "max": 250181.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 22,
+              "mean": 100004.36363636363,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 22,
+              "mean": 36487.681818181816,
+              "median": 1350.0,
+              "min": 145.0,
+              "p95": 1890.0,
+              "max": 779109.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 22,
+              "mean": 82.30391447272727,
+              "median": 83.11688312,
+              "min": 39.69465649,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 22,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 22,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 22,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_5",
+      "pm_rows": 733,
+      "valid_samples": 732,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621779368216946,
+          "end_ns": 1796621779650306037,
+          "duration_ns": 282089091
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 66,
+        "compute": 348,
+        "memory": 25,
+        "gap": 269,
+        "post": 24
+      },
+      "midpoint_inside_kernel": 369,
+      "interval_overlaps_kernel": 372,
+      "midpoint_inside_kernel_fraction": 0.5040983606557377,
+      "cadence_ns": {
+        "n": 731,
+        "mean": 100012.2243502052,
+        "median": 100008.0,
+        "min": 99943.0,
+        "p95": 100040.0,
+        "max": 100072.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621779650306037,
+        "last_valid_end_ns": 1796621779723515013
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6749659,
+      "first_kernel_start_ns": 1796621779657055696,
+      "host_phase_span": {
+        "start_ns": 1796621779656889082,
+        "end_ns": 1796621779721095573
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 66,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 66,
+              "mean": 25095.18781560606,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 256094.0,
+              "max": 256143.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 66,
+              "mean": 243592.38257575757,
+              "median": 240693.5,
+              "min": 240119.75,
+              "p95": 256105.25,
+              "max": 256143.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 66,
+              "mean": 100004.36363636363,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 66,
+              "mean": 64591.43939393939,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 611657.0,
+              "max": 654809.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 66,
+              "mean": 77.58630338953257,
+              "median": 88.18181818,
+              "min": 0.01831382039,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 66,
+              "mean": 63550.07575757576,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 608348.0,
+              "max": 648724.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 66,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 66,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 348,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 348,
+              "mean": 223925.24251706895,
+              "median": 253322.625,
+              "min": 0.0,
+              "p95": 255877.0,
+              "max": 256086.25
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 348,
+              "mean": 254405.08692528735,
+              "median": 255528.5,
+              "min": 240640.25,
+              "p95": 255986.25,
+              "max": 256091.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 348,
+              "mean": 100004.41379310345,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 348,
+              "mean": 5596.64367816092,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3030.0,
+              "max": 484276.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 348,
+              "mean": 73.70435094292607,
+              "median": 90.0,
+              "min": 0.06106386828,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 348,
+              "mean": 2882.646551724138,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 363201.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 348,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 348,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 25,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 25,
+              "mean": 243650.250836,
+              "median": 253458.0,
+              "min": 178249.2917,
+              "p95": 256032.0,
+              "max": 256105.5
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 25,
+              "mean": 254920.18,
+              "median": 255977.25,
+              "min": 253261.25,
+              "p95": 256075.5,
+              "max": 256105.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 25,
+              "mean": 100003.84,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 25,
+              "mean": 782645.8,
+              "median": 820889.0,
+              "min": 556705.0,
+              "p95": 838570.0,
+              "max": 841681.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 25,
+              "mean": 0.0257499312,
+              "median": 0.01684769682,
+              "min": 0.01256621428,
+              "p95": 0.08306402419,
+              "max": 0.08988259087
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 25,
+              "mean": 780298.92,
+              "median": 816464.0,
+              "min": 564432.0,
+              "p95": 835424.0,
+              "max": 842960.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 25,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 25,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 269,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 269,
+              "mean": 543.8172244237918,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 110052.2917
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 269,
+              "mean": 242175.47955390334,
+              "median": 241137.0,
+              "min": 239032.25,
+              "p95": 254035.75,
+              "max": 256017.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 269,
+              "mean": 100003.92565055762,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 269,
+              "mean": 2218.5836431226767,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2705.0,
+              "max": 347609.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 269,
+              "mean": 76.40322634026059,
+              "median": 90.0,
+              "min": 0.1473703601,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 269,
+              "mean": 1713.368029739777,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 346144.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 269,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 269,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 24,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 24,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 24,
+              "mean": 241150.0625,
+              "median": 241150.5,
+              "min": 241140.25,
+              "p95": 241156.75,
+              "max": 241158.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 24,
+              "mean": 100006.66666666667,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 24,
+              "mean": 33039.25,
+              "median": 1327.0,
+              "min": 145.0,
+              "p95": 1785.0,
+              "max": 767112.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 24,
+              "mean": 77.90775345083333,
+              "median": 83.061709535,
+              "min": 19.09090909,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 24,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 24,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 24,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_6",
+      "pm_rows": 724,
+      "valid_samples": 723,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621782877507550,
+          "end_ns": 1796621783149317059,
+          "duration_ns": 271809509
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 65,
+        "compute": 346,
+        "memory": 29,
+        "gap": 260,
+        "post": 23
+      },
+      "midpoint_inside_kernel": 370,
+      "interval_overlaps_kernel": 375,
+      "midpoint_inside_kernel_fraction": 0.5117565698478561,
+      "cadence_ns": {
+        "n": 722,
+        "mean": 100012.16343490305,
+        "median": 100008.0,
+        "min": 99943.0,
+        "p95": 100040.0,
+        "max": 100072.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621783149317059,
+        "last_valid_end_ns": 1796621783221625881
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6630476,
+      "first_kernel_start_ns": 1796621783155947535,
+      "host_phase_span": {
+        "start_ns": 1796621783155774102,
+        "end_ns": 1796621783219365646
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 65,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 65,
+              "mean": 25380.30608923077,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 255906.75,
+              "max": 256024.5
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 65,
+              "mean": 255465.54615384617,
+              "median": 255350.5,
+              "min": 255201.75,
+              "p95": 255988.75,
+              "max": 256051.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 65,
+              "mean": 100004.92307692308,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 65,
+              "mean": 65583.4923076923,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 607517.0,
+              "max": 799766.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 65,
+              "mean": 77.84712783600969,
+              "median": 88.34951456,
+              "min": 0.01943760529,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 65,
+              "mean": 64527.769230769234,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 606812.0,
+              "max": 819093.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 65,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 65,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 346,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 346,
+              "mean": 224465.5327550578,
+              "median": 253141.125,
+              "min": 0.0,
+              "p95": 255754.5,
+              "max": 255971.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 346,
+              "mean": 253826.43930635837,
+              "median": 253333.375,
+              "min": 251711.0,
+              "p95": 255831.75,
+              "max": 256041.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 346,
+              "mean": 100004.25433526012,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 346,
+              "mean": 3741.3179190751443,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3069.0,
+              "max": 750112.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 346,
+              "mean": 69.41189381072459,
+              "median": 81.81818182,
+              "min": 0.07085364471,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 346,
+              "mean": 851.9017341040462,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 294753.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 346,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 346,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 29,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 29,
+              "mean": 230020.33261724137,
+              "median": 253367.25,
+              "min": 109202.375,
+              "p95": 255978.75,
+              "max": 256058.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 29,
+              "mean": 253933.2672413793,
+              "median": 253416.25,
+              "min": 253279.75,
+              "p95": 256028.75,
+              "max": 256059.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 29,
+              "mean": 100003.31034482758,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 29,
+              "mean": 708677.0689655172,
+              "median": 782777.0,
+              "min": 229310.0,
+              "p95": 831009.0,
+              "max": 832857.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 29,
+              "mean": 0.06258185492103448,
+              "median": 0.01873360809,
+              "min": 0.01267464194,
+              "p95": 0.1137497156,
+              "max": 0.5235236633
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 29,
+              "mean": 707385.5172413794,
+              "median": 781776.0,
+              "min": 239825.0,
+              "p95": 826080.0,
+              "max": 832992.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 29,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 29,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 260,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 260,
+              "mean": 196.36963142307692,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 51056.10417
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 260,
+              "mean": 252950.53942307693,
+              "median": 252201.5,
+              "min": 252134.25,
+              "p95": 255354.5,
+              "max": 255992.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 260,
+              "mean": 100004.18461538461,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 260,
+              "mean": 1272.9538461538461,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2645.0,
+              "max": 165621.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 260,
+              "mean": 70.71607517357461,
+              "median": 81.81818182,
+              "min": 0.3142829514,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 260,
+              "mean": 625.3538461538461,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 162592.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 260,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 260,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 23,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 23,
+              "mean": 252200.04347826086,
+              "median": 252200.0,
+              "min": 252194.25,
+              "p95": 252202.75,
+              "max": 252204.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 23,
+              "mean": 100005.56521739131,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 23,
+              "mean": 34267.30434782609,
+              "median": 1357.0,
+              "min": 145.0,
+              "p95": 1967.0,
+              "max": 764323.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 23,
+              "mean": 82.11236197608696,
+              "median": 83.33333333,
+              "min": 31.74603175,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_7",
+      "pm_rows": 730,
+      "valid_samples": 729,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621786431122368,
+          "end_ns": 1796621786706670377,
+          "duration_ns": 275548009
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 68,
+        "compute": 346,
+        "memory": 27,
+        "gap": 262,
+        "post": 26
+      },
+      "midpoint_inside_kernel": 367,
+      "interval_overlaps_kernel": 374,
+      "midpoint_inside_kernel_fraction": 0.5034293552812071,
+      "cadence_ns": {
+        "n": 728,
+        "mean": 100012.14148351649,
+        "median": 100008.0,
+        "min": 99944.0,
+        "p95": 100040.0,
+        "max": 100072.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621786706670377,
+        "last_valid_end_ns": 1796621786779579224
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6880830,
+      "first_kernel_start_ns": 1796621786713551207,
+      "host_phase_span": {
+        "start_ns": 1796621786713382581,
+        "end_ns": 1796621786776992918
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 68,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 68,
+              "mean": 26277.719975441178,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 255922.25,
+              "max": 255950.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 68,
+              "mean": 247306.58088235295,
+              "median": 240726.25,
+              "min": 240603.5,
+              "p95": 255985.25,
+              "max": 256048.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 68,
+              "mean": 100004.70588235294,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 68,
+              "mean": 63683.07352941176,
+              "median": 2053.0,
+              "min": 145.0,
+              "p95": 565606.0,
+              "max": 618805.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 68,
+              "mean": 44.38203642465985,
+              "median": 44.96682244,
+              "min": 0.02365495308,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 68,
+              "mean": 61680.955882352944,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 558244.0,
+              "max": 618608.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 68,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 68,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 346,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 346,
+              "mean": 224668.08790936417,
+              "median": 254015.375,
+              "min": 0.0,
+              "p95": 255849.25,
+              "max": 255958.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 346,
+              "mean": 254694.0,
+              "median": 255513.375,
+              "min": 252071.5,
+              "p95": 255984.25,
+              "max": 256083.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 346,
+              "mean": 100004.16184971099,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 346,
+              "mean": 4253.138728323699,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3210.0,
+              "max": 715597.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 346,
+              "mean": 71.98376281152919,
+              "median": 88.88888889,
+              "min": 0.162085976,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 346,
+              "mean": 1475.4913294797689,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 325233.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 346,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 346,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 27,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 27,
+              "mean": 238761.61574444445,
+              "median": 253452.5,
+              "min": 141834.1042,
+              "p95": 256058.75,
+              "max": 256069.75
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 27,
+              "mean": 254939.00925925927,
+              "median": 255972.5,
+              "min": 253298.75,
+              "p95": 256059.0,
+              "max": 256069.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 27,
+              "mean": 100004.74074074074,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 27,
+              "mean": 757145.4444444445,
+              "median": 814069.0,
+              "min": 391481.0,
+              "p95": 840577.0,
+              "max": 850201.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 27,
+              "mean": 0.02729461645814815,
+              "median": 0.01623739065,
+              "min": 0.01214525728,
+              "p95": 0.0735213028,
+              "max": 0.1190648001
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 27,
+              "mean": 755701.4074074074,
+              "median": 810736.0,
+              "min": 402593.0,
+              "p95": 836480.0,
+              "max": 840224.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 27,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 27,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 262,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 262,
+              "mean": 81.19990459274808,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 20866.22917
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 262,
+              "mean": 254189.06106870229,
+              "median": 255284.625,
+              "min": 252163.5,
+              "p95": 255977.75,
+              "max": 256022.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 262,
+              "mean": 100004.2748091603,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 262,
+              "mean": 910.9351145038167,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2698.0,
+              "max": 58969.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 262,
+              "mean": 69.0261534637523,
+              "median": 81.81818182,
+              "min": 0.8851967861,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 262,
+              "mean": 217.8320610687023,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 56672.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 262,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 262,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 26,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 26,
+              "mean": 252251.58653846153,
+              "median": 252251.0,
+              "min": 252199.0,
+              "p95": 252313.5,
+              "max": 252337.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 26,
+              "mean": 100003.69230769231,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 26,
+              "mean": 30896.30769230769,
+              "median": 2015.0,
+              "min": 145.0,
+              "p95": 2579.0,
+              "max": 763060.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 26,
+              "mean": 69.89661063307692,
+              "median": 68.006111535,
+              "min": 27.47252747,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_8",
+      "pm_rows": 715,
+      "valid_samples": 714,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621789902706855,
+          "end_ns": 1796621790175589475,
+          "duration_ns": 272882620
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 64,
+        "compute": 346,
+        "memory": 26,
+        "gap": 255,
+        "post": 23
+      },
+      "midpoint_inside_kernel": 369,
+      "interval_overlaps_kernel": 373,
+      "midpoint_inside_kernel_fraction": 0.5168067226890757,
+      "cadence_ns": {
+        "n": 713,
+        "mean": 100012.08976157082,
+        "median": 100008.0,
+        "min": 99944.0,
+        "p95": 100040.0,
+        "max": 100072.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621790175589475,
+        "last_valid_end_ns": 1796621790246998103
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6491132,
+      "first_kernel_start_ns": 1796621790182080607,
+      "host_phase_span": {
+        "start_ns": 1796621790181924214,
+        "end_ns": 1796621790244730023
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 64,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 64,
+              "mean": 26649.9973953125,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 255904.0,
+              "max": 256006.75
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 64,
+              "mean": 255433.17578125,
+              "median": 255373.375,
+              "min": 251978.0,
+              "p95": 255989.5,
+              "max": 256042.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 64,
+              "mean": 100004.0,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 64,
+              "mean": 66608.28125,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 617217.0,
+              "max": 643637.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 64,
+              "mean": 77.08364680776579,
+              "median": 88.47578591999999,
+              "min": 0.01491720949,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 64,
+              "mean": 65536.03125,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 616860.0,
+              "max": 636312.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 64,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 64,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 346,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 346,
+              "mean": 225056.0103564162,
+              "median": 253293.25,
+              "min": 0.0,
+              "p95": 255961.0,
+              "max": 256081.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 346,
+              "mean": 254477.76517341041,
+              "median": 254761.375,
+              "min": 251669.75,
+              "p95": 255999.25,
+              "max": 256101.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 346,
+              "mean": 100004.16184971099,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 346,
+              "mean": 5583.101156069364,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3255.0,
+              "max": 785519.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 346,
+              "mean": 70.99465361761251,
+              "median": 81.81818182,
+              "min": 0.05890488142,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 346,
+              "mean": 2732.8294797687863,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 349473.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 346,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 346,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 26,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 26,
+              "mean": 240013.74118461538,
+              "median": 253462.0,
+              "min": 119427.1667,
+              "p95": 256052.0,
+              "max": 256063.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 26,
+              "mean": 254627.71153846153,
+              "median": 254037.5,
+              "min": 253354.25,
+              "p95": 256062.0,
+              "max": 256071.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 26,
+              "mean": 100007.38461538461,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 26,
+              "mean": 766893.3076923077,
+              "median": 816313.0,
+              "min": 382589.0,
+              "p95": 833221.0,
+              "max": 849537.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 26,
+              "mean": 0.030844253093846155,
+              "median": 0.01585592593,
+              "min": 0.01241453073,
+              "p95": 0.08621032667,
+              "max": 0.1359974893
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 26,
+              "mean": 765191.4615384615,
+              "median": 813280.5,
+              "min": 378656.0,
+              "p95": 831616.0,
+              "max": 834640.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 255,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 255,
+              "mean": 154.6169934509804,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 39427.33333
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 255,
+              "mean": 253304.5431372549,
+              "median": 253341.25,
+              "min": 250042.5,
+              "p95": 255447.5,
+              "max": 256030.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 255,
+              "mean": 100004.14117647058,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 255,
+              "mean": 1242.0901960784313,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 3077.0,
+              "max": 134517.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 255,
+              "mean": 67.39669904675843,
+              "median": 80.0,
+              "min": 0.3871582584,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 255,
+              "mean": 513.6941176470589,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 130992.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 255,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 255,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 23,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 23,
+              "mean": 250146.35869565216,
+              "median": 250147.5,
+              "min": 250099.5,
+              "p95": 250170.5,
+              "max": 250199.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 23,
+              "mean": 100004.17391304347,
+              "median": 100000.0,
+              "min": 100000.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 23,
+              "mean": 34980.782608695656,
+              "median": 1329.0,
+              "min": 145.0,
+              "p95": 1735.0,
+              "max": 779301.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 23,
+              "mean": 78.10530757043479,
+              "median": 81.75675676,
+              "min": 20.3539823,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "run": "run_9",
+      "pm_rows": 725,
+      "valid_samples": 724,
+      "anomalous_samples": [
+        {
+          "sample_index": 0,
+          "start_ns": 1796621793364237079,
+          "end_ns": 1796621793642801384,
+          "duration_ns": 278564305
+        }
+      ],
+      "sample_0_excluded": true,
+      "sample_count_by_phase": {
+        "pre": 66,
+        "compute": 345,
+        "memory": 26,
+        "gap": 264,
+        "post": 23
+      },
+      "midpoint_inside_kernel": 365,
+      "interval_overlaps_kernel": 372,
+      "midpoint_inside_kernel_fraction": 0.5041436464088398,
+      "cadence_ns": {
+        "n": 723,
+        "mean": 100012.07883817428,
+        "median": 100008.0,
+        "min": 99943.0,
+        "p95": 100040.0,
+        "max": 100072.0
+      },
+      "pm_span": {
+        "first_valid_start_ns": 1796621793642801384,
+        "last_valid_end_ns": 1796621793715210125
+      },
+      "first_pm_sample_minus_first_kernel_ns": -6754606,
+      "first_kernel_start_ns": 1796621793649555990,
+      "host_phase_span": {
+        "start_ns": 1796621793649392619,
+        "end_ns": 1796621793712863208
+      },
+      "per_phase": {
+        "pre": {
+          "samples": 66,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 66,
+              "mean": 25090.836174242424,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 255983.75,
+              "max": 256115.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 66,
+              "mean": 243601.55303030304,
+              "median": 240712.625,
+              "min": 240382.0,
+              "p95": 256104.75,
+              "max": 256115.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 66,
+              "mean": 100004.84848484848,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 66,
+              "mean": 64768.257575757576,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 612409.0,
+              "max": 783611.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 66,
+              "mean": 72.29568264768636,
+              "median": 87.01382694,
+              "min": 0.01846697709,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 66,
+              "mean": 63550.07575757576,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 611772.0,
+              "max": 799041.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 66,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 66,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "compute": {
+          "samples": 345,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 345,
+              "mean": 225434.40150933334,
+              "median": 255653.75,
+              "min": 0.0,
+              "p95": 255914.5,
+              "max": 256037.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 345,
+              "mean": 255252.15072463767,
+              "median": 255735.75,
+              "min": 240293.25,
+              "p95": 255995.5,
+              "max": 256145.25
+            },
+            "gpu__time_duration.sum": {
+              "n": 345,
+              "mean": 100004.17391304347,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 345,
+              "mean": 4409.826086956522,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2809.0,
+              "max": 403475.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 345,
+              "mean": 77.98796426266864,
+              "median": 90.90909091,
+              "min": 0.06259232368,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 345,
+              "mean": 1727.0927536231884,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 330657.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 345,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 345,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "memory": {
+          "samples": 26,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 26,
+              "mean": 240231.90064230768,
+              "median": 255978.5,
+              "min": 155798.875,
+              "p95": 256073.5,
+              "max": 256114.75
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 26,
+              "mean": 256011.78846153847,
+              "median": 255998.5,
+              "min": 255968.75,
+              "p95": 256073.5,
+              "max": 256114.75
+            },
+            "gpu__time_duration.sum": {
+              "n": 26,
+              "mean": 100003.69230769231,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 26,
+              "mean": 763487.2692307692,
+              "median": 814727.0,
+              "min": 391477.0,
+              "p95": 834561.0,
+              "max": 851777.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 26,
+              "mean": 0.02693424952076923,
+              "median": 0.016476036819999998,
+              "min": 0.01369193154,
+              "p95": 0.07391247333,
+              "max": 0.09754078978
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 26,
+              "mean": 762273.9615384615,
+              "median": 812512.0,
+              "min": 402753.0,
+              "p95": 834080.0,
+              "max": 836384.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 26,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "gap": {
+          "samples": 264,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 264,
+              "mean": 675.2028882575758,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 111951.25
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 264,
+              "mean": 242256.44791666666,
+              "median": 240669.5,
+              "min": 239280.75,
+              "p95": 255989.25,
+              "max": 256046.5
+            },
+            "gpu__time_duration.sum": {
+              "n": 264,
+              "mean": 100004.24242424243,
+              "median": 100000.0,
+              "min": 99936.0,
+              "p95": 100032.0,
+              "max": 100064.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 264,
+              "mean": 2853.6060606060605,
+              "median": 145.0,
+              "min": 145.0,
+              "p95": 2966.0,
+              "max": 353141.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 264,
+              "mean": 63.89487036222235,
+              "median": 80.0,
+              "min": 0.1450720827,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 264,
+              "mean": 2108.181818181818,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 351920.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 264,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 264,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        },
+        "post": {
+          "samples": 23,
+          "metrics": {
+            "sm__cycles_active.avg": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "sm__cycles_elapsed.avg": {
+              "n": 23,
+              "mean": 239389.60869565216,
+              "median": 239388.5,
+              "min": 239248.75,
+              "p95": 239471.0,
+              "max": 239477.0
+            },
+            "gpu__time_duration.sum": {
+              "n": 23,
+              "mean": 100005.56521739131,
+              "median": 100000.0,
+              "min": 99968.0,
+              "p95": 100032.0,
+              "max": 100032.0
+            },
+            "lts__t_sectors.sum": {
+              "n": 23,
+              "mean": 34304.30434782609,
+              "median": 1312.0,
+              "min": 145.0,
+              "p95": 1548.0,
+              "max": 764640.0
+            },
+            "lts__average_t_sector_hit_rate_realtime.pct": {
+              "n": 23,
+              "mean": 80.0307197326087,
+              "median": 82.80254777,
+              "min": 18.34862385,
+              "p95": 100.0,
+              "max": 100.0
+            },
+            "l1tex__t_sectors.sum": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "l1tex__t_sector_hit_rate.pct": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "gpc__cgas_active_realtime.avg": {
+              "n": 23,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    "PM Sampling is device-level; sample placement on the host phase timeline is contextual, not per-kernel attribution.",
+    "Sample 0 is retained in the raw CSV but excluded from statistics: its start_ns is far before the epoch-consistent timeline, giving a multi-day duration. See anomalous_samples per run.",
+    "midpoint_inside_kernel means the device-level sample midpoint fell inside at least one kernel interval; a sample may cover a kernel and adjacent gap time.",
+    "phase=pre/post means the sample midpoint was outside the recorded host phase brackets."
+  ]
+}

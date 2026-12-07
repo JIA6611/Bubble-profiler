@@ -1,8 +1,62 @@
 # M5 — Timestamp Alignment Validation
 
-Date: 2026-12-06
+Date: 2026-12-06. Revised: 2026-12-07.
 Milestone: M5 `phase0(alignment): validate Activity and PM Sampling fusion`
-Verdict: **PARTIAL PASS (Activity↔host verified; Activity↔PM fusion BLOCKED)**
+Verdict: **PASS with privileged execution** — Activity↔host verified; Activity↔PM
+fusion measured under the user-authorized privileged route. The historical M5
+non-root result (fusion blocked) is retained in §3.2/§3.4.
+
+## 0. M7 update (2026-12-07) — Activity↔PM fusion measured
+
+The four-configuration matrix was re-run with 10 runs per configuration and 5
+workload repetitions per run under the authorized privileged route (see
+`overhead_evaluation.md`). The dual configuration now collects Activity and PM
+Sampling in one process.
+
+Artifacts:
+
+- `data/phase0/processed/alignment_m7/aligned_trace.csv` — 7,241 valid PM samples
+  joined to the Activity/host timeline.
+- `data/phase0/processed/alignment_m7/pm_alignment_summary.json` — per-run and
+  aggregate statistics.
+- `scripts/phase0/analyze_pm_alignment.py` — fusion analysis.
+- `data/phase0/processed/overhead_m7/both/run_1..10/` — source dual runs.
+
+### 0.1 Coexistence and cadence
+
+| Item | Result | Status |
+|---|---|---|
+| Activity and PM Sampling in one process | Yes; 20 kernels and ~720 PM samples per run, 0 dropped Activity records | VERIFIED |
+| PM sample cadence | median 100,008 ns; run-level p95 100,041 ns | VERIFIED |
+| PM sample interval count (valid) | 7,241 over 10 runs (one startup anomaly excluded per run) | VERIFIED |
+| Hardware-buffer overflow | 0 in all 20 PM/dual matrix runs | VERIFIED |
+| PM timestamp domain | Same `CLOCK_REALTIME` ns timeline as Activity; sample midpoints fall inside host phase brackets without an epoch transform | VERIFIED |
+
+`first_pm_sample_minus_first_kernel_ns` is −6.3 to −6.9 ms per run: PM collection
+starts before the first kernel because the controlled workload allocates 128 MiB
+buffers after `Start`. This is expected startup context, not clock skew.
+
+### 0.2 Sample placement
+
+- 50.8% of valid PM sample midpoints fall inside a kernel interval (3,678 / 7,241).
+  This matches the workload duty cycle: compute (~6.9 ms) occupies about 54% of the
+  steady compute/memory/gap timeline.
+- Samples in the 5 ms host gap drop to `sm__cycles_active.avg` mean **450** cycles
+  (median 0), versus **224,896** in compute and **241,086** in memory phases.
+- The memory phase shows the expected streaming signature: `lts__t_sectors.sum`
+  mean **763,717** vs **4,405** in compute, `l1tex__t_sectors.sum` **762,240** vs
+  **1,601**, and `lts__average_t_sector_hit_rate_realtime.pct` **0.0** vs **72.4**.
+- Two metrics evaluate to zero everywhere on GB10:
+  `l1tex__t_sector_hit_rate.pct` (7,241/7,241 zero) and
+  `gpc__cgas_active_realtime.avg` (7,241/7,241 zero). They are retained in the raw
+  CSV but excluded from semantic claims.
+
+### 0.3 Attribution rule
+
+PM samples are device-level. The fused CSV reports `midpoint_inside_kernel`,
+`kernel_overlap_ns`, and `kernel_count` as **context**, not as per-kernel
+attribution. No sample is assigned to a single kernel. This preserves the brief's
+overlap rule.
 
 ## 1. Question
 
@@ -162,16 +216,20 @@ reached.
 
 ## 5. Fusion conclusion
 
-**RECOMMENDATION:** use identity mapping between CUPTI Activity timestamps and
-host `CLOCK_REALTIME` for Phase 1 unless the unblocked PM run shows a different
-PM timestamp domain. Do not apply an epoch correction; the measured offset is
-0 ns at ±8 ns resolution.
+**VERIFIED (2026-12-07):** with the authorized privileged route, the milestone's
+core deliverable exists: `data/phase0/processed/alignment_m7/aligned_trace.csv`
+contains Activity records and PM samples on one `CLOCK_REALTIME` timeline, from
+10 dual runs with ≥10 repetitions per configuration. Identity mapping is used;
+no epoch correction was needed.
 
-**BLOCKED:** the milestone's core deliverable — a fused `aligned_trace.csv`
-containing Activity records and PM samples on one timeline — cannot be produced
-without counter privileges. Producing an Activity-only file under that name
-would misrepresent the state, so it was not created. The 4-configuration
-× ≥10-rep matrix was likewise not executed.
+**RECOMMENDATION:** use identity mapping between CUPTI Activity timestamps and
+host `CLOCK_REALTIME` for Phase 1. Re-check the PM timestamp domain if the driver,
+CUPTI version, or privilege route changes.
+
+**LIMITATION:** PM Sampling is device-level. The fused CSV annotates kernel
+overlap but does not assign samples to individual kernels. Two metrics are always
+zero on GB10 and must not be used semantically. The historical non-root fusion
+blocker remains accurately recorded in §3.2/§3.4.
 
 ## 6. Limitations
 
